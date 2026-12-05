@@ -1,13 +1,11 @@
 ---
-description: >-
-  When updating dependencies, bumping packages, or running deps:drift / bun
-  outdated, follow the dependency-update skill and extended inventory (not
-  npm-only).
+description: Dependency updates are governed by the private Helvety Core repository
 alwaysApply: false
 ---
 
-# Dependency updates
+<!-- helvety-core-pointer:v1 -->
+Dependency-update rules for the Helvety monorepo live in Helvety Core. Resolve Core from the
+repository root (see `AGENTS.md`), then read `skills/dependency-update.md` and
+`skills/dependency-update-reference.md`.
 
-Apply the project skill [`.cursor/skills/dependency-update/SKILL.md`](../skills/dependency-update/SKILL.md) and walk [docs/dependency-inventory.md](../../docs/dependency-inventory.md).
-
-Include non-npm assets (PDF.js worker, Tesseract WASM/assets, git overrides, external repos), not only `package.json`.
+This file is a pointer only.

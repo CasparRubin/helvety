@@ -1,3 +1,6 @@
+> Helvety agent rules live in the private Helvety Core repository. From the repository root,
+> resolve `../Core` and read `AGENTS.md`. Do not add rules here.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

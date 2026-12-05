@@ -1,50 +1,6 @@
-# Dependency update: command reference
+<!-- helvety-core-pointer:v1 -->
+# Dependency update reference
 
-## Snapshot and gates
+The command reference lives in Helvety Core: `skills/dependency-update-reference.md`.
 
-```bash
-bun run deps:inventory
-bun run deps:outdated
-bun run deps:drift
-bun run deps:security
-bun run ci:check
-```
-
-## Toolchain order
-
-1. Edit `packages/dev-deps/package.json`
-2. `bun install`
-3. Update `scripts/workspace-version-drift.config.json` if shared specifiers changed
-4. `bun run deps:drift`
-
-## Bun update (monorepo)
-
-Never run bare `bun update -r` at the repo root. Bun may add packages to root `dependencies`. Prefer workspace filters:
-
-```bash
-bun update <packages...> --filter='@helvety/*'
-```
-
-After any root-level update, confirm root `package.json` has **no** `dependencies` block (only `devDependencies`).
-
-## Zone scripts
-
-```bash
-# pdf: PDF.js worker (from react-pdf's resolved pdfjs-dist)
-cd apps/pdf && bun run sync:pdf-worker   # dev/build also run this automatically
-# Root command syncs both pdf and ocr workers, then validates (same as ci:check pdf gate)
-bun run consistency:pdfjs-worker
-
-# ocr: Tesseract worker/WASM + PDF.js worker
-cd apps/ocr && bun run sync:assets       # sync:tesseract + sync:pdf-worker (dev/build run this)
-cd apps/ocr && bun run download:tessdata  # only when adding/refreshing eng/deu language data
-# Root command validates both pdf and ocr zones (same as ci:check)
-bun run consistency:pdfjs-worker
-
-# web: no extra vendored motion libraries; hero is static copy
-```
-
-## Docs
-
-- Inventory: `docs/dependency-inventory.md`
-- UI vendor policy: `docs/ui-shadcn-integration-policy.md`
+Resolve Core from the repository root (see `AGENTS.md`). This file is a pointer only.
