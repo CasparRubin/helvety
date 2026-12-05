@@ -4,12 +4,12 @@ import { cn } from "@helvety/shared/utils";
 import { Button } from "@helvety/ui/button";
 import { Textarea } from "@helvety/ui/textarea";
 import { CopyIcon, Loader2Icon, UploadIcon } from "lucide-react";
-import * as React from "react";
 
 import { OCR_FILE_INPUT_ACCEPT, OCR_MAX_PDF_PAGES } from "@/lib/constants";
 import { describeOcrProgress } from "@/lib/progress-copy";
 
 import type { OcrProgress, OcrStatus } from "@/lib/types";
+import type * as React from "react";
 
 /** Props for the OCR workspace (drop zone, processing state, text output). */
 interface OcrWorkspaceProps {

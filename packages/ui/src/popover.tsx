@@ -2,7 +2,8 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cn } from "@helvety/shared/utils";
-import * as React from "react";
+
+import type * as React from "react";
 
 /**
  *

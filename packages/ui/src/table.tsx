@@ -1,5 +1,6 @@
 import { cn } from "@helvety/shared/utils";
-import * as React from "react";
+
+import type * as React from "react";
 
 /** Horizontally scrollable table container. */
 function Table({ className, ...props }: React.ComponentProps<"table">) {

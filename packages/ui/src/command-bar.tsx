@@ -1,7 +1,8 @@
 "use client";
 
 import { cn } from "@helvety/shared/utils";
-import * as React from "react";
+
+import type * as React from "react";
 
 /**
  * CommandBar: shared pinned command bar shell used below the main app navbar on

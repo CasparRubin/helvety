@@ -3,7 +3,8 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "@helvety/shared/utils";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
-import * as React from "react";
+
+import type * as React from "react";
 
 /**
  *

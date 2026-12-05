@@ -1,7 +1,8 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import * as React from "react";
+
+import type * as React from "react";
 
 /**
  * next-themes wrapper. Its injected script is a data block so it does not

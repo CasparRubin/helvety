@@ -16,11 +16,11 @@ import {
   Trash2Icon,
   TypeIcon,
 } from "lucide-react";
-import * as React from "react";
 
 import { elementLabel } from "@/lib/editor-reducer";
 
 import type { EditorElement } from "@/lib/editor-types";
+import type * as React from "react";
 
 /** Props for {@link LayersPanel}. */
 interface LayersPanelProps {

@@ -3,7 +3,6 @@
 import { cn } from "@helvety/shared/utils";
 import { Label } from "@helvety/ui/label";
 import { NativeSelect } from "@helvety/ui/native-select";
-import * as React from "react";
 
 import { describeOcrProgress } from "@/lib/progress-copy";
 import {
@@ -13,6 +12,8 @@ import {
   type OcrProgress,
   type OcrStatus,
 } from "@/lib/types";
+
+import type * as React from "react";
 
 /** Props for the desktop OCR settings + status sidebar. */
 interface OcrSidebarProps {

@@ -3,9 +3,10 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "@helvety/shared/utils";
 import { XIcon } from "lucide-react";
-import * as React from "react";
 
 import { Button } from "./button";
+
+import type * as React from "react";
 
 /**
  *

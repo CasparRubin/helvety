@@ -1,7 +1,8 @@
 import { cn } from "@helvety/shared/utils";
-import * as React from "react";
 
 import { FORM_CONTROL_TEXT_SIZE_CLASS } from "./form-control-text-size";
+
+import type * as React from "react";
 
 /**
  *

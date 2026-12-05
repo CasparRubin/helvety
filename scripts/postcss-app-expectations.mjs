@@ -15,7 +15,7 @@ export const UI_TAILWIND_BUILD_DEPENDENCIES = {
   tailwindcss: "^4.3.5",
   "@tailwindcss/postcss": "^4.3.5",
   /** globals.css @import "shadcn/tailwind.css" (zone apps + extension popup) */
-  shadcn: "^4.23.1",
+  shadcn: "^4.24.1",
 };
 
 /**

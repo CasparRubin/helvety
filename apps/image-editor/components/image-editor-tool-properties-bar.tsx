@@ -6,7 +6,6 @@ import { Input } from "@helvety/ui/input";
 import { Label } from "@helvety/ui/label";
 import { Slider } from "@helvety/ui/slider";
 import { DownloadIcon, Loader2Icon } from "lucide-react";
-import * as React from "react";
 
 import { STROKE_WIDTH_MIN } from "@/lib/default-tool-sizes";
 import { elementLabel } from "@/lib/editor-reducer";
@@ -15,6 +14,7 @@ import { formatFileSize } from "@/lib/format-file-size";
 import { RESIZE_TARGET_MIN_BYTES } from "@/lib/resize-constants";
 
 import type { EditorElement, EditorTool } from "@/lib/editor-types";
+import type * as React from "react";
 
 const TOOL_PROPERTIES_BAR_CLASS = "overflow-x-auto";
 
