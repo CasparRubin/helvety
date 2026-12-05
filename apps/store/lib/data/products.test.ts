@@ -355,6 +355,13 @@ describe("store product catalog", () => {
     );
   });
 
+  it("Helvety SPO Explorer store listing points GitHub link at the org repository", () => {
+    const product = getProductBySlug("helvety-spo-explorer");
+    expect(product?.links?.github).toBe(
+      "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer"
+    );
+  });
+
   it("open-source software listings use shared published-source wording (Store About copy)", () => {
     for (const slug of [
       "helvety-spo-explorer",

@@ -22,7 +22,7 @@ describe("download-security", () => {
   it("allows GitHub Releases and public Supabase packages URLs; rejects others", () => {
     expect(
       isAllowedDownloadUrl(
-        "https://github.com/CasparRubin/helvety-spo-explorer/releases/latest/download/helvety-spo-explorer.sppkg"
+        "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg"
       )
     ).toBe(true);
     expect(
@@ -53,7 +53,7 @@ describe("download-security", () => {
     expect(isAllowedDownloadUrl("https://example.com/file.sppkg")).toBe(false);
     expect(
       isAllowedDownloadUrl(
-        "https://github.com/CasparRubin/helvety-spo-explorer/blob/main/pkg.sppkg"
+        "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/blob/main/pkg.sppkg"
       )
     ).toBe(false);
   });

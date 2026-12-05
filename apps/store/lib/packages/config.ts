@@ -22,10 +22,10 @@ interface PackageInfo {
  */
 const PACKAGE_CONFIG: Record<string, PackageInfo> = {
   "spo-explorer": {
-    version: "1.0.0.4",
+    version: "2.3.0.0",
     filename: "helvety-spo-explorer.sppkg",
     downloadUrl:
-      "https://github.com/CasparRubin/helvety-spo-explorer/releases/latest/download/helvety-spo-explorer.sppkg",
+      "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg",
     isPublic: true,
   },
 } as const;

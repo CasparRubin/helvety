@@ -140,7 +140,7 @@ const helvetyExplorer: SoftwareProduct = {
     ],
   },
   links: {
-    github: "https://github.com/CasparRubin/helvety-spo-explorer",
+    github: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
   },
   software: {
     fileFormat: "sppkg",
@@ -192,37 +192,37 @@ const helvetyExplorer: SoftwareProduct = {
   media: {
     screenshots: [
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/1%20-%20SplitButton.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/1%20-%20SplitButton.png",
         alt: "Helvety SPO Explorer - Navigation bar with split button in light theme",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/2%20-%20Panel.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/2%20-%20Panel.png",
         alt: "Helvety SPO Explorer - Sites panel displaying available sites in light theme",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/3%20-%20Settings.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/3%20-%20Settings.png",
         alt: "Helvety SPO Explorer - Settings panel for customizing display preferences",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/4%20-%20Search.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/4%20-%20Search.png",
         alt: "Helvety SPO Explorer - Search functionality with highlighted matches",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/5%20-%20QuickAccessFavorites.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/5%20-%20QuickAccessFavorites.png",
         alt: "Helvety SPO Explorer - Quick access dropdown menu showing favorite sites",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/6%20-%20DarkThemeSplitButton.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/6%20-%20DarkThemeSplitButton.png",
         alt: "Helvety SPO Explorer - Navigation bar with split button in dark theme",
         type: "image",
       },
       {
-        src: "https://raw.githubusercontent.com/CasparRubin/helvety-spo-explorer/main/public/screenshots/7%20-%20DarkThemePanel.png",
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/7%20-%20DarkThemePanel.png",
         alt: "Helvety SPO Explorer - Sites panel displaying available sites in dark theme",
         type: "image",
       },

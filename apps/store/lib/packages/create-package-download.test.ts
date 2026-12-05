@@ -30,7 +30,7 @@ describe("createPackageDownload", () => {
     expect(result).toEqual({
       ok: true,
       downloadUrl:
-        "https://github.com/CasparRubin/helvety-spo-explorer/releases/latest/download/helvety-spo-explorer.sppkg",
+        "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg",
     });
   });
 });
