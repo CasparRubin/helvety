@@ -1,0 +1,27 @@
+import { HELVETY_SWISS_ORIGIN_SEO } from "./licensing";
+import {
+  IMAGE_FILE_SIZE_LIMIT_COPY,
+  PDF_WORKSPACE_LIMITS_COPY,
+} from "./product-file-limit-copy";
+
+/** Default helvety.com marketing blurb (metadata, OG, Twitter, JSON-LD). */
+export const WEB_SITE_DESCRIPTION =
+  "Software products engineered, designed and made in Switzerland. Private, simple, clean. Browser tools for PDF and image editing, plus extensions and desktop apps.";
+
+/** Shared store SEO / social copy. */
+export const STORE_DESCRIPTION = `Browse Helvety apps, downloads, and install links. ${HELVETY_SWISS_ORIGIN_SEO}`;
+
+/** Store products listing metadata (products wording vs {@link STORE_DESCRIPTION} apps). */
+export const STORE_PRODUCTS_PAGE_DESCRIPTION = `Browse Helvety products, downloads, and install links. ${HELVETY_SWISS_ORIGIN_SEO}`;
+
+/** Shared PDF SEO / social copy. */
+export const PDF_APP_DESCRIPTION = `Reorder, merge, rotate, or extract PDF pages, and add images. Work stays in your browser (${PDF_WORKSPACE_LIMITS_COPY}). No account. ${HELVETY_SWISS_ORIGIN_SEO}`;
+
+/** PWA `public/manifest.json` summary for PDF; keep aligned with `ci:check` (`consistency:install-manifest-metadata`). */
+export const PDF_PWA_MANIFEST_DESCRIPTION = `Merge, reorder, rotate, extract, or add images to a PDF in the tab. Work stays in your browser. ${HELVETY_SWISS_ORIGIN_SEO}`;
+
+/** Shared image editor SEO / social copy. */
+export const IMAGE_EDITOR_APP_DESCRIPTION = `Annotate PNG, JPEG, and WebP in your browser: text, arrows, borders, highlights, blur regions, crop, and resize to a smaller file size, with adjustable stroke, blur, and corner radius, a layers panel, and zoom (${IMAGE_FILE_SIZE_LIMIT_COPY}). Edits stay in your browser. No account. ${HELVETY_SWISS_ORIGIN_SEO}`;
+
+/** PWA `public/manifest.json` summary for image editor. */
+export const IMAGE_EDITOR_PWA_MANIFEST_DESCRIPTION = `Annotate PNG, JPEG, and WebP in your browser: text, arrows, borders, highlights, blur regions, crop, and resize to a smaller file size. Layers panel and zoom; PNG and JPEG export. No account required. ${HELVETY_SWISS_ORIGIN_SEO}`;

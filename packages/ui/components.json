@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-vega",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "menuColor": "default",
+  "menuAccent": "bold",
+  "aliases": {
+    "components": "@/ui",
+    "utils": "@helvety/shared/utils",
+    "ui": "@/ui",
+    "lib": "@/ui",
+    "hooks": "@/ui"
+  },
+  "registries": {}
+}

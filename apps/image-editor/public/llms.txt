@@ -1,0 +1,24 @@
+# Helvety Image Editor
+
+> Annotate PNG, JPEG, or WebP in your browser. Add text, arrows, borders, highlights, blur regions, crop, and resize to a smaller file size, with adjustable stroke, blur, and corner radius, a layers panel, and zoom. Up to 25 MB per image. PNG and JPEG export. Edits stay in your browser. Engineered, designed and made in Switzerland.
+
+## Canonical URL
+- [Helvety Image Editor](https://helvety.com/image-editor): Main application route
+
+## Crawling And Indexing
+- The public image editor route is intended to be crawlable and indexable.
+
+## Related Helvety Apps
+- [Helvety](https://helvety.com)
+- [Helvety Store](https://helvety.com/store/products)
+- [Helvety PDF](https://helvety.com/pdf)
+
+## Licensing
+The helvety.com monorepo and separately distributed Helvety product repositories are released under AGPL-3.0-or-later. Always check the LICENSE file in the specific repository or release source link.
+
+## Source
+- [GitHub - helvety.com monorepo](https://github.com/CasparRubin/helvety): Web applications and shared packages (AGPL-3.0)
+
+## Third-party libraries
+- [Konva](https://konvajs.org/) (MIT) powers the canvas editor.
+- [image-resize-compress](https://github.com/alefduarte/image-resize-compress) (MIT) powers the Resize tool.

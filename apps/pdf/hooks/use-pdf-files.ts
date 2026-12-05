@@ -1,0 +1,418 @@
+// React
+import { logger } from "@helvety/shared/logger";
+import { isMobileDevice } from "@helvety/ui/use-is-mobile";
+import * as React from "react";
+
+// External libraries
+
+// Internal utilities
+import { yieldToBrowserIfNeeded } from "@/lib/batch-processing";
+import { safeRevokeObjectURL } from "@/lib/blob-url-utils";
+import { CACHE_LIMITS, FILE_LIMITS } from "@/lib/constants";
+import { formatValidationErrors } from "@/lib/error-formatting";
+import { processFile } from "@/lib/file-processing";
+import { getRecommendedCacheLimit } from "@/lib/memory-utils";
+import { convertImageToPdf } from "@/lib/pdf-conversion";
+import { loadPdfFromFile } from "@/lib/pdf-loading";
+import { validateFiles, generateUniqueFileName } from "@/lib/validation-utils";
+
+// Types
+import type { PdfFile, UnifiedPage } from "@/lib/types";
+import type { PDFDocument } from "pdf-lib";
+
+/** Return type of usePdfFiles: file state, page order, handlers, and cache access. */
+interface UsePdfFilesReturn {
+  readonly pdfFiles: ReadonlyArray<PdfFile>;
+  readonly unifiedPages: ReadonlyArray<UnifiedPage>;
+  readonly pageOrder: ReadonlyArray<number>;
+  readonly setPageOrder: React.Dispatch<React.SetStateAction<number[]>>;
+  readonly validateAndAddFiles: (
+    files: FileList | ReadonlyArray<File>,
+    onError: (error: string | null) => void
+  ) => Promise<void>;
+  readonly removeFile: (fileId: string) => void;
+  readonly clearAll: () => void;
+  readonly getCachedPdf: (
+    fileId: string,
+    file: File,
+    fileType: "pdf" | "image"
+  ) => Promise<PDFDocument>;
+}
+
+/** Evict least-recently-used documents until cache is within configured cap. */
+function enforcePdfCacheLimit(pdfCache: Map<string, PDFDocument>): void {
+  const cacheLimit = getRecommendedCacheLimit(
+    CACHE_LIMITS.MAX_CACHED_PDFS,
+    CACHE_LIMITS.MOBILE_MAX_CACHED_PDFS,
+    isMobileDevice()
+  );
+
+  while (pdfCache.size > cacheLimit) {
+    const oldestKey = pdfCache.keys().next().value;
+    if (!oldestKey) return;
+    pdfCache.delete(oldestKey);
+    logger.log(`Evicted cached PDF document due to cache cap: ${oldestKey}`);
+  }
+}
+
+/**
+ * Applies a local upload throttle between uploads.
+ * Returns after enforcing minimum delay between uploads.
+ *
+ * @param lastUploadTimeRef - Ref to track last upload timestamp
+ */
+async function enforceRateLimiting(
+  lastUploadTimeRef: React.MutableRefObject<number>
+): Promise<void> {
+  const now = Date.now();
+  const timeSinceLastUpload = now - lastUploadTimeRef.current;
+  if (timeSinceLastUpload < FILE_LIMITS.UPLOAD_RATE_LIMIT) {
+    const delay = FILE_LIMITS.UPLOAD_RATE_LIMIT - timeSinceLastUpload;
+    await new Promise<void>((resolve: () => void) =>
+      setTimeout(resolve, delay)
+    );
+  }
+  lastUploadTimeRef.current = Date.now();
+}
+
+/**
+ * Processes a single file and logs failures before returning the result.
+ */
+async function processFileSafely(
+  file: File,
+  fileIndex: number,
+  pdfCache: Map<string, PDFDocument>,
+  isMobile: boolean
+): Promise<{ pdfFile: PdfFile } | { error: string }> {
+  const result = await processFile(file, fileIndex, pdfCache, isMobile);
+
+  if ("error" in result) {
+    logger.logUnexpectedError(
+      `Failed to process file '${file.name}'`,
+      result.error
+    );
+  }
+
+  return result;
+}
+
+/**
+ * Creates a unified pages array from files (PDFs and images), assigning sequential page numbers
+ * across all files. Images are treated as single-page documents.
+ *
+ * @param files - Array of files (PDFs and images) to process
+ * @returns Array of unified pages with sequential numbering
+ *
+ * @example
+ * ```typescript
+ * const pages = createUnifiedPages([pdfFile1, pdfFile2])
+ * // Returns: [{ id: 'file1-page-1', fileId: 'file1', ... }, ...]
+ * ```
+ */
+function createUnifiedPages(files: ReadonlyArray<PdfFile>): UnifiedPage[] {
+  const pages: UnifiedPage[] = [];
+  let unifiedNumber = 1;
+
+  for (const file of files) {
+    for (let i = 1; i <= file.pageCount; i++) {
+      pages.push({
+        id: `${file.id}-page-${i}`,
+        fileId: file.id,
+        originalPageNumber: i,
+        unifiedPageNumber: unifiedNumber++,
+      });
+    }
+  }
+
+  return pages;
+}
+
+/**
+ * Custom hook for managing PDF files and their associated state.
+ * Handles file validation, caching, and unified page management.
+ * Soft caps: 20 open files and 200 pages per file (plus 100MB per file).
+ *
+ * @returns Object containing file state, handlers, and utilities
+ */
+export function usePdfFiles(): UsePdfFilesReturn {
+  const [pdfFiles, setPdfFiles] = React.useState<PdfFile[]>([]);
+  const [unifiedPages, setUnifiedPages] = React.useState<UnifiedPage[]>([]);
+  const [pageOrder, setPageOrder] = React.useState<number[]>([]);
+  const pdfCacheRef = React.useRef<Map<string, PDFDocument>>(new Map());
+  const lastUploadTimeRef = React.useRef<number>(0);
+  // Use ref to store current pdfFiles to avoid recreating validateAndAddFiles callback
+  const pdfFilesRef = React.useRef<PdfFile[]>(pdfFiles);
+
+  /**
+   * Gets a cached PDF document or loads it if not in cache.
+   * Caches the loaded PDF for future use to avoid redundant loading operations.
+   * For images, re-converts them to PDF if cache is missing.
+   *
+   * @param fileId - The unique identifier of the file
+   * @param file - The File object to load if not cached
+   * @param fileType - File type ('pdf' | 'image') to determine loading strategy
+   * @returns A promise that resolves to the PDFDocument
+   * @throws {Error} If fileId is invalid, file is not found, or loading/conversion fails
+   *
+   * @example
+   * ```typescript
+   * const pdf = await getCachedPdf('file-123', file, 'pdf')
+   * // Returns cached PDF or loads from file if not cached
+   * ```
+   */
+  const getCachedPdf = React.useCallback(
+    async (
+      fileId: string,
+      file: File,
+      fileType: "pdf" | "image"
+    ): Promise<PDFDocument> => {
+      // Validate fileId
+      if (!fileId || typeof fileId !== "string" || fileId.trim().length === 0) {
+        throw new Error(
+          `Invalid fileId provided: "${fileId}". File: "${file.name}"`
+        );
+      }
+
+      // Validate file exists in current files list
+      const currentFiles = pdfFilesRef.current;
+      const fileExists = currentFiles.some((f) => f.id === fileId);
+      if (!fileExists) {
+        throw new Error(
+          `File with ID "${fileId}" not found. File may have been removed. Original file: "${file.name}"`
+        );
+      }
+
+      const cached = pdfCacheRef.current.get(fileId);
+      if (cached) {
+        // Update LRU access order by moving to end (most recently used)
+        // This prevents frequently accessed items from being evicted
+        pdfCacheRef.current.delete(fileId);
+        pdfCacheRef.current.set(fileId, cached);
+        logger.log(
+          `Retrieved cached PDF for ${fileType} file: "${file.name}" (ID: ${fileId})`
+        );
+        return cached;
+      }
+
+      // For images, try to re-convert if cache is missing (fallback)
+      // This can happen when the cache was cleared or another flow evicted the entry.
+      if (fileType === "image") {
+        logger.warn(
+          `Cache miss for image: "${file.name}" (ID: ${fileId}). Re-converting...`
+        );
+        logger.warn(
+          "Available cache keys:",
+          Array.from(pdfCacheRef.current.keys())
+        );
+        try {
+          // Re-convert the image to PDF
+          const pdf = await convertImageToPdf(file);
+          pdfCacheRef.current.set(fileId, pdf);
+          enforcePdfCacheLimit(pdfCacheRef.current);
+          logger.log(
+            `Re-converted and cached image: "${file.name}" (ID: ${fileId})`
+          );
+          return pdf;
+        } catch (err) {
+          const errorMessage = err instanceof Error ? err.message : String(err);
+          throw new Error(
+            `Failed to convert image to PDF: "${file.name}" (ID: ${fileId}). ${errorMessage}`
+          );
+        }
+      }
+
+      // For PDFs, load from file
+      try {
+        const pdf = await loadPdfFromFile(file);
+        pdfCacheRef.current.set(fileId, pdf);
+        enforcePdfCacheLimit(pdfCacheRef.current);
+        logger.log(`Loaded and cached PDF: "${file.name}" (ID: ${fileId})`);
+        return pdf;
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : String(err);
+        throw new Error(
+          `Failed to load PDF: "${file.name}" (ID: ${fileId}). ${errorMessage}`
+        );
+      }
+    },
+    []
+  );
+
+  /**
+   * Validates and adds PDF files and images to the application state.
+   *
+   * Performs validation checks, rate limiting, and progressive processing.
+   * Soft caps apply for open-file count and pages per file; per-file size
+   * validation still applies.
+   *
+   * @param files - FileList or array of File objects to validate and add
+   * @param onError - Callback function to handle errors
+   */
+  const validateAndAddFiles = React.useCallback(
+    async (
+      files: FileList | ReadonlyArray<File>,
+      onError: (error: string | null) => void
+    ): Promise<void> => {
+      const fileArray = Array.from(files);
+      const isMobile = isMobileDevice();
+
+      // Enforce rate limiting between uploads
+      await enforceRateLimiting(lastUploadTimeRef);
+
+      // Read after the throttle so concurrent drops see files added meanwhile.
+      const currentPdfFiles = pdfFilesRef.current;
+
+      // Validate files before processing
+      const validationResult = validateFiles(fileArray, currentPdfFiles.length);
+      if (!validationResult.valid) {
+        onError(formatValidationErrors(validationResult.errors));
+        return;
+      }
+
+      // Process all files and collect results
+      const pdfFilesToAdd: PdfFile[] = [];
+      const validationErrors: string[] = [];
+      // Track names used in this batch to handle duplicates within the same upload
+      const usedNamesInBatch = new Set<string>();
+
+      for (let i = 0; i < fileArray.length; i++) {
+        const originalFile = fileArray[i];
+        if (!originalFile) continue;
+        let file: File = originalFile;
+        const fileIndex = currentPdfFiles.length + pdfFilesToAdd.length;
+
+        // Generate unique filename if this is a duplicate
+        const uniqueName = generateUniqueFileName(
+          file.name,
+          currentPdfFiles,
+          usedNamesInBatch
+        );
+        if (uniqueName !== file.name) {
+          // Create a new File object with the unique name
+          file = new File([file], uniqueName, { type: file.type });
+          logger.log(
+            `Renamed duplicate file '${originalFile.name}' to '${uniqueName}'`
+          );
+        }
+        usedNamesInBatch.add(uniqueName);
+
+        // Yield to browser before processing (important for large files and mobile)
+        await yieldToBrowserIfNeeded(file.size, isMobile, i > 0);
+
+        const result = await processFileSafely(
+          file,
+          fileIndex,
+          pdfCacheRef.current,
+          isMobile
+        );
+
+        if ("error" in result) {
+          validationErrors.push(result.error);
+        } else {
+          pdfFilesToAdd.push(result.pdfFile);
+          enforcePdfCacheLimit(pdfCacheRef.current);
+          logger.log(
+            `Successfully processed file '${file.name}' (${i + 1}/${fileArray.length})`
+          );
+        }
+
+        // Yield after processing to keep UI responsive
+        if (i < fileArray.length - 1) {
+          await yieldToBrowserIfNeeded(file.size, isMobile, true);
+        }
+      }
+
+      // Update state with successfully processed files
+      if (pdfFilesToAdd.length > 0) {
+        setPdfFiles((prev) => {
+          const next = [...prev, ...pdfFilesToAdd];
+          pdfFilesRef.current = next;
+          return next;
+        });
+      }
+
+      // Report errors or clear error state
+      if (validationErrors.length > 0) {
+        onError(formatValidationErrors(validationErrors));
+      } else if (pdfFilesToAdd.length > 0 || fileArray.length > 0) {
+        onError(null);
+      }
+    },
+    []
+  ); // Using ref instead of pdfFiles dependency for better performance
+
+  // Keep ref in sync with state
+  React.useEffect(() => {
+    pdfFilesRef.current = pdfFiles;
+  }, [pdfFiles]);
+
+  // Cleanup on unmount to prevent memory leaks
+  React.useEffect(() => {
+    // Capture refs at effect creation time to avoid stale closure in cleanup
+    const cacheRef = pdfCacheRef;
+    const filesRef = pdfFilesRef;
+
+    return () => {
+      // Clear PDF cache on unmount
+      cacheRef.current.clear();
+      logger.log("PDF cache cleared on unmount");
+
+      // Revoke all blob URLs for current files
+      filesRef.current.forEach((file: PdfFile) => {
+        safeRevokeObjectURL(file.url);
+      });
+    };
+  }, []);
+
+  // Update unified pages when files change
+  React.useEffect(() => {
+    if (pdfFiles.length > 0) {
+      const newUnifiedPages = createUnifiedPages(pdfFiles);
+      setUnifiedPages(newUnifiedPages);
+      // Initialize page order as sequential
+      setPageOrder(newUnifiedPages.map((p) => p.unifiedPageNumber));
+    } else {
+      setUnifiedPages([]);
+      setPageOrder([]);
+    }
+  }, [pdfFiles]);
+
+  const removeFile = React.useCallback((fileId: string): void => {
+    setPdfFiles((prev: PdfFile[]) => {
+      const file: PdfFile | undefined = prev.find(
+        (f: PdfFile) => f.id === fileId
+      );
+      if (file) {
+        safeRevokeObjectURL(file.url);
+      }
+      // Clear PDF from cache
+      pdfCacheRef.current.delete(fileId);
+      return prev.filter((f: PdfFile) => f.id !== fileId);
+    });
+  }, []);
+
+  const clearAll = React.useCallback((): void => {
+    setPdfFiles((prev: PdfFile[]) => {
+      // Clean up all blob URLs
+      prev.forEach((file: PdfFile) => {
+        safeRevokeObjectURL(file.url);
+      });
+      // Clear PDF cache
+      pdfCacheRef.current.clear();
+      return [];
+    });
+    setUnifiedPages([]);
+    setPageOrder([]);
+  }, []);
+
+  return {
+    pdfFiles,
+    unifiedPages,
+    pageOrder,
+    setPageOrder,
+    validateAndAddFiles,
+    removeFile,
+    clearAll,
+    getCachedPdf,
+  };
+}

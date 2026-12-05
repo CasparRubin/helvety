@@ -1,0 +1,36 @@
+# Helvety
+
+> Software products engineered, designed and made in Switzerland. Private, simple, clean. Browser tools for PDF and image editing, plus extensions and desktop apps.
+
+## Canonical URLs
+- [Home](https://helvety.com): Main landing page
+- [Privacy Policy](https://helvety.com/privacy): Current privacy policy
+- [Terms of Service](https://helvety.com/terms): Terms governing service use
+- [Impressum](https://helvety.com/impressum): Legal company information
+
+## Crawling And Indexing
+- Public pages are intended to be indexable by search and AI crawlers.
+- API paths (`/api`, `/store/api`, `/pdf/api`, `/image-editor/api`) are disallowed in gateway `https://helvety.com/robots.txt`.
+
+## Agent And Crawler Guides
+Per-zone `llms.txt` summaries. Public tool guides below are crawlable.
+- [Helvety Store](https://helvety.com/store/llms.txt)
+- [Helvety PDF](https://helvety.com/pdf/llms.txt)
+- [Helvety Image Editor](https://helvety.com/image-editor/llms.txt)
+
+## Cookies And Storage
+- Helvety web zones use browser localStorage for preferences (theme and PDF column layout). They do not set preference HTTP cookies. We do not use third-party analytics or advertising trackers. Full disclosure: [Privacy Policy §8](https://helvety.com/privacy#cookies).
+
+## Related apps and tools
+- [Helvety Store](https://helvety.com/store/products): Product specs, Store-hosted downloads (SPFx and desktop ZIPs), and install links (for example Chrome Web Store) from the catalog
+- [Helvety SPO Explorer](https://helvety.com/store/products/helvety-spo-explorer): SharePoint site switcher in the header
+- [Power Platform Configurator](https://helvety.com/store/products/helvety-power-platform-configurator): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements. Install from the Chrome Web Store: https://chromewebstore.google.com/detail/power-platform-configurat/mdneakhceachnimmejciaehnfjfabang
+- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Windows screenshots, Live Draw overlay, gallery, and built-in PNG editor
+- [Helvety PDF](https://helvety.com/pdf): Merge, reorder, rotate, extract, and add images to PDF pages in the browser (up to 100 MB per file, 20 open files, 200 pages per file). Files stay in your browser.
+- [Helvety Image Editor](https://helvety.com/image-editor): Annotate PNG, JPEG, or WebP in your browser with text, arrows, borders, highlights, blur regions, crop, and resize to a smaller file size. Layers and zoom. Up to 25 MB per image. Edits stay in your browser.
+
+## Licensing
+The helvety.com monorepo and separately distributed Helvety product repositories are released under AGPL-3.0-or-later. Always check the LICENSE file in the specific repository or release source link.
+
+## Source
+- [GitHub - helvety.com monorepo](https://github.com/CasparRubin/helvety): Web applications and shared packages (AGPL-3.0)

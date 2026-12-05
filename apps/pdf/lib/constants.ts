@@ -1,0 +1,212 @@
+/**
+ * PDF-app specific constants.
+ * For toast durations, use @helvety/shared/constants.
+ */
+
+/**
+ * Breakpoint values for responsive column layout (in pixels)
+ */
+export const BREAKPOINTS = {
+  /** Minimum width for showing the desktop/tablet column control */
+  MULTI_COLUMN: 1231,
+  /** Width threshold for 2-column default (below this is 1) */
+  TWO_COLUMN_DEFAULT: 1200,
+  /** Width threshold for 3-column default (below this is 2) */
+  THREE_COLUMN_DEFAULT: 1600,
+  /** Width threshold for 4-column default (below this is 3) */
+  FOUR_COLUMN_DEFAULT: 1900,
+} as const;
+
+/**
+ * Column configuration
+ */
+export const COLUMNS = {
+  /** Minimum number of columns for validation */
+  MIN: 1,
+  /** Maximum number of columns */
+  MAX: 6,
+  /** Default number of columns for widths below 1200px */
+  DEFAULT_SMALL: 1,
+  /** Default number of columns for widths from 1200px to 1599px */
+  DEFAULT_MEDIUM: 2,
+  /** Default number of columns for widths from 1600px to 1899px */
+  DEFAULT_LARGE: 3,
+  /** Default number of columns for widths at or above 1900px */
+  DEFAULT_XL: 4,
+} as const;
+
+/**
+ * Timeout delays (in milliseconds)
+ */
+export const DELAYS = {
+  /** Delay before revoking blob URLs after download */
+  BLOB_URL_CLEANUP: 100,
+} as const;
+
+/**
+ * LocalStorage keys
+ */
+export const STORAGE_KEYS = {
+  /** Key for storing column preference */
+  COLUMNS: "helvety-pdf-columns",
+} as const;
+
+/**
+ * Thumbnail quality configuration
+ */
+export const THUMBNAIL_QUALITY = {
+  /** Device pixel ratio for mobile screens (< 768px) */
+  MOBILE_DPR: 0.75,
+  /** Device pixel ratio for tablet screens (768px - 1230px) */
+  TABLET_DPR: 1.0,
+  /** Device pixel ratio for desktop screens (≥ 1230px) */
+  DESKTOP_DPR: 1.25,
+  /** Maximum device pixel ratio (cap) */
+  MAX_DPR: 1.5,
+  /** Minimum device pixel ratio */
+  MIN_DPR: 0.5,
+} as const;
+
+/**
+ * Thumbnail dimension limits
+ */
+export const THUMBNAIL_DIMENSIONS = {
+  /** Maximum thumbnail width in pixels */
+  MAX_WIDTH: 800,
+  /** Minimum thumbnail width in pixels */
+  MIN_WIDTH: 100,
+} as const;
+
+/**
+ * Intersection Observer configuration
+ */
+export const INTERSECTION_OBSERVER = {
+  /** Root margin for loading thumbnails (start loading before visible) */
+  LOAD_MARGIN: "200px",
+  /** Threshold for intersection detection */
+  THRESHOLD: 0.01,
+} as const;
+
+/**
+ * Progressive quality loading delays
+ */
+export const QUALITY_UPGRADE = {
+  /** Delay before upgrading quality after initial render (ms) */
+  DELAY: 1000,
+  /** Delay after scroll stops before upgrading quality (ms) */
+  SCROLL_DEBOUNCE: 500,
+} as const;
+
+/**
+ * Screen size breakpoints for quality calculation
+ */
+export const SCREEN_BREAKPOINTS = {
+  /** Mobile breakpoint (below this is mobile) */
+  MOBILE: 768,
+  /** Tablet breakpoint (below this is tablet, above is desktop) */
+  TABLET: 1230,
+} as const;
+
+/**
+ * PDF rendering delays and configuration
+ */
+export const PDF_RENDER = {
+  /** Max wait for the public worker script probe before failing init (ms) */
+  WORKER_PROBE_TIMEOUT_MS: 10_000,
+  /** Next-macrotask yield after document load before page render (ms); 0 = no extra wait */
+  DOCUMENT_READY_DELAY: 0,
+  /** Delay between render retry attempts (ms) */
+  RENDER_RETRY_DELAY: 1000,
+  /** Extra next-macrotask yield before page render after document ready (ms); 0 = no extra wait */
+  PAGE_RENDER_DELAY: 0,
+  /** Distance in pixels from viewport before unmounting thumbnails */
+  UNMOUNT_DISTANCE: 500,
+} as const;
+
+/**
+ * File upload limits and validation
+ */
+export const FILE_LIMITS = {
+  /** Minimum delay between uploads in milliseconds */
+  UPLOAD_RATE_LIMIT: 100,
+} as const;
+
+/**
+ * Cache management limits
+ */
+export const CACHE_LIMITS = {
+  /** Maximum number of PDF documents to cache in memory (desktop) */
+  MAX_CACHED_PDFS: 50,
+  /** Maximum number of PDF documents to cache in memory (mobile) */
+  MOBILE_MAX_CACHED_PDFS: 20,
+} as const;
+
+/**
+ * File processing configuration
+ */
+export const PROCESSING = {
+  /** Time between browser yields during file processing (ms) */
+  YIELD_INTERVAL: 50,
+  /** Time between browser yields on mobile (ms) - more frequent for better responsiveness */
+  MOBILE_YIELD_INTERVAL: 25,
+  /** File size threshold for considering a file "large" (for adaptive yielding, not blocking) */
+  LARGE_FILE_THRESHOLD: 10 * 1024 * 1024, // 10MB
+  /** Very large file threshold (for more aggressive yielding) */
+  VERY_LARGE_FILE_THRESHOLD: 50 * 1024 * 1024, // 50MB
+} as const;
+
+/**
+ * Operation timeouts (in milliseconds)
+ */
+export const TIMEOUTS = {
+  /** Timeout for PDF operations (60 seconds) */
+  OPERATION_TIMEOUT: 60000,
+  /** Timeout for file loading operations (30 seconds) */
+  FILE_LOAD_TIMEOUT: 30000,
+} as const;
+
+/**
+ * Rotation angle constants (in degrees)
+ */
+export const ROTATION_ANGLES = {
+  /** 90 degree rotation (quarter turn clockwise) */
+  QUARTER: 90,
+  /** 180 degree rotation (half turn) */
+  HALF: 180,
+  /** 270 degree rotation (three-quarter turn clockwise, or quarter turn counter-clockwise) */
+  THREE_QUARTER: 270,
+  /** Full rotation (360 degrees) */
+  FULL: 360,
+  /** Standard rotation increment for user actions */
+  INCREMENT: 90,
+} as const;
+
+/**
+ * Error message limits
+ */
+export const ERROR_LIMITS = {
+  /** Maximum length for error messages before truncation */
+  MAX_MESSAGE_LENGTH: 500,
+  /** Characters to show when truncating (for "...") */
+  TRUNCATE_SUFFIX_LENGTH: 3,
+} as const;
+
+/**
+ * Critical error patterns that should not be auto-dismissed
+ */
+export const CRITICAL_ERROR_PATTERNS = [
+  "Can't process",
+  "Can't load",
+  "Can't extract",
+  "Download failed",
+] as const;
+
+/**
+ * Filename constraints for file downloads
+ */
+export const FILENAME_LIMITS = {
+  /** Maximum filename length (Windows has 255 char limit, be conservative) */
+  MAX_LENGTH: 200,
+  /** Default filename when sanitization results in empty or invalid name */
+  DEFAULT_NAME: "download",
+} as const;
