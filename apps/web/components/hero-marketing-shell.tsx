@@ -22,10 +22,6 @@ const HERO_CTA_BUTTON_CLASS =
 const HEADLINE_CLASS =
   "text-foreground text-center text-lg font-semibold tracking-tight sm:text-xl md:text-2xl lg:text-[1.75rem] lg:leading-snug";
 
-/** Section label above the Store entry point. */
-const HERO_SECTION_TITLE_CLASS =
-  "text-muted-foreground px-3 text-[0.6875rem] font-medium tracking-[0.14em] uppercase";
-
 /**
  * Server-rendered marketing hero copy for `/`.
  * Company values render via {@link HeroCompanyValuesTagline}.
@@ -54,7 +50,6 @@ export function HeroMarketingShell() {
         </div>
 
         <div className="hero-enter-ctas mx-auto flex w-full max-w-md flex-col items-stretch gap-4 text-center">
-          <h2 className={HERO_SECTION_TITLE_CLASS}>Released Tools</h2>
           <Button
             size="lg"
             className={HERO_CTA_BUTTON_CLASS}
@@ -62,7 +57,7 @@ export function HeroMarketingShell() {
             nativeButton={false}
           >
             <PackageOpen className="size-5 shrink-0" aria-hidden="true" />
-            View all products
+            View our products
             <ChevronRight
               className="size-4 shrink-0 transition-transform group-hover/button:translate-x-0.5"
               aria-hidden="true"

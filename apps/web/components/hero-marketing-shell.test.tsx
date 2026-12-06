@@ -85,7 +85,8 @@ describe("HeroMarketingShell", () => {
     expect(html).not.toContain("sm:text-left");
     expect(html).toContain("hero-enter-brand");
     expect(html).toContain("hero-enter-ctas");
-    expect(html).toContain("View all products");
+    expect(html).toContain("View our products");
+    expect(html).not.toContain("View all products");
     expect(html).not.toContain("Inspect the source and verify our claims.");
     expect(html).not.toContain("Helvety Cloud");
     expect(html).not.toContain("Browse other products");
@@ -93,7 +94,7 @@ describe("HeroMarketingShell", () => {
     expect(html).not.toContain("M365");
     expect(html).not.toContain("End-to-end encrypted open-space workspace");
     expect(html).not.toContain("Free browser tools and Microsoft 365 apps");
-    expect(html).toContain("Released Tools");
+    expect(html).not.toContain("Released Tools");
     expect(html.replaceAll("&#x27;", "'")).not.toContain(
       "What we're working on"
     );

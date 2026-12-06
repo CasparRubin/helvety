@@ -7,7 +7,7 @@ Gateway app for `helvety.com` and public legal/SEO surfaces.
 
 ## Key Features
 
-- **Home (`/`):** [`HeroMarketingShell`](components/hero-marketing-shell.tsx) from [`app/page.tsx`](app/page.tsx) server-renders a brand-first hero: **open-source software** title, static **Made in Switzerland** (Switzerland in brand red), company-values tagline (`private · simple · clean` from `HELVETY_COMPANY_VALUES_TAGLINE`) via [`HeroCompanyValuesTagline`](components/hero-company-values-tagline.tsx), plain themed `bg-background`, and light CSS enter motion. Under the brand block, the **Released Tools** label sits above the primary **View all products** CTA, deep-linked to `urls.storeProducts` (`/store/products`; no Microsoft 365 mention). Individual product links live in the Store catalog and app switcher, not on the gateway hero. The homepage response includes a `Speculation-Rules` header (rules in [`public/speculation/store-products.json`](public/speculation/store-products.json)) that eager-prerenders that catalog URL only.
+- **Home (`/`):** [`HeroMarketingShell`](components/hero-marketing-shell.tsx) from [`app/page.tsx`](app/page.tsx) server-renders a brand-first hero: **open-source software** title, static **Made in Switzerland** (Switzerland in brand red), company-values tagline (`private · simple · clean` from `HELVETY_COMPANY_VALUES_TAGLINE`) via [`HeroCompanyValuesTagline`](components/hero-company-values-tagline.tsx), plain themed `bg-background`, and light CSS enter motion. Under the brand block sits the primary **View our products** CTA, deep-linked to `urls.storeProducts` (`/store/products`; no Microsoft 365 mention). Individual product links live in the Store catalog and app switcher, not on the gateway hero. The homepage response includes a `Speculation-Rules` header (rules in [`public/speculation/store-products.json`](public/speculation/store-products.json)) that eager-prerenders that catalog URL only.
 - **Public shell:** [`app/layout.tsx`](app/layout.tsx) composes `HelvetyPublicShellRootLayout` (`mainVariant: "scroll-area"`; the shell injects `HelvetyThemeInitScript` in `<head>`). The gateway uses the shared shell defaults plus `bodyClassName="overflow-x-clip"` so theme background paint stays stable without hero-specific overflow escapes. See [`packages/ui/README.md`](../../packages/ui/README.md). Root [`loading.tsx`](app/loading.tsx) uses shared `HelvetyShellRouteLoading` (`@helvety/ui/helvety-shell-route-loading`).
 - **Legal pages (`/privacy`, `/terms`, `/impressum`):** shared shell via [`LegalPageShell`](components/legal-document.tsx) and [`legal.css`](app/legal.css). Privacy tables use `LegalTableWrap` + shadcn [`@helvety/ui/table`](../../packages/ui/src/table.tsx) (`layout="scroll"` for processors, `layout="cards"` with `data-label` for the cookies/localStorage table on small screens).
 - Multi-zone gateway rewrites for `/store`, `/pdf`, `/image-editor`
@@ -57,7 +57,7 @@ bun run test:watch
 bun run test:coverage
 ```
 
-Hero coverage lives in [`hero-marketing-shell.test.tsx`](components/hero-marketing-shell.test.tsx) (copy/CTA wiring; mocks `next/link` only). Homepage composition is asserted in [`app/home-page-wiring.test.ts`](app/home-page-wiring.test.ts).
+Hero coverage lives in [`hero-marketing-shell.test.tsx`](components/hero-marketing-shell.test.tsx) (copy/CTA wiring). Homepage composition is asserted in [`app/home-page-wiring.test.ts`](app/home-page-wiring.test.ts).
 
 For monorepo setup and `ci:check` / `ci:release` commands, use the root [`README.md`](../../README.md).
 
