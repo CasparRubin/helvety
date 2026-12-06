@@ -177,8 +177,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="text-foreground">Helvety Screen Tools</strong>:
-            Windows desktop app for capture and Live Draw, distributed
-            separately from the browser tools above.
+            Desktop app for capture and Live Draw, distributed separately from
+            the browser tools above.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm">

@@ -56,6 +56,8 @@ function platformsFromRunsOn(runsOn: string): string[] {
       return ["SharePoint Online", "Microsoft 365"];
     case "Edge & Chrome":
       return ["Microsoft Edge", "Google Chrome"];
+    case "Windows, macOS & Linux":
+      return ["Windows", "macOS", "Linux"];
     case "Windows 10 & 11":
     case "Windows 11":
       return ["Windows"];
@@ -382,7 +384,7 @@ const powerPlatformConfigurator: SoftwareProduct = {
 };
 
 /**
- * Helvety Screen Tools - Windows screenshot and live annotation utility
+ * Helvety Screen Tools - cross-platform screenshot and live annotation utility
  */
 const cHelvetyScreenTools = cardCore("helvety-screen-tools", "software");
 const helvetyScreenTools: SoftwareProduct = {
@@ -395,12 +397,12 @@ const helvetyScreenTools: SoftwareProduct = {
   ...catalogArtwork("helvety-screen-tools"),
   description: {
     intro:
-      "Use a global shortcut to freeze the screen, snap to a window or drag a rectangle, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or shrink the exported PNG with Resize.",
+      "Use a global shortcut to freeze the screen, snap to a window or drag a rectangle, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize the image. Captures and edits stay on your device.",
     sections: [
       {
         heading: "Distribution",
         kind: "paragraph",
-        body: `${HELVETY_FREE_SOURCE_FEATURE}; see the repository LICENSE for the exact open-source terms. Releases live on GitHub. Use the Open releases button on this page, choose the architecture that matches your machine, and download the ZIP.`,
+        body: `${HELVETY_FREE_SOURCE_FEATURE}; see the repository LICENSE for the exact open-source terms. Releases live on GitHub. Use the Open releases button on this page, choose the build for your platform, and install it.`,
       },
       {
         heading: "Workflow highlights",
@@ -408,16 +410,18 @@ const helvetyScreenTools: SoftwareProduct = {
         items: [
           "Frozen overlay selection with window snap or free regions.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
-          "Home gallery of PNG captures with Recycle Bin delete.",
+          "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
           "Built-in PNG editor: Canvas, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
-          "Separate hotkeys for capture and Live Draw, including modifier keys.",
-          "Tray behavior, optional autostart on packaged builds, and quality tuning from Settings.",
+          "Layer list, undo and redo, and flattened PNG export.",
+          "Separate global chords for capture and Live Draw.",
+          "Tray behavior, optional current-user autostart, and portable mode.",
+          "Windows, macOS, and Linux builds.",
         ],
       },
       {
         heading: "Documentation",
         kind: "paragraph",
-        body: "Packaging modes, keyboard maps, and release notes stay in the project README so the latest details are always next to the source.",
+        body: "Packaging modes, keyboard maps, Linux Wayland notes, and release notes stay in the project README so the latest details are always next to the source.",
       },
     ],
   },
@@ -425,11 +429,13 @@ const helvetyScreenTools: SoftwareProduct = {
     "Global hotkey screenshot capture",
     "Frozen-screen selection overlay with window snapping",
     "Live Draw fullscreen annotation overlay",
-    "Home gallery of PNG captures with Recycle Bin delete",
-    "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier, color picker, and Resize (10–100%, never enlarge, measured PNG size, fit under a max KB, saves *_resized.png)",
+    "Home gallery of PNG captures grouped by date",
+    "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier, color picker, and Resize",
+    "Layer list with undo and redo",
     "Shape tools: arrows, lines, rectangles, circles, ellipses, and free draw",
-    "Configurable hotkeys and shortcut modifiers",
+    "Portable mode and optional current-user autostart",
     "System tray support with settings-driven behavior",
+    "Windows, macOS, and Linux builds",
     HELVETY_FREE_SOURCE_FEATURE,
   ],
   pricing: {
@@ -451,12 +457,16 @@ const helvetyScreenTools: SoftwareProduct = {
     ],
   },
   links: {
-    website: "https://github.com/CasparRubin/helvety.screentools/releases",
-    github: "https://github.com/CasparRubin/helvety.screentools",
+    website: "https://github.com/Helvety-by-Rubin/Screen-Tools/releases",
+    github: "https://github.com/Helvety-by-Rubin/Screen-Tools",
   },
   software: {
     fileFormat: "zip",
-    requirements: ["Windows 10 or Windows 11"],
+    requirements: [
+      "Windows 10 or Windows 11",
+      "macOS 12 or later",
+      "Linux with AppImage support (X11 recommended)",
+    ],
     licenseType: "free",
     installationSteps: [
       {
@@ -465,25 +475,30 @@ const helvetyScreenTools: SoftwareProduct = {
           "Use the Open releases button on this page to open the Helvety Screen Tools GitHub Releases page.",
       },
       {
-        title: "Download the ZIP asset",
+        title: "Download the build for your platform",
         description:
-          "Choose the latest release and download the ZIP for your platform (for example win-x64 or win-arm64).",
+          "Choose the latest release and download the Windows portable ZIP or NSIS setup, the macOS DMG, or the Linux AppImage.",
       },
       {
-        title: "Extract the archive",
+        title: "Install on Windows",
         description:
-          "Extract the ZIP to a folder you keep on disk, then open that folder in File Explorer.",
+          "Extract the portable ZIP anywhere and run helvety-screen-tools.exe, or run the NSIS setup for a per-user install. Neither requires administrator rights.",
       },
       {
-        title: "Run the app",
+        title: "Install on macOS or Linux",
         description:
-          "Start helvety.screentools.exe from the extracted folder and configure hotkeys in Settings if needed.",
+          "Open the DMG and copy the app to Applications, or make the AppImage executable and run it. macOS asks for Accessibility and Screen Recording permission for global hotkeys and capture.",
+      },
+      {
+        title: "Configure hotkeys",
+        description:
+          "Open Settings to adjust the capture and Live Draw chords and tray behavior. Linux Wayland compositors may limit capture and global hotkeys; X11 is the supported path today.",
       },
     ],
   },
   metadata: {
     targetAudience: [
-      "Windows users creating screenshots",
+      "Windows, macOS, and Linux users creating screenshots",
       "Developers and support teams",
       "Presenters and educators",
     ],
@@ -492,8 +507,9 @@ const helvetyScreenTools: SoftwareProduct = {
       "screenshot",
       "screen capture",
       "annotation",
-      "windows",
-      "winui",
+      "desktop",
+      "macos",
+      "linux",
       "live draw",
       "hotkey",
       "gallery",

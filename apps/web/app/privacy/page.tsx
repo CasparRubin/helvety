@@ -210,9 +210,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong className="text-foreground">Helvety Screen Tools:</strong>{" "}
-            Windows desktop app distributed outside this monorepo. Screenshot,
-            Live Draw, gallery, and editor content stays on your device in
-            normal operation.
+            Desktop app distributed outside this monorepo. Screenshot, Live
+            Draw, gallery, and editor content stays on your device in normal
+            operation.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm">
@@ -328,8 +328,8 @@ export default function PrivacyPage() {
                   <TableCell>Package delivery</TableCell>
                   <TableCell>
                     GitHub Releases for public .sppkg downloads and Helvety
-                    Screen Tools ZIPs; public Supabase Storage for Helvety Power
-                    Platform Tools ZIP
+                    Screen Tools installers; public Supabase Storage for Helvety
+                    Power Platform Tools ZIP
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -353,10 +353,11 @@ export default function PrivacyPage() {
         </p>
         <p className="text-muted-foreground mt-4 text-sm">
           Microsoft 365, SharePoint / Power Platform runtimes, browser vendors,
-          and Windows operate under their own terms when you use SPO Explorer,
-          Power Platform Configurator, Screen Tools, or Helvety Power Platform
-          Tools. We do not sell personal data. This subprocessors list may
-          change; material changes will be reflected on this page.
+          and desktop operating system vendors operate under their own terms
+          when you use SPO Explorer, Power Platform Configurator, Screen Tools,
+          or Helvety Power Platform Tools. We do not sell personal data. This
+          subprocessors list may change; material changes will be reflected on
+          this page.
         </p>
       </section>
 

@@ -149,8 +149,8 @@ export default function ImpressumPage() {
           </li>
           <li>
             <strong className="text-foreground">Helvety Screen Tools</strong>:
-            Windows desktop capture, Live Draw overlay, gallery, and built-in
-            PNG editor.
+            Desktop capture, Live Draw overlay, gallery, and built-in PNG
+            editor.
           </li>
           <li>
             <strong className="text-foreground">Helvety Image Editor</strong>:

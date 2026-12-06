@@ -6,7 +6,7 @@ Monorepo for Helvety **web applications** served from **helvety.com** (Next.js p
 
 Helvety is a Next.js monorepo for apps served under `helvety.com` paths:
 
-- Other Helvety products (browser extensions, SPFx controls, Windows desktop tools, and similar) are **distributed separately** from their own repositories; where source is published for those products, the applicable repository `LICENSE` file governs it. The [Helvety Store catalog](https://helvety.com/store/products) lists product pages with Store-hosted downloads (for example SPFx and desktop ZIPs), Chrome Web Store install links (for example Power Platform Configurator), and other install or source links across the full product line (zone root `/store` redirects to that catalog).
+- Other Helvety products (browser extensions, SPFx controls, desktop tools, and similar) are **distributed separately** from their own repositories; where source is published for those products, the applicable repository `LICENSE` file governs it. The [Helvety Store catalog](https://helvety.com/store/products) lists product pages with Store-hosted downloads (for example the SPFx package), Chrome Web Store install links (for example Power Platform Configurator), and other install or source links across the full product line (zone root `/store` redirects to that catalog).
 - Public gateway and tools: `web`, `store`, `pdf`, `image-editor`
 - Shared packages: `@helvety/shared`, `@helvety/ui` (components, `globals.css`, and production Tailwind/PostCSS packages for Vercel builds), `@helvety/config` (shared config entrypoints), `@helvety/dev-deps` (canonical toolchain versions), `@helvety/brand`, `@helvety/extension-chrome` (shared UI chrome for external extension repos such as Power Platform Configurator)
 

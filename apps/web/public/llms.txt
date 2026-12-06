@@ -22,10 +22,10 @@ Per-zone `llms.txt` summaries. Public tool guides below are crawlable.
 - Helvety web zones use browser localStorage for preferences (theme and PDF column layout). They do not set preference HTTP cookies. We do not use third-party analytics or advertising trackers. Full disclosure: [Privacy Policy §8](https://helvety.com/privacy#cookies).
 
 ## Related apps and tools
-- [Helvety Store](https://helvety.com/store/products): Product specs, Store-hosted downloads (SPFx and desktop ZIPs), and install links (for example Chrome Web Store) from the catalog
+- [Helvety Store](https://helvety.com/store/products): Product specs, Store-hosted download links (SPFx packages), and install links (for example Chrome Web Store) from the catalog
 - [Helvety SPO Explorer](https://helvety.com/store/products/helvety-spo-explorer): SharePoint site switcher in the header
 - [Power Platform Configurator](https://helvety.com/store/products/helvety-power-platform-configurator): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements. Install from the Chrome Web Store: https://chromewebstore.google.com/detail/power-platform-configurat/mdneakhceachnimmejciaehnfjfabang
-- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Windows screenshots, Live Draw overlay, gallery, and built-in PNG editor
+- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Cross-platform screenshots, Live Draw overlay, gallery, and built-in PNG editor
 - [Helvety PDF](https://helvety.com/pdf): Merge, reorder, rotate, extract, and add images to PDF pages in the browser (up to 100 MB per file, 20 open files, 200 pages per file). Files stay in your browser.
 - [Helvety Image Editor](https://helvety.com/image-editor): Annotate PNG, JPEG, or WebP in your browser with text, arrows, borders, highlights, blur regions, crop, and resize to a smaller file size. Layers and zoom. Up to 25 MB per image. Edits stay in your browser.
 

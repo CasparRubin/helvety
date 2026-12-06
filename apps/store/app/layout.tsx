@@ -32,7 +32,7 @@ export const metadata = createHelvetyProductMetadata({
     "SharePoint",
     "power automate",
     "screen tools",
-    "windows screenshot",
+    "desktop screenshot",
     "live draw",
   ],
   siteName: "Helvety Store",

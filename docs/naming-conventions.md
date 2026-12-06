@@ -87,7 +87,7 @@ Three legacy browser-extension listings were merged into **Power Platform Config
 
 **Regression tests:** `@helvety/shared/customer-copy-guardrails` lists user-facing copy paths; `customer-copy-em-dash.test.ts`, `store-copy-guardrails.test.ts`, `seo-customer-copy.test.ts`, and per-app `layout-metadata.test.ts` files use **`assertNoEmDashInCustomerCopy`**, **`assertLicenseFreeSeoCopy`**, and **`assertSwissOriginInSeoCopy`** from `@helvety/shared/test-utils/customer-copy-test-helpers`. **`bun run consistency:customer-copy`** scans user-facing files and app UI `.tsx` for U+2014 em-dashes; **`bun run consistency:install-manifest-metadata`** keeps PWA `manifest.json` descriptions aligned with shared SEO constants.
 
-- **Root README and root `package.json` `description`**: describe this repository as **helvety.com web applications** (Next.js path zones and shared packages). Do not imply that every Helvety product line (browser extensions, SPFx, WinUI tools, and so on) is developed or released only from this tree; the README overview already points at separately distributed software and the Store.
+- **Root README and root `package.json` `description`**: describe this repository as **helvety.com web applications** (Next.js path zones and shared packages). Do not imply that every Helvety product line (browser extensions, SPFx, desktop tools, and so on) is developed or released only from this tree; the README overview already points at separately distributed software and the Store.
 
 ## User-visible errors (product copy)
 

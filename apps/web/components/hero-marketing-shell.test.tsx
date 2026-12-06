@@ -3,9 +3,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { HELVETY_COMPANY_VALUES_TAGLINE } from "@helvety/shared/licensing";
-import { POWER_PLATFORM_CONFIGURATOR_CHROME_WEB_STORE_URL } from "@helvety/shared/power-platform-configurator-copy";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   HERO_COMPANY_VALUES_TAGLINE_DISPLAY,
@@ -20,16 +19,6 @@ const shellPath = join(
 
 /** Flags pictographs and most emoji sequences in customer-facing hero markup. */
 const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
-
-vi.mock("next/link", () => ({
-  default: ({
-    children,
-    href,
-  }: {
-    children: React.ReactNode;
-    href: string;
-  }) => <a href={href}>{children}</a>,
-}));
 
 describe("HeroMarketingShell", () => {
   it("wires open-source software title, company values, and static Switzerland line", () => {
@@ -108,33 +97,25 @@ describe("HeroMarketingShell", () => {
     expect(html.replaceAll("&#x27;", "'")).not.toContain(
       "What we're working on"
     );
-    expect(html).toContain("Helvety PDF");
-    expect(html).toContain("Helvety Image Editor");
-    expect(html).toContain("Power Platform Configurator");
-    expect(html).toContain("Merge, rotate, and edit PDF pages.");
-    expect(html).toContain("Annotate, crop, and resize images.");
-    expect(html).toContain("Tune Power Automate and Power Apps.");
-    expect(html).toContain("Screenshots and Live Draw on Windows.");
-    expect(html).not.toContain("Chrome Web Store");
-    expect(html).toContain("Helvety Screen Tools");
-    expect(hrefs).toContain("/pdf");
-    expect(hrefs).toContain("/image-editor");
-    expect(hrefs).toContain(POWER_PLATFORM_CONFIGURATOR_CHROME_WEB_STORE_URL);
-    expect(hrefs).toContain("/store/products/helvety-screen-tools");
-    expect(hrefs).toContain("/store/products");
-    expect(hrefs).not.toContain("/store");
-    expect(html).toContain('target="_blank"');
-    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).not.toContain("Helvety PDF");
+    expect(html).not.toContain("Helvety Image Editor");
+    expect(html).not.toContain("Power Platform Configurator");
+    expect(html).not.toContain("Helvety Screen Tools");
+    expect(hrefs).toEqual(["/store/products"]);
+    expect(html).not.toContain('target="_blank"');
+    expect(html).not.toContain('rel="noopener noreferrer"');
     expect(hrefs).not.toContain("https://helvety.cloud");
     expect(html).not.toMatch(EMOJI_PATTERN);
   });
 
-  it("links Store via urls.storeProducts", () => {
+  it("links Store via urls.storeProducts only", () => {
     const src = readFileSync(shellPath, "utf8");
     expect(src).toContain("urls.storeProducts");
-    expect(src).toContain("urls.pdf");
-    expect(src).toContain("urls.imageEditor");
-    expect(src).toContain("POWER_PLATFORM_CONFIGURATOR_CHROME_WEB_STORE_URL");
+    expect(src).not.toContain("urls.pdf");
+    expect(src).not.toContain("urls.imageEditor");
+    expect(src).not.toContain(
+      "POWER_PLATFORM_CONFIGURATOR_CHROME_WEB_STORE_URL"
+    );
     expect(src).not.toContain("urls.cloud");
     expect(src).not.toContain("getLocalAppHref(urls.store)");
   });

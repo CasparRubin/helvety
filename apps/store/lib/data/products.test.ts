@@ -109,7 +109,7 @@ describe("store product catalog", () => {
     ).toEqual(["Microsoft Edge", "Google Chrome"]);
     expect(
       getProductBySlug("helvety-screen-tools")?.metadata?.platforms
-    ).toEqual(["Windows"]);
+    ).toEqual(["Windows", "macOS", "Linux"]);
     expect(getProductBySlug("helvety-pdf")?.metadata?.platforms).toEqual([
       "Web",
     ]);
@@ -343,6 +343,16 @@ describe("store product catalog", () => {
     );
   });
 
+  it("Helvety Screen Tools store listing points links at the org repository", () => {
+    const product = getProductBySlug("helvety-screen-tools");
+    expect(product?.links?.github).toBe(
+      "https://github.com/Helvety-by-Rubin/Screen-Tools"
+    );
+    expect(product?.links?.website).toBe(
+      "https://github.com/Helvety-by-Rubin/Screen-Tools/releases"
+    );
+  });
+
   it("open-source software listings use shared published-source wording (Store About copy)", () => {
     for (const slug of [
       "helvety-spo-explorer",
@@ -379,8 +389,10 @@ describe("store product catalog", () => {
     );
     expect(getProductBySlug("helvety-screen-tools")?.features).toEqual(
       expect.arrayContaining([
-        "Home gallery of PNG captures with Recycle Bin delete",
-        "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier, color picker, and Resize (10–100%, never enlarge, measured PNG size, fit under a max KB, saves *_resized.png)",
+        "Home gallery of PNG captures grouped by date",
+        "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier, color picker, and Resize",
+        "Layer list with undo and redo",
+        "Windows, macOS, and Linux builds",
       ])
     );
   });

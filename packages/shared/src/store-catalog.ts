@@ -111,10 +111,10 @@ const STORE_PRODUCT_CARDS_BASE = [
     slug: "helvety-screen-tools",
     name: "Helvety Screen Tools",
     shortDescription:
-      "Windows app for hotkey screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
+      "Cross-platform desktop app for hotkey screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
     releaseDate: "2026-04-21",
     type: "software",
-    runsOn: "Windows 10 & 11",
+    runsOn: "Windows, macOS & Linux",
     isFree: true,
     isOpenSource: true,
   },
