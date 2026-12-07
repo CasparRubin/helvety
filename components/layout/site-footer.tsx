@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { HelvetyLogo } from "@/components/brand/helvety-mark";
+import { SwissDivider } from "@/components/ui/swiss-divider";
 import {
   COMPANY,
   CONTACT_EMAIL,
@@ -11,7 +12,8 @@ import { PRODUCTS } from "@/lib/products";
 
 export function SiteFooter() {
   return (
-    <footer className="border-border bg-background border-t">
+    <footer className="bg-background">
+      <SwissDivider direction="rtl" delayMs={1200} />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand column */}

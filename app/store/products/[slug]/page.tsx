@@ -15,7 +15,7 @@ import { ScreenshotGallery } from "@/components/store/screenshot-gallery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY, SITE_URL } from "@/lib/config";
 import { getAllProducts, getProductBySlug } from "@/lib/products";
 
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      <Separator className="my-12" />
+      <SwissDivider accent fade className="my-12" />
 
       {/* Features & Details */}
       <div className="grid gap-12 lg:grid-cols-12">

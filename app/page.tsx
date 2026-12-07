@@ -4,22 +4,23 @@ import Link from "next/link";
 import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { HeroGrid } from "@/components/ui/hero-grid";
+import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY, GITHUB_ORG_URL } from "@/lib/config";
 import { PRODUCTS } from "@/lib/products";
 
 const VALUES = [
   {
     label: "Private",
-    detail: "Browser tools run locally. No accounts, no uploads, no analytics.",
+    detail: "No accounts, no uploads, no analytics.",
   },
   {
     label: "Simple",
-    detail:
-      "Focused utilities for PDFs, screenshots, annotations, and extensions.",
+    detail: "Calm, focused interfaces built to get out of your way.",
   },
   {
     label: "Clean",
-    detail: "Public source code on GitHub under AGPL-3.0-or-later.",
+    detail: "Quality, verifiable open-source code.",
   },
 ] as const;
 
@@ -27,8 +28,9 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col">
       {/* Hero */}
-      <section className="border-border border-b">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+      <section className="relative overflow-hidden">
+        <HeroGrid />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-3xl space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <HelvetyLogo className="border-border/60 h-9 w-auto rounded-md border shadow-2xs sm:h-10" />
@@ -99,8 +101,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SwissDivider accent fade />
+
       {/* Compact Swiss Values Strip */}
-      <section className="border-border border-b">
+      <section>
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="divide-border grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
             {VALUES.map((item, idx) => (
@@ -124,6 +128,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <SwissDivider direction="rtl" fade delayMs={2500} />
 
       {/* Editorial Product Directory (distinct from visual Store cards) */}
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20">

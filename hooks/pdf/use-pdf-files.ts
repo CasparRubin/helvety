@@ -90,10 +90,7 @@ async function processFileSafely(
   const result = await processFile(file, fileIndex, pdfCache, isMobile);
 
   if ("error" in result) {
-    logger.logUnexpectedError(
-      `Failed to process file '${file.name}'`,
-      result.error
-    );
+    logger.warn(`Could not process file '${file.name}':`, result.error);
   }
 
   return result;

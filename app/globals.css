@@ -137,3 +137,115 @@
     @apply font-sans;
   }
 }
+
+/* Whisper-subtle Swiss architectural surface patterns */
+.bg-swiss-grid {
+  background-image:
+    radial-gradient(
+      circle at 0 0,
+      color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 28%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 28%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+.bg-swiss-hero-glow {
+  background: radial-gradient(
+    ellipse 55% 60% at 22% 28%,
+    color-mix(in oklab, var(--swiss-red) 5%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 2.5%, transparent) 45%,
+    transparent 100%
+  );
+}
+
+.bg-swiss-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Smooth luminous pulse travelling across the full 1px hairline separator */
+@keyframes swiss-beam-ltr {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes swiss-beam-rtl {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.animate-swiss-beam-ltr {
+  animation: swiss-beam-ltr 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-swiss-beam-rtl {
+  animation: swiss-beam-rtl 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes swiss-beam-ttb {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-swiss-beam-ttb {
+  animation: swiss-beam-ttb 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-swiss-beam-ltr,
+  .animate-swiss-beam-rtl,
+  .animate-swiss-beam-ttb {
+    animation: none;
+    opacity: 0;
+  }
+}
