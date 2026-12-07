@@ -15,7 +15,7 @@ const VALUES = [
   {
     label: "Simple",
     detail:
-      "Focused utilities for PDFs, screenshots, annotations, and Microsoft 365.",
+      "Focused utilities for PDFs, screenshots, annotations, and extensions.",
   },
   {
     label: "Clean",
@@ -51,7 +51,7 @@ export default function HomePage() {
 
             <p className="text-muted-foreground max-w-2xl text-base leading-relaxed sm:text-lg">
               {COMPANY.description}. Free desktop apps, local browser tools, and
-              Microsoft 365 extensions.
+              extensions.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

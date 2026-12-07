@@ -6,7 +6,7 @@ import { getAllProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: `Open-source desktop apps, browser tools, and Microsoft 365 extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
+  description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
   alternates: {
     canonical: `${SITE_URL}/store/products`,
   },

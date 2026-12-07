@@ -83,7 +83,7 @@ export default function TermsPage() {
         <p className="text-muted-foreground text-sm leading-relaxed">
           You remain solely responsible for files you open in Helvety PDF,
           Helvety Image Editor, or Helvety Screen Tools. Keep backups of
-          important files—local browser tools can lose unsaved work if the tab
+          important files. Local browser tools can lose unsaved work if the tab
           closes.
         </p>
       </LegalSection>

@@ -23,7 +23,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy Policy for ${COMPANY.name} — How we handle your data under Swiss nDSG.`,
+  description: `Privacy Policy for ${COMPANY.name}. How we handle your data under Swiss nDSG.`,
   alternates: {
     canonical: `${SITE_URL}/privacy`,
   },

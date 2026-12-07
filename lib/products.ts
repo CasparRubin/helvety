@@ -97,7 +97,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Distribution",
         kind: "paragraph",
-        body: "Free with published source on GitHub under AGPL-3.0-or-later. Releases live on GitHub—download the build for your platform and install without creating an account.",
+        body: "Free with published source on GitHub under AGPL-3.0-or-later. Releases live on GitHub. Download the build for your platform and install without creating an account.",
       },
       {
         heading: "Workflow highlights",
@@ -205,7 +205,7 @@ export const PRODUCTS: readonly Product[] = [
       "Per-layer property controls (color, stroke, blur, dim, corner radius, font size)",
       "Zoom and fit-to-view for large screenshots",
       "PNG and JPEG export",
-      "Up to 25 MB per image — 100% local processing",
+      "Up to 25 MB per image, 100% local processing",
       "No login or account required",
       "Light & dark mode",
     ],
@@ -239,7 +239,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Privacy by architecture",
         kind: "paragraph",
-        body: "No account is required. All PDF parsing, thumbnail rendering, merging, rotation, and extraction run locally inside your browser—just like an offline desktop editor.",
+        body: "No account is required. All PDF parsing, thumbnail rendering, merging, rotation, and extraction run locally inside your browser, just like an offline desktop editor.",
       },
       {
         heading: "What you can do",
@@ -252,7 +252,7 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     features: [
-      "100% client-side processing — zero server uploads",
+      "100% client-side processing with zero server uploads",
       "Merge multiple PDFs and images into one document",
       "Drag & drop page reordering with live thumbnails",
       "Rotate pages in 90° increments",
@@ -317,7 +317,7 @@ export const PRODUCTS: readonly Product[] = [
           "Adjusts flow and run URLs on supported Power Automate hosts while active.",
           "Paused mode disables URL rewrites while keeping the extension installed.",
           "Power Apps helpers run only on supported model-driven record forms using the client-side Xrm API.",
-          "Preferences stay in local browser storage—no data is sent to Helvety servers.",
+          "Preferences stay in local browser storage; no data is sent to Helvety servers.",
         ],
       },
     ],
@@ -382,7 +382,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Deployment & permissions",
         kind: "paragraph",
-        body: "Free, with published source on GitHub under AGPL-3.0-or-later. Tenant-deployed via the SharePoint App Catalog. End users only see sites they already have Microsoft 365 permissions for—no separate Helvety account exists.",
+        body: "Free, with published source on GitHub under AGPL-3.0-or-later. Tenant-deployed via the SharePoint App Catalog. End users only see sites they already have Microsoft 365 permissions for, and no separate Helvety account exists.",
       },
       {
         heading: "Day-to-day workflow",

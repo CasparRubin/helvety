@@ -41,4 +41,12 @@ describe("Helvety product catalog", () => {
       POWER_PLATFORM_CONFIGURATOR.publicSummary.length
     ).toBeLessThanOrEqual(132);
   });
+
+  it("never uses em-dashes in public product or company copy", () => {
+    const serialized = JSON.stringify({
+      company: COMPANY,
+      products: getAllProducts(),
+    });
+    expect(serialized).not.toContain("\u2014");
+  });
 });

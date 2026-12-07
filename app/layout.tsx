@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${COMPANY.shortName} — ${COMPANY.description}`,
+    default: `${COMPANY.shortName} | ${COMPANY.description}`,
     template: `%s | ${COMPANY.shortName}`,
   },
   description: `${COMPANY.description}. ${COMPANY.closingLine} ${COMPANY.valuesTagline}.`,
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: COMPANY.shortName,
     url: SITE_URL,
-    title: `${COMPANY.shortName} — Swiss Open-Source Software`,
+    title: `${COMPANY.shortName} | Swiss Open-Source Software`,
     description: `${COMPANY.description}. ${COMPANY.closingLine}`,
   },
   twitter: {
     card: "summary",
-    title: `${COMPANY.shortName} — Swiss Open-Source Software`,
+    title: `${COMPANY.shortName} | Swiss Open-Source Software`,
     description: `${COMPANY.description}. ${COMPANY.closingLine}`,
   },
 };

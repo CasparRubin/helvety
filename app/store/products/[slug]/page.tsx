@@ -173,7 +173,7 @@ export default async function ProductDetailPage({
       {/* Features & Details */}
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="space-y-12 lg:col-span-7">
-          {/* Key Capabilities — Swiss specification grid */}
+          {/* Key Capabilities: Swiss specification grid */}
           <section className="space-y-4">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-foreground text-xl font-semibold tracking-tight">

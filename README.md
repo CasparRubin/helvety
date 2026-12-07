@@ -6,11 +6,11 @@ Swiss Software Engineering - Applications, Extensions and Process Automation.
 
 This repository contains the [helvety.com](https://helvety.com) Next.js web application:
 
-- `/` — Brand overview & product suite
-- `/store/products` — Product catalog & detail pages
-- `/pdf` — Helvety PDF (local-only browser PDF toolkit)
-- `/image-editor` — Helvety Image Editor (local-only browser image annotation)
-- `/impressum`, `/privacy`, `/terms` — Swiss legal notices
+- `/` - Brand overview & product suite
+- `/store/products` - Product catalog & detail pages
+- `/pdf` - Helvety PDF (local-only browser PDF toolkit)
+- `/image-editor` - Helvety Image Editor (local-only browser image annotation)
+- `/impressum`, `/privacy`, `/terms` - Swiss legal notices
 
 ## Development
 
