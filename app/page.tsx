@@ -43,8 +43,8 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <HeroGrid />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
-          <div className="max-w-3xl space-y-6">
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:py-40">
+          <div className="max-w-3xl space-y-8">
             <div className="flex flex-wrap items-center gap-3">
               <HelvetyLogo className="border-border/60 h-9 w-auto rounded-md border shadow-2xs sm:h-10" />
               <div className="bg-muted/60 border-border inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
@@ -69,7 +69,7 @@ export default function HomePage() {
               extensions.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-3">
               <Button
                 size="lg"
                 nativeButton={false}
@@ -123,9 +123,9 @@ export default function HomePage() {
             {VALUES.map((item, idx) => (
               <div
                 key={item.label}
-                className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0"
+                className="py-10 md:px-12 md:py-14 md:first:pl-0 md:last:pr-0"
               >
-                <div className="mb-1.5 flex items-baseline gap-2.5">
+                <div className="mb-2.5 flex items-baseline gap-2.5">
                   <span className="text-muted-foreground/60 font-mono text-[11px] tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
@@ -145,9 +145,9 @@ export default function HomePage() {
       <SwissDivider direction="rtl" fade delayMs={2500} />
 
       {/* Editorial Product Directory (distinct from visual Store cards) */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-1">
+      <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:py-36">
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-2">
             <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
               Index
             </p>
@@ -170,14 +170,14 @@ export default function HomePage() {
           {PRODUCTS.map((product, index) => (
             <div
               key={product.id}
-              className="hover:bg-muted/35 grid grid-cols-1 items-center gap-4 px-2 py-5 transition-colors md:grid-cols-12 md:gap-6 md:px-3"
+              className="hover:bg-muted/35 grid grid-cols-1 items-center gap-4 px-2 py-7 transition-colors md:grid-cols-12 md:gap-6 md:px-3"
             >
               {/* Index + Name + Tagline */}
               <div className="flex items-start gap-4 md:col-span-6">
                 <span className="text-muted-foreground/60 mt-1 shrink-0 font-mono text-xs tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <div className="min-w-0 space-y-0.5">
+                <div className="min-w-0 space-y-1.5">
                   <Link
                     href={`/store/products/${product.slug}`}
                     className="text-foreground text-base font-medium tracking-tight hover:underline"

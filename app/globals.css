@@ -143,6 +143,26 @@
   background-image:
     radial-gradient(
       circle at 0 0,
+      color-mix(in oklab, var(--foreground) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 85%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 85%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+.dark .bg-swiss-grid {
+  background-image:
+    radial-gradient(
+      circle at 0 0,
       color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
       transparent 1px
     ),
@@ -156,7 +176,6 @@
       color-mix(in oklab, var(--border) 28%, transparent) 1px,
       transparent 1px
     );
-  background-size: 56px 56px;
 }
 
 .bg-swiss-hero-glow {
@@ -171,10 +190,18 @@
 .bg-swiss-dots {
   background-image: radial-gradient(
     circle,
-    color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+    color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
     transparent 1px
   );
   background-size: 24px 24px;
+}
+
+.dark .bg-swiss-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 8%, transparent) 1px,
+    transparent 1px
+  );
 }
 
 /* Smooth luminous pulse travelling across the full 1px hairline separator */
