@@ -4,6 +4,7 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   Check,
+  Cpu,
   Crop,
   Eye,
   EyeOff,
@@ -62,6 +63,7 @@ export function ProductShowcase({
 
       <div className="relative z-10 mx-auto w-full max-w-[500px]">
         {productId === "helvety-screen-tools" && <ScreenToolsShowcase />}
+        {productId === "maguna" && <MagunaShowcase />}
         {productId === "helvety-image-editor" && <ImageEditorShowcase />}
         {productId === "helvety-pdf" && <PdfShowcase />}
         {productId === "helvety-power-platform-configurator" && (
@@ -74,7 +76,7 @@ export function ProductShowcase({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 1. Helvety Screen Tools                                                    */
+/* 1. Screen Tools                                                            */
 /* -------------------------------------------------------------------------- */
 
 const CAPTURE_TARGETS = [
@@ -372,7 +374,7 @@ function ScreenToolsShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Helvety Image Editor                                                    */
+/* 2. Image Editor                                                            */
 /* -------------------------------------------------------------------------- */
 
 type EditorLayerKey = "arrow" | "highlight" | "blur" | "text";
@@ -548,7 +550,7 @@ function ImageEditorShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. Helvety PDF                                                             */
+/* 3. PDF Toolkit                                                             */
 /* -------------------------------------------------------------------------- */
 
 interface DemoPdfPage {
@@ -888,7 +890,7 @@ function PowerPlatformShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Helvety SPO Explorer                                                    */
+/* 5. SPO Explorer                                                            */
 /* -------------------------------------------------------------------------- */
 
 const DEMO_SPO_SITES = [
@@ -1030,6 +1032,156 @@ function SpoExplorerShowcase() {
         <span className="font-mono">
           {Object.values(starred).filter(Boolean).length} pinned
         </span>
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Maguna                                                                  */
+/* -------------------------------------------------------------------------- */
+
+const MAGUNA_PRESETS = [
+  {
+    id: "chat",
+    label: "Chat",
+    prompt: "Summarize the release checklist in three bullets.",
+    reply:
+      "1. Verify local typecheck and Rust tests. 2. Push the v0.1.0 tag. 3. Confirm Windows, macOS, and Linux builds publish cleanly.",
+  },
+  {
+    id: "translate",
+    label: "Translate",
+    prompt: "Private, simple, clean. Engineered in Switzerland.",
+    reply: "Privat, einfach, sauber. Entwickelt in der Schweiz.",
+  },
+  {
+    id: "qa",
+    label: "Q&A",
+    prompt: "Does Maguna require Python or Docker?",
+    reply:
+      "No. Maguna manages a standalone llama.cpp (llama-server) sidecar directly on your device.",
+  },
+  {
+    id: "code",
+    label: "Code",
+    prompt: "Check scoped project root before reading a file.",
+    reply:
+      "resolve_scoped_path() canonicalizes the path and rejects any traversal outside attached project roots.",
+  },
+] as const;
+
+const MAGUNA_EFFORTS = [
+  { id: "direct", label: "Direct", speed: "58 tok/s", trace: null },
+  {
+    id: "low",
+    label: "Low",
+    speed: "44 tok/s",
+    trace: "Checked local context and matched the active preset instructions.",
+  },
+  {
+    id: "high",
+    label: "High",
+    speed: "31 tok/s",
+    trace:
+      "Evaluated constraints, verified hardware fit, and structured a concise response.",
+  },
+] as const;
+
+function MagunaShowcase() {
+  const [presetId, setPresetId] =
+    React.useState<(typeof MAGUNA_PRESETS)[number]["id"]>("chat");
+  const [effortId, setEffortId] =
+    React.useState<(typeof MAGUNA_EFFORTS)[number]["id"]>("low");
+
+  const activePreset =
+    MAGUNA_PRESETS.find((p) => p.id === presetId) ?? MAGUNA_PRESETS[0];
+  const activeEffort =
+    MAGUNA_EFFORTS.find((e) => e.id === effortId) ?? MAGUNA_EFFORTS[1];
+
+  return (
+    <div className="bg-card border-border overflow-hidden rounded-xl border shadow-sm">
+      {/* Header bar */}
+      <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
+        <div className="flex items-center gap-2">
+          <Cpu className="text-muted-foreground size-3.5" />
+          <span className="text-foreground text-xs font-medium">
+            Qwen 3.5 · Q4_K_M
+          </span>
+        </div>
+        <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
+          On-device · {activeEffort.speed}
+        </span>
+      </div>
+
+      {/* Controls: Presets + Reasoning effort */}
+      <div className="border-border bg-muted/20 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
+        <div className="flex flex-wrap items-center gap-1">
+          {MAGUNA_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => setPresetId(preset.id)}
+              aria-pressed={presetId === preset.id}
+              className={cn(
+                "rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors",
+                presetId === preset.id
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1">
+          {MAGUNA_EFFORTS.map((effort) => (
+            <button
+              key={effort.id}
+              type="button"
+              onClick={() => setEffortId(effort.id)}
+              aria-pressed={effortId === effort.id}
+              className={cn(
+                "rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors",
+                effortId === effort.id
+                  ? "bg-muted text-foreground font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {effort.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Simulated conversation */}
+      <div className="space-y-2.5 p-3">
+        <div className="bg-muted/50 rounded-lg px-2.5 py-2 text-xs">
+          <span className="text-muted-foreground mr-1.5 font-mono text-[10px] uppercase">
+            You
+          </span>
+          <span className="text-foreground">{activePreset.prompt}</span>
+        </div>
+
+        {activeEffort.trace && (
+          <div className="border-border bg-muted/25 text-muted-foreground flex items-start gap-1.5 rounded-md border border-dashed px-2.5 py-1.5 text-[11px]">
+            <Sparkles className="mt-0.5 size-3 shrink-0" />
+            <span>{activeEffort.trace}</span>
+          </div>
+        )}
+
+        <div className="border-border bg-background rounded-lg border px-2.5 py-2 text-xs leading-relaxed">
+          <span className="text-muted-foreground mr-1.5 font-mono text-[10px] uppercase">
+            Maguna
+          </span>
+          <span className="text-foreground">{activePreset.reply}</span>
+        </div>
+      </div>
+
+      <div className="border-border bg-muted/25 text-muted-foreground flex items-center justify-between border-t px-3 py-1.5 text-[10px]">
+        <span>Switch presets or reasoning effort</span>
+        <span className="font-mono">llama.cpp · local</span>
       </div>
     </div>
   );

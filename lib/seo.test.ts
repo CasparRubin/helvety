@@ -51,7 +51,7 @@ describe("SEO metadata and JSON-LD builders", () => {
 
   it("builds WebApplication JSON-LD and escapes `<` in JSON-LD output", () => {
     const webApp = buildWebToolJsonLd({
-      name: "Helvety PDF",
+      name: "PDF Toolkit",
       path: "/pdf",
       description: "Local PDF toolkit <script>",
       featureList: ["Merge PDFs"],

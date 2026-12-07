@@ -8,11 +8,12 @@ import {
 } from "./products";
 
 describe("Helvety product catalog", () => {
-  it("exposes all five core Helvety products", () => {
+  it("exposes all six core Helvety products", () => {
     const products = getAllProducts();
-    expect(products).toHaveLength(5);
+    expect(products).toHaveLength(6);
     expect(products.map((p) => p.slug)).toEqual([
       "helvety-screen-tools",
+      "maguna",
       "helvety-image-editor",
       "helvety-pdf",
       "helvety-power-platform-configurator",
@@ -21,14 +22,15 @@ describe("Helvety product catalog", () => {
   });
 
   it("resolves products by slug", () => {
-    expect(getProductBySlug("helvety-pdf")?.name).toBe("Helvety PDF");
+    expect(getProductBySlug("helvety-pdf")?.name).toBe("PDF Toolkit");
+    expect(getProductBySlug("maguna")?.name).toBe("Maguna");
     expect(getProductBySlug("non-existent")).toBeUndefined();
   });
 
   it("filters products by category", () => {
-    expect(getProductsByCategory("all")).toHaveLength(5);
+    expect(getProductsByCategory("all")).toHaveLength(6);
     expect(getProductsByCategory("web-app")).toHaveLength(2);
-    expect(getProductsByCategory("desktop")).toHaveLength(1);
+    expect(getProductsByCategory("desktop")).toHaveLength(2);
     expect(getProductsByCategory("microsoft-365")).toHaveLength(1);
     expect(getProductsByCategory("extension")).toHaveLength(1);
   });

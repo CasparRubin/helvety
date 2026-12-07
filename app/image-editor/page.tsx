@@ -12,7 +12,7 @@ import {
 const IMAGE_EDITOR_DESCRIPTION = `Annotate PNG, JPEG, and WebP images directly in your browser with text, arrows, borders, highlights, blur, crop, and resize (${IMAGE_FILE_SIZE_LIMIT_COPY}). Edits stay on your device.`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Helvety Image Editor",
+  title: "Image Editor",
   description: IMAGE_EDITOR_DESCRIPTION,
   path: "/image-editor",
 });
@@ -21,7 +21,7 @@ export default function ImageEditorPage() {
   const product = getProductBySlug("helvety-image-editor");
   const jsonLd = serializeJsonLd(
     buildWebToolJsonLd({
-      name: "Helvety Image Editor",
+      name: "Image Editor",
       path: "/image-editor",
       description: IMAGE_EDITOR_DESCRIPTION,
       featureList: product?.features ?? [],
@@ -34,7 +34,7 @@ export default function ImageEditorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <h1 className="sr-only">Helvety Image Editor</h1>
+      <h1 className="sr-only">Image Editor</h1>
       <HelvetyImageEditor />
     </div>
   );

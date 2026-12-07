@@ -84,7 +84,7 @@ export default function HomePage() {
                 nativeButton={false}
                 render={<Link href="/pdf" />}
               >
-                Helvety PDF
+                PDF Toolkit
               </Button>
               <Button
                 size="lg"

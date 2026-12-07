@@ -1,5 +1,6 @@
 import {
   Check,
+  Cpu,
   Crop,
   FileText,
   FolderSearch,
@@ -10,6 +11,7 @@ import {
   Pencil,
   RotateCw,
   Sliders,
+  Sparkles,
   Star,
   Type,
   WandSparkles,
@@ -49,6 +51,7 @@ export function ProductPreview({
 
       <div className="relative z-10 w-full max-w-[296px] transition-transform duration-300 group-hover:-translate-y-0.5">
         {productId === "helvety-screen-tools" && <ScreenToolsSchematic />}
+        {productId === "maguna" && <MagunaSchematic />}
         {productId === "helvety-image-editor" && <ImageEditorSchematic />}
         {productId === "helvety-pdf" && <PdfSchematic />}
         {productId === "helvety-power-platform-configurator" && (
@@ -258,6 +261,48 @@ function PowerPlatformSchematic() {
             ?v3=false
           </span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function MagunaSchematic() {
+  return (
+    <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <Cpu className="text-muted-foreground size-3.5" />
+          <span className="text-foreground text-[11px] font-medium">
+            Qwen 3.5 · Q4_K_M
+          </span>
+        </div>
+        <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[9px]">
+          Local · GPU
+        </span>
+      </div>
+      <div className="mb-2 flex items-center gap-1">
+        {["Chat", "Translate", "Q&A", "Code"].map((preset, i) => (
+          <span
+            key={preset}
+            className={cn(
+              "rounded px-1.5 py-0.5 text-[9px]",
+              i === 0
+                ? "bg-foreground text-background font-medium"
+                : "bg-muted text-muted-foreground"
+            )}
+          >
+            {preset}
+          </span>
+        ))}
+      </div>
+      <div className="bg-muted/40 border-border space-y-1.5 rounded-md border p-2 text-[10px]">
+        <div className="text-muted-foreground flex items-center gap-1 font-mono text-[9px]">
+          <Sparkles className="size-2.5" />
+          <span>Reasoning: Low · 42 tok/s</span>
+        </div>
+        <p className="text-foreground leading-snug">
+          Running 100% on-device via managed llama-server.
+        </p>
       </div>
     </div>
   );

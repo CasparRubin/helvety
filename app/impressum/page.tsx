@@ -26,7 +26,7 @@ export default function ImpressumPage() {
     <LegalPageShell>
       <LegalHeader
         title="Impressum"
-        lastReviewed="December 7, 2026"
+        lastReviewed="December 8, 2026"
         subtitle="Impressum gemäss Art. 3 Abs. 1 lit. s UWG / Legal Notice pursuant to the Swiss Unfair Competition Act"
       />
 
@@ -123,24 +123,28 @@ export default function ImpressumPage() {
         </p>
         <ul className="text-muted-foreground list-disc space-y-1.5 pl-5 text-sm">
           <li>
-            <strong className="text-foreground">Helvety Store</strong>: public
-            catalog of Helvety products with download and install links.
+            <strong className="text-foreground">Store</strong>: public catalog
+            of Helvety products with download and install links.
           </li>
           <li>
-            <strong className="text-foreground">Helvety PDF</strong>: in-browser
+            <strong className="text-foreground">PDF Toolkit</strong>: in-browser
             PDF toolkit for local workflows.
           </li>
           <li>
-            <strong className="text-foreground">Helvety Image Editor</strong>:
+            <strong className="text-foreground">Image Editor</strong>:
             browser-based image annotation with on-device processing.
           </li>
           <li>
-            <strong className="text-foreground">Helvety Screen Tools</strong>:
+            <strong className="text-foreground">Screen Tools</strong>:
             cross-platform desktop capture, Live Draw overlay, gallery, and PNG
             editor.
           </li>
           <li>
-            <strong className="text-foreground">Helvety SPO Explorer</strong>:
+            <strong className="text-foreground">Maguna</strong>: cross-platform
+            desktop harness for running open-weight LLMs locally via llama.cpp.
+          </li>
+          <li>
+            <strong className="text-foreground">SPO Explorer</strong>:
             SharePoint Framework navigation for sites you can access.
           </li>
           <li>

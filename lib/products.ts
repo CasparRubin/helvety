@@ -12,6 +12,7 @@ export type ProductId =
   | "helvety-pdf"
   | "helvety-image-editor"
   | "helvety-screen-tools"
+  | "maguna"
   | "helvety-spo-explorer"
   | "helvety-power-platform-configurator";
 
@@ -75,7 +76,7 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "helvety-screen-tools",
     slug: "helvety-screen-tools",
-    name: "Helvety Screen Tools",
+    name: "Screen Tools",
     tagline: "Screenshots, Live Draw & built-in PNG editor",
     shortDescription:
       "Cross-platform desktop app for hotkey screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
@@ -137,7 +138,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Open GitHub Releases",
         description:
-          "Use the Download on GitHub button on this page to open the Helvety Screen Tools releases.",
+          "Use the Download on GitHub button on this page to open the Screen Tools releases.",
       },
       {
         title: "Choose the build for your platform",
@@ -162,9 +163,97 @@ export const PRODUCTS: readonly Product[] = [
     ],
   },
   {
+    id: "maguna",
+    slug: "maguna",
+    name: "Maguna",
+    tagline: "Local desktop harness for open-weight LLMs via llama.cpp",
+    shortDescription:
+      "Cross-platform desktop app for running open-weight GGUF models locally on your device with hardware-aware recommendations, presets, and scoped projects.",
+    category: "desktop",
+    categoryLabel: "Desktop App",
+    runsOn: "Windows, macOS & Linux",
+    platforms: ["Windows 10/11", "macOS 12+", "Linux"],
+    releaseDate: "2026-12-08",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Download on GitHub",
+      href: "https://github.com/Helvety-by-Rubin/Maguna/releases",
+      external: true,
+    },
+    githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
+    intro:
+      "Run open-weight GGUF models directly on your device through a managed llama.cpp sidecar with no Python, Docker, or cloud APIs. Maguna detects your GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls and scoped local projects.",
+    sections: [
+      {
+        heading: "Privacy by architecture",
+        kind: "paragraph",
+        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Network access is only used when you choose to download model weights from Hugging Face.",
+      },
+      {
+        heading: "Workflow highlights",
+        kind: "bullets",
+        items: [
+          "Managed llama.cpp (llama-server) sidecar with no Python or Docker setup.",
+          "Hardware-aware model library detecting GPU VRAM, Apple Silicon unified memory, and system RAM.",
+          "Curated open-weight GGUF catalog (Qwen 4, Qwen 3.5, Gemma 4) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
+          "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Direct, Low, High) and collapsible thought traces.",
+          "Scoped local projects with explicit user approval before tool actions run.",
+        ],
+      },
+      {
+        heading: "Distribution",
+        kind: "paragraph",
+        body: "Free with published source on GitHub under AGPL-3.0-or-later. Download the installer or portable build for your platform directly from GitHub Releases without creating an account.",
+      },
+    ],
+    features: [
+      "100% on-device LLM inference via managed llama.cpp sidecar",
+      "Automatic GPU VRAM, Apple Silicon unified memory, and RAM detection",
+      "Curated GGUF catalog with resumable multi-shard Hugging Face downloads",
+      "Custom Hugging Face model URLs and local .gguf file import",
+      "Chat, Translate, Q&A, and Code presets",
+      "Per-conversation reasoning effort control (Direct / Low / High) with collapsible thought traces",
+      "Scoped local project folders with approval-gated tool calls",
+      "Windows, macOS, and Linux builds",
+    ],
+    requirements: [
+      "Windows 10 or Windows 11 (x64)",
+      "macOS 12 or later (Apple Silicon or Intel)",
+      "Linux with AppImage support",
+      "8 GB+ RAM or VRAM depending on the chosen GGUF model",
+    ],
+    installationSteps: [
+      {
+        title: "Open GitHub Releases",
+        description:
+          "Use the Download on GitHub button on this page to open the Maguna releases.",
+      },
+      {
+        title: "Choose the build for your platform",
+        description:
+          "Download the Windows NSIS installer or portable ZIP, the macOS DMG, or the Linux AppImage.",
+      },
+      {
+        title: "Install and launch",
+        description:
+          "On Windows, run the per-user NSIS setup (no admin rights required) or extract the portable ZIP. On macOS, copy Maguna to Applications. On Linux, make the AppImage executable and run it.",
+      },
+      {
+        title: "Download or import a model",
+        description:
+          "Open the Model Library to download a recommended GGUF model for your hardware or import an existing local .gguf file.",
+      },
+    ],
+    targetAudience: [
+      "Privacy-conscious users running local LLMs",
+      "Developers & engineers",
+      "Teams working with sensitive offline documents",
+    ],
+  },
+  {
     id: "helvety-image-editor",
     slug: "helvety-image-editor",
-    name: "Helvety Image Editor",
+    name: "Image Editor",
     tagline: "Local-only browser image annotation & resize",
     shortDescription: `Annotate PNG, JPEG, and WebP in the browser with text, arrows, borders, highlights, blur, crop, and resize. Edits stay on your device (${IMAGE_FILE_SIZE_LIMIT_COPY}).`,
     category: "web-app",
@@ -218,7 +307,7 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "helvety-pdf",
     slug: "helvety-pdf",
-    name: "Helvety PDF",
+    name: "PDF Toolkit",
     tagline: "Local-only browser PDF merge, reorder, rotate & extract",
     shortDescription: `Reorder, merge, rotate, extract, or add images to a PDF. Files stay in your browser (${PDF_WORKSPACE_LIMITS_COPY}).`,
     category: "web-app",
@@ -343,7 +432,7 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "helvety-spo-explorer",
     slug: "helvety-spo-explorer",
-    name: "Helvety SPO Explorer",
+    name: "SPO Explorer",
     tagline: "SharePoint Online site switcher for Microsoft 365",
     shortDescription:
       "Jump between SharePoint sites from the header. Favorites and settings stay on your device.",
@@ -360,7 +449,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
     intro:
-      "Helvety SPO Explorer adds a fast site switcher to modern SharePoint Online pages so users can jump to any site they already have access to without hunting through admin hubs. IT deploys it once in the tenant App Catalog.",
+      "SPO Explorer adds a fast site switcher to modern SharePoint Online pages so users can jump to any site they already have access to without hunting through admin hubs. IT deploys it once in the tenant App Catalog.",
     sections: [
       {
         heading: "Deployment & permissions",

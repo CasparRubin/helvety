@@ -32,7 +32,7 @@ export default function PrivacyPage() {
     <LegalPageShell>
       <LegalHeader
         title="Privacy Policy"
-        lastReviewed="December 7, 2026"
+        lastReviewed="December 8, 2026"
         subtitle="Based on the Swiss Federal Act on Data Protection (nDSG / FADP)"
       />
 
@@ -68,21 +68,21 @@ export default function PrivacyPage() {
       <LegalSection id="services" title="2. Services and Local Processing">
         <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
-            <strong className="text-foreground">Helvety PDF (/pdf):</strong> All
+            <strong className="text-foreground">PDF Toolkit (/pdf):</strong> All
             merging, reordering, rotating, extracting, and image conversion runs
             locally inside your browser. Files are never uploaded to our
             servers.
           </li>
           <li>
             <strong className="text-foreground">
-              Helvety Image Editor (/image-editor):
+              Image Editor (/image-editor):
             </strong>{" "}
             All annotations, blur, crop, resize, and exports run locally inside
             your browser. Images are never uploaded to our servers.
           </li>
           <li>
             <strong className="text-foreground">
-              Helvety Store (/store/products):
+              Store (/store/products):
             </strong>{" "}
             Catalog browsing and download links work without registration.
           </li>
@@ -95,20 +95,26 @@ export default function PrivacyPage() {
             local browser storage; nothing is sent to Helvety servers.
           </li>
           <li>
-            <strong className="text-foreground">Helvety SPO Explorer:</strong>{" "}
-            Runs inside your Microsoft 365 tenant under Microsoft&apos;s hosting
-            and your organization&apos;s policies.
+            <strong className="text-foreground">SPO Explorer:</strong> Runs
+            inside your Microsoft 365 tenant under Microsoft&apos;s hosting and
+            your organization&apos;s policies.
           </li>
           <li>
-            <strong className="text-foreground">Helvety Screen Tools:</strong>{" "}
-            Desktop app where screenshots, Live Draw, and editor content stay on
-            your device.
+            <strong className="text-foreground">Screen Tools:</strong> Desktop
+            app where screenshots, Live Draw, and editor content stay on your
+            device.
+          </li>
+          <li>
+            <strong className="text-foreground">Maguna:</strong> Desktop app
+            where model inference, prompts, conversations, and scoped project
+            files stay on your device. Network access is only used when you
+            download model weights from Hugging Face.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">
           <strong className="text-foreground">AI model training:</strong> We
-          never use files opened in Helvety PDF or Helvety Image Editor to train
-          AI models. Those files remain strictly on your device.
+          never use files opened in PDF Toolkit, Image Editor, Screen Tools, or
+          Maguna to train AI models. Those files remain strictly on your device.
         </p>
       </LegalSection>
 
@@ -133,8 +139,8 @@ export default function PrivacyPage() {
               <TableRow>
                 <TableCell className="font-medium">GitHub Releases</TableCell>
                 <TableCell className="text-muted-foreground">
-                  Public source repositories, Helvety SPO Explorer (.sppkg), and
-                  Helvety Screen Tools installers.
+                  Public source repositories, SPO Explorer (.sppkg), Screen
+                  Tools installers, and Maguna installers.
                 </TableCell>
               </TableRow>
               <TableRow>

@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalPageShell>
-      <LegalHeader title="Terms of Service" lastReviewed="December 7, 2026" />
+      <LegalHeader title="Terms of Service" lastReviewed="December 8, 2026" />
 
       <LegalSection id="acceptance" title="1. Acceptance">
         <p className="text-muted-foreground text-sm leading-relaxed">
@@ -40,14 +40,14 @@ export default function TermsPage() {
         <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
             <strong className="text-foreground">
-              Helvety PDF &amp; Helvety Image Editor:
+              PDF Toolkit &amp; Image Editor:
             </strong>{" "}
             Browser tools on helvety.com that process files locally on your
             device without login.
           </li>
           <li>
-            <strong className="text-foreground">Helvety Store:</strong> Public
-            product catalog and download links.
+            <strong className="text-foreground">Store:</strong> Public product
+            catalog and download links.
           </li>
           <li>
             <strong className="text-foreground">
@@ -57,12 +57,16 @@ export default function TermsPage() {
             Chrome Web Store.
           </li>
           <li>
-            <strong className="text-foreground">Helvety SPO Explorer:</strong>{" "}
+            <strong className="text-foreground">SPO Explorer:</strong>{" "}
             SharePoint Framework package for Microsoft 365.
           </li>
           <li>
-            <strong className="text-foreground">Helvety Screen Tools:</strong>{" "}
-            Desktop application for screenshots, Live Draw, and PNG editing.
+            <strong className="text-foreground">Screen Tools:</strong> Desktop
+            application for screenshots, Live Draw, and PNG editing.
+          </li>
+          <li>
+            <strong className="text-foreground">Maguna:</strong> Desktop
+            application for running open-weight LLMs locally on your device.
           </li>
         </ul>
       </LegalSection>
@@ -79,10 +83,9 @@ export default function TermsPage() {
 
       <LegalSection id="local-tools" title="4. Your Content & Local Tools">
         <p className="text-muted-foreground text-sm leading-relaxed">
-          You remain solely responsible for files you open in Helvety PDF,
-          Helvety Image Editor, or Helvety Screen Tools. Keep backups of
-          important files. Local browser tools can lose unsaved work if the tab
-          closes.
+          You remain solely responsible for files you open in PDF Toolkit, Image
+          Editor, Screen Tools, or Maguna. Keep backups of important files.
+          Local browser tools can lose unsaved work if the tab closes.
         </p>
       </LegalSection>
 

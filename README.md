@@ -8,8 +8,8 @@ Swiss Software Engineering - Applications, Extensions and Process Automation. **
 
 - `/` - Brand overview and product suite
 - `/store/products` - [Product catalog](https://helvety.com/store/products) and detail pages
-- `/pdf` - [Helvety PDF](https://helvety.com/pdf) (local-only browser PDF toolkit)
-- `/image-editor` - [Helvety Image Editor](https://helvety.com/image-editor) (local-only browser image annotation and resize)
+- `/pdf` - [PDF Toolkit](https://helvety.com/pdf) (local-only browser PDF toolkit)
+- `/image-editor` - [Image Editor](https://helvety.com/image-editor) (local-only browser image annotation and resize)
 - `/impressum`, `/privacy`, `/terms` - Swiss legal notices
 
 ## Development
