@@ -1,47 +1,25 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Code2,
-  FileText,
-  ImageIcon,
-  Lock,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-import { HelvetyLogo } from "@/components/brand/helvety-mark";
-import { ProductPreview } from "@/components/store/product-preview";
+import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { COMPANY, GITHUB_ORG_URL } from "@/lib/config";
 import { PRODUCTS } from "@/lib/products";
 
-const PRINCIPLES = [
+const VALUES = [
   {
-    icon: Lock,
-    title: "Private by architecture",
-    description:
-      "Browser tools run entirely on your device. No accounts, no file uploads, and no third-party analytics or tracking.",
+    label: "Private",
+    detail: "Browser tools run locally. No accounts, no uploads, no analytics.",
   },
   {
-    icon: Sparkles,
-    title: "Simple & focused",
-    description:
-      "Purpose-built utilities for real daily workflows—PDFs, screenshots, annotations, and Microsoft 365—without clutter or bloat.",
+    label: "Simple",
+    detail:
+      "Focused utilities for PDFs, screenshots, annotations, and Microsoft 365.",
   },
   {
-    icon: Code2,
-    title: "Open source (AGPL-3.0)",
-    description:
-      "Every public Helvety product is published on GitHub under AGPL-3.0-or-later. Inspect the code, verify privacy, or self-host.",
+    label: "Clean",
+    detail: "Public source code on GitHub under AGPL-3.0-or-later.",
   },
 ] as const;
 
@@ -49,8 +27,8 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col">
       {/* Hero */}
-      <section className="border-border relative overflow-hidden border-b">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
+      <section className="border-border border-b">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
           <div className="max-w-3xl space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <HelvetyLogo className="border-border/60 h-9 w-auto rounded-md border shadow-2xs sm:h-10" />
@@ -62,27 +40,27 @@ export default function HomePage() {
                 <span>Made in {COMPANY.country}</span>
                 <span className="text-muted-foreground">·</span>
                 <span className="text-muted-foreground">
-                  Open Source ({COMPANY.licenseShort})
+                  {COMPANY.licenseShort}
                 </span>
               </div>
             </div>
 
-            <h1 className="text-foreground text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              Private, simple, clean software.
+            <h1 className="text-foreground text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+              Open-source software, engineered in Switzerland.
             </h1>
 
             <p className="text-muted-foreground max-w-2xl text-base leading-relaxed sm:text-lg">
-              {COMPANY.description}. Open-source desktop apps, browser tools,
-              and Microsoft 365 extensions—{COMPANY.closingLine.toLowerCase()}
+              {COMPANY.description}. Free desktop apps, local browser tools, and
+              Microsoft 365 extensions.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button
                 size="lg"
                 nativeButton={false}
                 render={<Link href="/store/products" />}
               >
-                Explore Products
+                Browse Store
                 <ArrowRight className="size-4" />
               </Button>
               <Button
@@ -91,8 +69,15 @@ export default function HomePage() {
                 nativeButton={false}
                 render={<Link href="/pdf" />}
               >
-                <FileText className="size-4" />
-                Open PDF Toolkit
+                Helvety PDF
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                nativeButton={false}
+                render={<Link href="/image-editor" />}
+              >
+                Image Editor
               </Button>
               <Button
                 size="lg"
@@ -106,78 +91,109 @@ export default function HomePage() {
                   />
                 }
               >
+                <GitHubIcon className="size-4" />
                 GitHub
-                <ArrowUpRight className="size-4" />
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Products Overview */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-1.5">
+      {/* Compact Swiss Values Strip */}
+      <section className="border-border border-b">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="divide-border grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
+            {VALUES.map((item, idx) => (
+              <div
+                key={item.label}
+                className="py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0"
+              >
+                <div className="mb-1.5 flex items-baseline gap-2.5">
+                  <span className="text-muted-foreground/60 font-mono text-[11px] tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="text-foreground text-sm font-semibold tracking-tight">
+                    {item.label}
+                  </h2>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Product Directory (distinct from visual Store cards) */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-1">
             <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-              Product Suite
+              Index
             </p>
-            <h2 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl">
-              Built for everyday work
+            <h2 className="text-foreground text-2xl font-semibold tracking-tight">
+              Software &amp; Extensions
             </h2>
           </div>
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
             nativeButton={false}
             render={<Link href="/store/products" />}
           >
-            View all products
+            Open Store catalog
             <ArrowRight className="size-3.5" />
           </Button>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((product) => (
-            <Card
+        <div className="border-border divide-border divide-y border-y">
+          {PRODUCTS.map((product, index) => (
+            <div
               key={product.id}
-              className="group hover:border-foreground/25 flex flex-col overflow-hidden py-0 transition-colors"
+              className="hover:bg-muted/35 grid grid-cols-1 items-center gap-4 px-2 py-5 transition-colors md:grid-cols-12 md:gap-6 md:px-3"
             >
-              <Link
-                href={`/store/products/${product.slug}`}
-                className="block focus:outline-none"
-                tabIndex={-1}
-              >
-                <ProductPreview productId={product.id} />
-              </Link>
-
-              <CardHeader className="pt-5 pb-2">
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <Badge variant="secondary" className="font-normal">
-                    {product.categoryLabel}
-                  </Badge>
-                  <span className="text-muted-foreground font-mono text-[11px]">
-                    {product.runsOn}
-                  </span>
-                </div>
-                <CardTitle className="text-base">
+              {/* Index + Name + Tagline */}
+              <div className="flex items-start gap-4 md:col-span-6">
+                <span className="text-muted-foreground/60 mt-1 shrink-0 font-mono text-xs tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 space-y-0.5">
                   <Link
                     href={`/store/products/${product.slug}`}
-                    className="hover:underline"
+                    className="text-foreground text-base font-medium tracking-tight hover:underline"
                   >
                     {product.name}
                   </Link>
-                </CardTitle>
-                <CardDescription className="line-clamp-2 pt-1 leading-relaxed">
-                  {product.shortDescription}
-                </CardDescription>
-              </CardHeader>
+                  <p className="text-muted-foreground text-sm">
+                    {product.tagline}
+                  </p>
+                </div>
+              </div>
 
-              <CardContent className="flex-1" />
+              {/* Category + Platform */}
+              <div className="flex flex-wrap items-center gap-2 pl-8 md:col-span-3 md:pl-0">
+                <Badge variant="secondary" className="font-normal">
+                  {product.categoryLabel}
+                </Badge>
+                <span className="text-muted-foreground font-mono text-xs">
+                  {product.runsOn}
+                </span>
+              </div>
 
-              <CardFooter className="border-border flex items-center justify-between gap-2 border-t py-3.5">
+              {/* Direct Actions */}
+              <div className="flex items-center gap-2 pl-8 md:col-span-3 md:justify-end md:pl-0">
                 <Button
                   size="sm"
-                  variant="default"
+                  variant="ghost"
+                  nativeButton={false}
+                  render={<Link href={`/store/products/${product.slug}`} />}
+                >
+                  Details
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
                   nativeButton={false}
                   render={
                     product.primaryAction.external ? (
@@ -191,90 +207,16 @@ export default function HomePage() {
                     )
                   }
                 >
-                  {product.primaryAction.label}
+                  {product.primaryAction.external ? "Get" : "Open"}
                   {product.primaryAction.external ? (
                     <ArrowUpRight className="size-3.5" />
                   ) : (
                     <ArrowRight className="size-3.5" />
                   )}
                 </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  nativeButton={false}
-                  render={<Link href={`/store/products/${product.slug}`} />}
-                >
-                  Details
-                </Button>
-              </CardFooter>
-            </Card>
+              </div>
+            </div>
           ))}
-        </div>
-      </section>
-
-      {/* Swiss Engineering Principles */}
-      <section className="border-border bg-muted/30 border-y">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="mb-10 max-w-xl space-y-1.5">
-            <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-              Philosophy
-            </p>
-            <h2 className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl">
-              {COMPANY.valuesTagline}
-            </h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {PRINCIPLES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="bg-card border-border rounded-xl border p-6 shadow-2xs"
-                >
-                  <div className="bg-muted mb-4 flex size-9 items-center justify-center rounded-lg">
-                    <Icon className="text-foreground size-4" />
-                  </div>
-                  <h3 className="text-foreground mb-2 text-base font-semibold tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Instant Browser Tools Banner */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="bg-card border-border flex flex-col items-start justify-between gap-6 rounded-2xl border p-8 shadow-xs md:flex-row md:items-center lg:p-10">
-          <div className="max-w-xl space-y-2">
-            <h2 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
-              Use our browser tools instantly
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Merge PDFs or annotate screenshots directly in your browser. Zero
-              sign-up, zero server uploads—everything runs locally on your
-              device.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button nativeButton={false} render={<Link href="/pdf" />}>
-              <FileText className="size-4" />
-              Helvety PDF
-            </Button>
-            <Button
-              variant="outline"
-              nativeButton={false}
-              render={<Link href="/image-editor" />}
-            >
-              <ImageIcon className="size-4" />
-              Image Editor
-            </Button>
-          </div>
         </div>
       </section>
     </div>
