@@ -10,16 +10,14 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
-  SITE_URL,
 } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
   description: `Terms of Service for ${COMPANY.name} products and web applications.`,
-  alternates: {
-    canonical: `${SITE_URL}/terms`,
-  },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

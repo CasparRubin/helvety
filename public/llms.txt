@@ -1,14 +1,16 @@
 # Helvety
 
-> Swiss Software Engineering - Applications, Extensions and Process Automation. Engineered, Designed & Made in Switzerland.
+> Swiss Software Engineering - Applications, Extensions and Process Automation. Engineered, Designed & Made in Switzerland. (`private · simple · clean`)
+
+All public Helvety products are free and open source under AGPL-3.0-or-later, built by Helvety by Rubin (Basel, Switzerland; UID CHE-356.266.592). Browser tools run locally on your device with no accounts, no file uploads, and no analytics.
 
 ## Products
 
-- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Cross-platform desktop app for hotkey screenshots, Live Draw overlay, and built-in PNG editor (AGPL-3.0-or-later).
-- [Helvety Image Editor](https://helvety.com/image-editor): Local-only browser image annotation and resize tool (up to 25 MB, no uploads).
-- [Helvety PDF](https://helvety.com/pdf): Local-only browser PDF merge, reorder, rotate, extract, and image-to-PDF toolkit.
-- [Power Platform Configurator](https://helvety.com/store/products/helvety-power-platform-configurator): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements.
-- [Helvety SPO Explorer](https://helvety.com/store/products/helvety-spo-explorer): SharePoint Framework site switcher for Microsoft 365.
+- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Cross-platform desktop app for hotkey screenshots, Live Draw overlay, and built-in PNG editor for Windows, macOS, and Linux. Source: https://github.com/Helvety-by-Rubin/Screen-Tools
+- [Helvety Image Editor](https://helvety.com/image-editor) ([details](https://helvety.com/store/products/helvety-image-editor)): Local-only browser image annotation and resize tool for PNG, JPEG, and WebP (up to 25 MB, no uploads). Source: https://github.com/CasparRubin/helvety
+- [Helvety PDF](https://helvety.com/pdf) ([details](https://helvety.com/store/products/helvety-pdf)): Local-only browser PDF merge, reorder, rotate, extract, and image-to-PDF toolkit (up to 100 MB per file, 20 open files, 200 pages per file). Source: https://github.com/CasparRubin/helvety
+- [Power Platform Configurator](https://helvety.com/store/products/helvety-power-platform-configurator): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements. Chrome Web Store: https://chromewebstore.google.com/detail/power-platform-configurat/mdneakhceachnimmejciaehnfjfabang | Source: https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools
+- [Helvety SPO Explorer](https://helvety.com/store/products/helvety-spo-explorer): SharePoint Framework (SPFx) site switcher for Microsoft 365 with search and local favorites. Source: https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer
 
 ## Links
 

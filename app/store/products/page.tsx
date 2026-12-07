@@ -2,22 +2,30 @@ import type { Metadata } from "next";
 
 import { ProductCatalog } from "@/components/store/product-catalog";
 import { SwissDivider } from "@/components/ui/swiss-divider";
-import { COMPANY, SITE_URL } from "@/lib/config";
+import { COMPANY } from "@/lib/config";
 import { getAllProducts } from "@/lib/products";
+import {
+  buildPageMetadata,
+  buildProductCatalogJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Products",
   description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
-  alternates: {
-    canonical: `${SITE_URL}/store/products`,
-  },
-};
+  path: "/store/products",
+});
 
 export default function StoreProductsPage() {
   const products = getAllProducts();
+  const catalogJsonLd = serializeJsonLd(buildProductCatalogJsonLd(products));
 
   return (
     <div className="flex flex-1 flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: catalogJsonLd }}
+      />
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"

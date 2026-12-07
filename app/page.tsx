@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
@@ -8,6 +9,12 @@ import { HeroGrid } from "@/components/ui/hero-grid";
 import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY, GITHUB_ORG_URL } from "@/lib/config";
 import { PRODUCTS } from "@/lib/products";
+import { buildHomeJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  description: `${COMPANY.description}. ${COMPANY.closingLine} Free, open-source desktop apps, local browser tools, and extensions.`,
+  path: "/",
+});
 
 const VALUES = [
   {
@@ -25,8 +32,14 @@ const VALUES = [
 ] as const;
 
 export default function HomePage() {
+  const homeJsonLd = serializeJsonLd(buildHomeJsonLd());
+
   return (
     <div className="flex flex-1 flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeJsonLd }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <HeroGrid />

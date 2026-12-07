@@ -1,0 +1,273 @@
+import type { Metadata } from "next";
+
+import {
+  COMPANY,
+  CONTACT_EMAIL,
+  GITHUB_ORG_URL,
+  HELVETY_REPO_URL,
+  SITE_URL,
+} from "./config";
+import type { Product, ProductCategory } from "./products";
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const AGPL_LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
+
+export interface PageMetadataOptions {
+  title?: string;
+  description: string;
+  path: string;
+}
+
+/**
+ * Builds consistent canonical, Open Graph, and Twitter metadata for a route.
+ */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+}: PageMetadataOptions): Metadata {
+  const normalizedPath = path === "/" ? "" : path;
+  const canonical = `${SITE_URL}${normalizedPath}`;
+  const fullTitle = title
+    ? `${title} | ${COMPANY.shortName}`
+    : `${COMPANY.shortName} | ${COMPANY.description}`;
+
+  return {
+    ...(title ? { title } : {}),
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: COMPANY.shortName,
+      url: canonical,
+      title: fullTitle,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+    },
+  };
+}
+
+/**
+ * Safely serializes JSON-LD for inline script tags by escaping `<`.
+ */
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function getSchemaApplicationCategory(category: ProductCategory): string {
+  switch (category) {
+    case "desktop":
+      return "UtilitiesApplication";
+    case "web-app":
+      return "UtilitiesApplication";
+    case "extension":
+      return "BrowserApplication";
+    case "microsoft-365":
+      return "BusinessApplication";
+  }
+}
+
+export function buildHomeJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: COMPANY.name,
+        alternateName: COMPANY.shortName,
+        url: SITE_URL,
+        logo: `${SITE_URL}/helvety_identifier.png`,
+        email: CONTACT_EMAIL,
+        description: COMPANY.description,
+        duns: COMPANY.duns,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Basel",
+          addressCountry: "CH",
+        },
+        sameAs: [GITHUB_ORG_URL, HELVETY_REPO_URL],
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: COMPANY.shortName,
+        url: SITE_URL,
+        description: `${COMPANY.description}. ${COMPANY.closingLine}`,
+        inLanguage: "en",
+        publisher: {
+          "@id": ORGANIZATION_ID,
+        },
+      },
+    ],
+  };
+}
+
+export function buildProductCatalogJsonLd(
+  products: readonly Product[]
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/store/products#webpage`,
+        url: `${SITE_URL}/store/products`,
+        name: `Products | ${COMPANY.shortName}`,
+        description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: products.length,
+          itemListElement: products.map((product, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: product.name,
+            url: `${SITE_URL}/store/products/${product.slug}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: COMPANY.shortName,
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Products",
+            item: `${SITE_URL}/store/products`,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildProductJsonLd(product: Product): Record<string, unknown> {
+  const productUrl = `${SITE_URL}/store/products/${product.slug}`;
+  const actionUrl = product.primaryAction.external
+    ? product.primaryAction.href
+    : `${SITE_URL}${product.primaryAction.href}`;
+
+  const screenshots = product.screenshots?.map((shot) =>
+    shot.src.startsWith("http") ? shot.src : `${SITE_URL}${shot.src}`
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${productUrl}#software`,
+        name: product.name,
+        description: product.shortDescription,
+        url: productUrl,
+        applicationCategory: getSchemaApplicationCategory(product.category),
+        operatingSystem: product.platforms.join(", "),
+        datePublished: product.releaseDate,
+        license: AGPL_LICENSE_URL,
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "CHF",
+        },
+        author: {
+          "@type": "Organization",
+          "@id": ORGANIZATION_ID,
+          name: COMPANY.name,
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": ORGANIZATION_ID,
+          name: COMPANY.name,
+          url: SITE_URL,
+        },
+        ...(product.primaryAction.external
+          ? { downloadUrl: actionUrl }
+          : { installUrl: actionUrl }),
+        sameAs: [product.githubUrl],
+        featureList: product.features,
+        ...(screenshots && screenshots.length > 0
+          ? { screenshot: screenshots }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: COMPANY.shortName,
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Products",
+            item: `${SITE_URL}/store/products`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: product.name,
+            item: productUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildWebToolJsonLd({
+  name,
+  path,
+  description,
+  featureList,
+}: {
+  name: string;
+  path: string;
+  description: string;
+  featureList: readonly string[];
+}): Record<string, unknown> {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#webapp`,
+    name,
+    url,
+    description,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript and a modern web browser.",
+    license: AGPL_LICENSE_URL,
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "CHF",
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: COMPANY.name,
+      url: SITE_URL,
+    },
+    featureList: [...featureList],
+  };
+}

@@ -16,8 +16,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SwissDivider } from "@/components/ui/swiss-divider";
-import { COMPANY, SITE_URL } from "@/lib/config";
+import { COMPANY } from "@/lib/config";
 import { getAllProducts, getProductBySlug } from "@/lib/products";
+import {
+  buildPageMetadata,
+  buildProductJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({ slug: product.slug }));
@@ -31,15 +36,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return { title: "Product Not Found" };
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
   }
-  return {
+  return buildPageMetadata({
     title: product.name,
     description: product.shortDescription,
-    alternates: {
-      canonical: `${SITE_URL}/store/products/${product.slug}`,
-    },
-  };
+    path: `/store/products/${product.slug}`,
+  });
 }
 
 export default async function ProductDetailPage({
@@ -54,10 +60,16 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const productJsonLd = serializeJsonLd(buildProductJsonLd(product));
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLd }}
+      />
       {/* Breadcrumb */}
-      <div className="mb-8">
+      <nav aria-label="Breadcrumb" className="mb-8">
         <Link
           href="/store/products"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
@@ -65,7 +77,7 @@ export default async function ProductDetailPage({
           <ArrowLeft className="size-3.5" />
           Back to Products
         </Link>
-      </div>
+      </nav>
 
       {/* Product Hero */}
       <div className="grid items-start gap-10 lg:grid-cols-12">

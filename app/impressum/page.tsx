@@ -12,16 +12,14 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
-  SITE_URL,
 } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Impressum",
   description: `Impressum / Legal Notice for ${COMPANY.name}.`,
-  alternates: {
-    canonical: `${SITE_URL}/impressum`,
-  },
-};
+  path: "/impressum",
+});
 
 export default function ImpressumPage() {
   return (

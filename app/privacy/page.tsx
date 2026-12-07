@@ -18,16 +18,14 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
-  SITE_URL,
 } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description: `Privacy Policy for ${COMPANY.name}. How we handle your data under Swiss nDSG.`,
-  alternates: {
-    canonical: `${SITE_URL}/privacy`,
-  },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

@@ -27,16 +27,35 @@ export const metadata: Metadata = {
     template: `%s | ${COMPANY.shortName}`,
   },
   description: `${COMPANY.description}. ${COMPANY.closingLine} ${COMPANY.valuesTagline}.`,
+  applicationName: COMPANY.shortName,
+  authors: [{ name: COMPANY.name, url: SITE_URL }],
+  creator: COMPANY.name,
+  publisher: COMPANY.name,
+  manifest: "/manifest.json",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
+    locale: "en_US",
     siteName: COMPANY.shortName,
     url: SITE_URL,
-    title: `${COMPANY.shortName} | Swiss Open-Source Software`,
+    title: `${COMPANY.shortName} | ${COMPANY.description}`,
     description: `${COMPANY.description}. ${COMPANY.closingLine}`,
   },
   twitter: {
-    card: "summary",
-    title: `${COMPANY.shortName} | Swiss Open-Source Software`,
+    card: "summary_large_image",
+    title: `${COMPANY.shortName} | ${COMPANY.description}`,
     description: `${COMPANY.description}. ${COMPANY.closingLine}`,
   },
 };
