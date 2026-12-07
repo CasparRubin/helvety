@@ -1,0 +1,217 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import {
+  LegalHeader,
+  LegalPageShell,
+  LegalSection,
+} from "@/components/legal/legal-document";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  COMPANY,
+  CONTACT_EMAIL,
+  POWER_PLATFORM_CONFIGURATOR,
+  SITE_URL,
+} from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: `Privacy Policy for ${COMPANY.name} — How we handle your data under Swiss nDSG.`,
+  alternates: {
+    canonical: `${SITE_URL}/privacy`,
+  },
+};
+
+export default function PrivacyPage() {
+  return (
+    <LegalPageShell>
+      <LegalHeader
+        title="Privacy Policy"
+        lastReviewed="December 7, 2026"
+        subtitle="Based on the Swiss Federal Act on Data Protection (nDSG / FADP)"
+      />
+
+      <section className="text-muted-foreground space-y-3 text-sm leading-relaxed">
+        <p>
+          {COMPANY.name} (&quot;we,&quot; &quot;us,&quot; or &quot;the
+          Company&quot;) explains how we handle information when you use
+          helvety.com and related Helvety products (&quot;the Services&quot;).
+          The Services are intended for customers in Switzerland and are not
+          offered in the EU/EEA.
+        </p>
+        <p>
+          helvety.com public browser tools and the Store do not require a
+          Helvety account. We do not use third-party analytics, advertising
+          trackers, or cross-site profiling.
+        </p>
+      </section>
+
+      <LegalSection id="controller" title="1. Data Controller">
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          {COMPANY.name} (Caspar Camille Rubin), Holeestrasse 116, 4054 Basel,
+          Switzerland. UID {COMPANY.uid}. Email:{" "}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="hover:text-foreground underline"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+      </LegalSection>
+
+      <LegalSection id="services" title="2. Services and Local Processing">
+        <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
+          <li>
+            <strong className="text-foreground">Helvety PDF (/pdf):</strong> All
+            merging, reordering, rotating, extracting, and image conversion runs
+            locally inside your browser. Files are never uploaded to our
+            servers.
+          </li>
+          <li>
+            <strong className="text-foreground">
+              Helvety Image Editor (/image-editor):
+            </strong>{" "}
+            All annotations, blur, crop, resize, and exports run locally inside
+            your browser. Images are never uploaded to our servers.
+          </li>
+          <li>
+            <strong className="text-foreground">
+              Helvety Store (/store/products):
+            </strong>{" "}
+            Catalog browsing and download links work without registration.
+          </li>
+          <li>
+            <strong className="text-foreground">
+              Power Platform Configurator:
+            </strong>{" "}
+            {POWER_PLATFORM_CONFIGURATOR.publicSummary}{" "}
+            {POWER_PLATFORM_CONFIGURATOR.storeCardSuffix} Preferences stay in
+            local browser storage; nothing is sent to Helvety servers.
+          </li>
+          <li>
+            <strong className="text-foreground">Helvety SPO Explorer:</strong>{" "}
+            Runs inside your Microsoft 365 tenant under Microsoft&apos;s hosting
+            and your organization&apos;s policies.
+          </li>
+          <li>
+            <strong className="text-foreground">Helvety Screen Tools:</strong>{" "}
+            Desktop app where screenshots, Live Draw, and editor content stay on
+            your device.
+          </li>
+        </ul>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          <strong className="text-foreground">AI model training:</strong> We
+          never use files opened in Helvety PDF or Helvety Image Editor to train
+          AI models. Those files remain strictly on your device.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="subprocessors" title="3. Infrastructure & Distribution">
+        <div className="border-border overflow-hidden rounded-xl border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Category</TableHead>
+                <TableHead>Role</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell className="font-medium">Hosting / CDN</TableCell>
+                <TableCell className="text-muted-foreground">
+                  Serves helvety.com and static assets (Vercel). Standard
+                  hosting logs (IP address, request timestamps) are processed
+                  for delivery and security.
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="font-medium">GitHub Releases</TableCell>
+                <TableCell className="text-muted-foreground">
+                  Public source repositories, Helvety SPO Explorer (.sppkg), and
+                  Helvety Screen Tools installers.
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="font-medium">Chrome Web Store</TableCell>
+                <TableCell className="text-muted-foreground">
+                  Distribution of Power Platform Configurator by Google.
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      </LegalSection>
+
+      <LegalSection id="cookies" title="4. Cookies and Local Storage">
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          We do not set advertising or analytics cookies. Only functional
+          browser preferences are saved in <code>localStorage</code> on your
+          device:
+        </p>
+        <div className="border-border overflow-hidden rounded-xl border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Key</TableHead>
+                <TableHead>Purpose</TableHead>
+                <TableHead>Duration</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell className="font-mono text-xs">theme</TableCell>
+                <TableCell className="text-muted-foreground">
+                  Remember light or dark theme preference
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  Until cleared
+                </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="font-mono text-xs">
+                  helvety-pdf-columns
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  Remember PDF grid column layout
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  Until cleared
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      </LegalSection>
+
+      <LegalSection id="rights" title="5. Your Rights & Contact">
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Under the Swiss nDSG you may request access, correction, or deletion
+          of personal data we hold by emailing{" "}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="hover:text-foreground underline"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          . See also our{" "}
+          <Link href="/terms" className="hover:text-foreground underline">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/impressum" className="hover:text-foreground underline">
+            Impressum
+          </Link>
+          .
+        </p>
+      </LegalSection>
+    </LegalPageShell>
+  );
+}

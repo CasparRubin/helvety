@@ -1,0 +1,21 @@
+# Helvety
+
+> Swiss Software Engineering - Applications, Extensions and Process Automation. Engineered, Designed & Made in Switzerland.
+
+## Products
+
+- [Helvety Screen Tools](https://helvety.com/store/products/helvety-screen-tools): Cross-platform desktop app for hotkey screenshots, Live Draw overlay, and built-in PNG editor (AGPL-3.0-or-later).
+- [Helvety Image Editor](https://helvety.com/image-editor): Local-only browser image annotation and resize tool (up to 25 MB, no uploads).
+- [Helvety PDF](https://helvety.com/pdf): Local-only browser PDF merge, reorder, rotate, extract, and image-to-PDF toolkit.
+- [Power Platform Configurator](https://helvety.com/store/products/helvety-power-platform-configurator): Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements.
+- [Helvety SPO Explorer](https://helvety.com/store/products/helvety-spo-explorer): SharePoint Framework site switcher for Microsoft 365.
+
+## Links
+
+- Website: https://helvety.com
+- Store catalog: https://helvety.com/store/products
+- GitHub organization: https://github.com/Helvety-by-Rubin
+- Privacy Policy: https://helvety.com/privacy
+- Terms of Service: https://helvety.com/terms
+- Impressum: https://helvety.com/impressum
+- Contact: contact@helvety.com

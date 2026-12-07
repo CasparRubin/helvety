@@ -1,0 +1,16 @@
+{
+  "name": "Helvety",
+  "short_name": "Helvety",
+  "description": "Swiss Software Engineering - Applications, Extensions and Process Automation. Engineered, Designed & Made in Switzerland.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/helvety_identifier.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

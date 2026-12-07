@@ -1,0 +1,487 @@
+import {
+  HELVETY_REPO_URL,
+  IMAGE_FILE_SIZE_LIMIT_COPY,
+  PDF_WORKSPACE_LIMITS_COPY,
+  POWER_PLATFORM_CONFIGURATOR,
+} from "./config";
+
+export type ProductCategory =
+  "web-app" | "desktop" | "microsoft-365" | "extension";
+
+export type ProductId =
+  | "helvety-pdf"
+  | "helvety-image-editor"
+  | "helvety-screen-tools"
+  | "helvety-spo-explorer"
+  | "helvety-power-platform-configurator";
+
+export interface ProductSection {
+  heading: string;
+  kind: "paragraph" | "bullets";
+  body?: string;
+  items?: string[];
+}
+
+export interface ProductInstallStep {
+  title: string;
+  description: string;
+}
+
+export interface ProductScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface Product {
+  id: ProductId;
+  slug: ProductId;
+  name: string;
+  tagline: string;
+  shortDescription: string;
+  category: ProductCategory;
+  categoryLabel: string;
+  runsOn: string;
+  platforms: string[];
+  releaseDate: string;
+  license: string;
+  primaryAction: {
+    label: string;
+    href: string;
+    external?: boolean;
+  };
+  githubUrl: string;
+  intro: string;
+  sections: ProductSection[];
+  features: string[];
+  requirements?: string[];
+  installationSteps?: ProductInstallStep[];
+  screenshots?: ProductScreenshot[];
+  targetAudience: string[];
+}
+
+export const PRODUCT_CATEGORIES: ReadonlyArray<{
+  value: "all" | ProductCategory;
+  label: string;
+}> = [
+  { value: "all", label: "All Products" },
+  { value: "web-app", label: "Web Apps" },
+  { value: "desktop", label: "Desktop" },
+  { value: "microsoft-365", label: "Microsoft 365" },
+  { value: "extension", label: "Extensions" },
+];
+
+export const PRODUCTS: readonly Product[] = [
+  {
+    id: "helvety-screen-tools",
+    slug: "helvety-screen-tools",
+    name: "Helvety Screen Tools",
+    tagline: "Screenshots, Live Draw & built-in PNG editor",
+    shortDescription:
+      "Cross-platform desktop app for hotkey screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
+    category: "desktop",
+    categoryLabel: "Desktop App",
+    runsOn: "Windows, macOS & Linux",
+    platforms: ["Windows 10/11", "macOS 12+", "Linux (X11)"],
+    releaseDate: "2026-04-21",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Download on GitHub",
+      href: "https://github.com/Helvety-by-Rubin/Screen-Tools/releases",
+      external: true,
+    },
+    githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
+    intro:
+      "Use a global shortcut to freeze the screen, snap to a window or drag a rectangle, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+    sections: [
+      {
+        heading: "Distribution",
+        kind: "paragraph",
+        body: "Free with published source on GitHub under AGPL-3.0-or-later. Releases live on GitHub—download the build for your platform and install without creating an account.",
+      },
+      {
+        heading: "Workflow highlights",
+        kind: "bullets",
+        items: [
+          "Frozen overlay selection with window snap or free regions.",
+          "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
+          "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
+          "Built-in PNG editor: Canvas, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
+          "Layer list, undo and redo, and flattened PNG export.",
+          "Separate global chords for capture and Live Draw.",
+          "Tray behavior, optional current-user autostart, and portable mode.",
+        ],
+      },
+      {
+        heading: "Documentation",
+        kind: "paragraph",
+        body: "Packaging modes, keyboard maps, Linux Wayland notes, and release notes stay in the project README so the latest details are always next to the source.",
+      },
+    ],
+    features: [
+      "Global hotkey screenshot capture",
+      "Frozen-screen selection overlay with window snapping",
+      "Live Draw fullscreen annotation overlay",
+      "Home gallery of PNG captures grouped by date",
+      "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier & resize",
+      "Layer list with undo and redo",
+      "Portable mode and optional current-user autostart",
+      "Windows, macOS, and Linux builds",
+    ],
+    requirements: [
+      "Windows 10 or Windows 11",
+      "macOS 12 or later",
+      "Linux with AppImage support (X11 recommended)",
+    ],
+    installationSteps: [
+      {
+        title: "Open GitHub Releases",
+        description:
+          "Use the Download on GitHub button on this page to open the Helvety Screen Tools releases.",
+      },
+      {
+        title: "Choose the build for your platform",
+        description:
+          "Download the Windows portable ZIP or NSIS setup, the macOS DMG, or the Linux AppImage.",
+      },
+      {
+        title: "Install",
+        description:
+          "On Windows, extract the portable ZIP or run the per-user NSIS setup (no admin rights required). On macOS, copy the app to Applications and grant Accessibility & Screen Recording permissions. On Linux, make the AppImage executable and run it.",
+      },
+      {
+        title: "Configure hotkeys",
+        description:
+          "Open Settings to customize capture and Live Draw shortcuts and system tray behavior.",
+      },
+    ],
+    targetAudience: [
+      "Developers & engineers",
+      "Support & documentation teams",
+      "Presenters & educators",
+    ],
+  },
+  {
+    id: "helvety-image-editor",
+    slug: "helvety-image-editor",
+    name: "Helvety Image Editor",
+    tagline: "Local-only browser image annotation & resize",
+    shortDescription: `Annotate PNG, JPEG, and WebP in the browser with text, arrows, borders, highlights, blur, crop, and resize. Edits stay on your device (${IMAGE_FILE_SIZE_LIMIT_COPY}).`,
+    category: "web-app",
+    categoryLabel: "Web App",
+    runsOn: "Browser",
+    platforms: ["Modern Web Browsers"],
+    releaseDate: "2026-07-04",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Open Image Editor",
+      href: "/image-editor",
+      external: false,
+    },
+    githubUrl: HELVETY_REPO_URL,
+    intro:
+      "Mark up a PNG, JPEG, or WebP screenshot directly in your browser: text, tapered arrows, borders, spotlight highlights, blur regions, crop, and Resize to shrink file size. Layers and zoom keep detailed work effortless, and your images never leave your device.",
+    sections: [
+      {
+        heading: "Privacy by architecture",
+        kind: "paragraph",
+        body: "No account is required and nothing is uploaded to a server. Every annotation, blur, crop, and export runs locally in your browser tab.",
+      },
+      {
+        heading: "What you can adjust",
+        kind: "bullets",
+        items: [
+          "Select, move, and scale annotations on a layered canvas.",
+          "Add text, tapered arrows, bordered boxes, spotlight highlights, and blur regions with straight or rounded corners.",
+          "Crop the canvas, export PNG or JPEG, or use Resize to download a smaller JPEG under a target file size.",
+          "Reorder or delete layers from the desktop panel or mobile sheet.",
+          "Zoom in and out, fit to view, and fine-tune colors, stroke width, blur radius, dim, and corner radius.",
+        ],
+      },
+    ],
+    features: [
+      "Text, arrow, border, highlight, blur, crop, and resize tools",
+      "Layers panel with reorder, select, and delete",
+      "Per-layer property controls (color, stroke, blur, dim, corner radius, font size)",
+      "Zoom and fit-to-view for large screenshots",
+      "PNG and JPEG export",
+      "Up to 25 MB per image — 100% local processing",
+      "No login or account required",
+      "Light & dark mode",
+    ],
+    targetAudience: [
+      "Teams sharing annotated screenshots",
+      "Privacy-conscious users",
+      "Technical writers & support engineers",
+    ],
+  },
+  {
+    id: "helvety-pdf",
+    slug: "helvety-pdf",
+    name: "Helvety PDF",
+    tagline: "Local-only browser PDF merge, reorder, rotate & extract",
+    shortDescription: `Reorder, merge, rotate, extract, or add images to a PDF. Files stay in your browser (${PDF_WORKSPACE_LIMITS_COPY}).`,
+    category: "web-app",
+    categoryLabel: "Web App",
+    runsOn: "Browser",
+    platforms: ["Modern Web Browsers"],
+    releaseDate: "2025-09-14",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Open PDF Toolkit",
+      href: "/pdf",
+      external: false,
+    },
+    githubUrl: HELVETY_REPO_URL,
+    intro:
+      "Combine pages from several PDFs, reorder thumbnails by dragging, rotate pages in 90° increments, extract individual pages, or drop images directly into the same document. Files stay strictly in your browser tab.",
+    sections: [
+      {
+        heading: "Privacy by architecture",
+        kind: "paragraph",
+        body: "No account is required. All PDF parsing, thumbnail rendering, merging, rotation, and extraction run locally inside your browser—just like an offline desktop editor.",
+      },
+      {
+        heading: "What you can do",
+        kind: "bullets",
+        items: [
+          "Combine PDFs and images (JPEG, PNG, GIF, WebP, BMP, and TIFF) into one clean PDF.",
+          "Drag thumbnails to reorder, rotate in quarter turns, or extract a single page.",
+          "Handles up to 100 MB per file, 20 open files, and 200 pages per file.",
+        ],
+      },
+    ],
+    features: [
+      "100% client-side processing — zero server uploads",
+      "Merge multiple PDFs and images into one document",
+      "Drag & drop page reordering with live thumbnails",
+      "Rotate pages in 90° increments",
+      "Extract individual pages as separate PDFs",
+      "Supports JPEG, PNG, GIF, WebP, BMP, and TIFF images",
+      "Up to 100 MB per file, 20 open files, 200 pages per file",
+      "No login or account required",
+    ],
+    screenshots: [
+      {
+        src: "/screenshots/pdf/Light mode Functionality.png",
+        alt: "Helvety PDF workspace in light mode with multi-page thumbnails",
+        caption: "Workspace in light mode",
+      },
+      {
+        src: "/screenshots/pdf/Dark mode Functionality.png",
+        alt: "Helvety PDF workspace in dark mode with multi-page thumbnails",
+        caption: "Workspace in dark mode",
+      },
+      {
+        src: "/screenshots/pdf/Dark mode Mobile Functionality.png",
+        alt: "Helvety PDF mobile view in dark mode",
+        caption: "Responsive mobile layout",
+      },
+    ],
+    targetAudience: [
+      "Anyone working with PDFs",
+      "Privacy-conscious individuals & teams",
+    ],
+  },
+  {
+    id: "helvety-power-platform-configurator",
+    slug: "helvety-power-platform-configurator",
+    name: "Power Platform Configurator",
+    tagline: "Chrome & Edge extension for Power Automate and Power Apps",
+    shortDescription: `${POWER_PLATFORM_CONFIGURATOR.publicSummary} Install from the Chrome Web Store.`,
+    category: "extension",
+    categoryLabel: "Browser Extension",
+    runsOn: "Edge & Chrome",
+    platforms: ["Google Chrome 111+", "Microsoft Edge"],
+    releaseDate: "2026-04-03",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Add to Chrome",
+      href: POWER_PLATFORM_CONFIGURATOR.chromeWebStoreUrl,
+      external: true,
+    },
+    githubUrl:
+      "https://github.com/Helvety-by-Rubin/Chromium-Browser-Extension-Power-Platform-Tools",
+    intro:
+      "Choose how supported Power Automate flow and run URLs open, control the optional survey parameter, and apply visibility or enabled-state preferences to supported model-driven Power Apps record forms.",
+    sections: [
+      {
+        heading: "How it works",
+        kind: "paragraph",
+        body: "In the Power Automate tab, choose Classic Designer, New Designer, or Paused and control the optional v3survey parameter. In the Power Apps tab, reveal hidden tabs, sections, and controls or enable disabled controls on supported model-driven record forms.",
+      },
+      {
+        heading: "Scope & privacy",
+        kind: "bullets",
+        items: [
+          "Adjusts flow and run URLs on supported Power Automate hosts while active.",
+          "Paused mode disables URL rewrites while keeping the extension installed.",
+          "Power Apps helpers run only on supported model-driven record forms using the client-side Xrm API.",
+          "Preferences stay in local browser storage—no data is sent to Helvety servers.",
+        ],
+      },
+    ],
+    features: [
+      "Classic Designer, New Designer, or Paused mode for Power Automate",
+      "Control optional v3survey prompt parameter",
+      "Reveal hidden tabs, sections, and controls on model-driven Power Apps forms",
+      "Enable disabled controls exposed by the Power Apps Xrm Client API",
+      "Preferences stored locally on your device",
+      "Works in Google Chrome 111+ and Chromium-based Microsoft Edge",
+      "Free with published source on GitHub",
+    ],
+    requirements: [
+      "Google Chrome 111+ or Chromium-based Microsoft Edge",
+      "Access to a supported Power Automate flow/run page or model-driven Power Apps record form",
+    ],
+    installationSteps: [
+      {
+        title: "Install from the Chrome Web Store",
+        description:
+          "Click Add to Chrome on this page to open the official Chrome Web Store listing, then install and optionally pin it to your toolbar.",
+      },
+      {
+        title: "Install in Microsoft Edge",
+        description:
+          'Open edge://extensions, enable "Allow extensions from other stores" (if permitted by policy), and install from the same Chrome Web Store listing.',
+      },
+      {
+        title: "Configure preferences",
+        description:
+          "Use the Power Automate tab to select Classic Designer, New Designer, or Paused, and the Power Apps tab on model-driven record forms.",
+      },
+    ],
+    targetAudience: [
+      "Power Automate authors",
+      "Power Apps model-driven app makers",
+      "Microsoft 365 & Power Platform admins",
+    ],
+  },
+  {
+    id: "helvety-spo-explorer",
+    slug: "helvety-spo-explorer",
+    name: "Helvety SPO Explorer",
+    tagline: "SharePoint Online site switcher for Microsoft 365",
+    shortDescription:
+      "Jump between SharePoint sites from the header. Favorites and settings stay on your device.",
+    category: "microsoft-365",
+    categoryLabel: "Microsoft 365",
+    runsOn: "SharePoint Online",
+    platforms: ["SharePoint Online", "Microsoft 365"],
+    releaseDate: "2025-10-05",
+    license: "AGPL-3.0-or-later",
+    primaryAction: {
+      label: "Download .sppkg",
+      href: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg",
+      external: true,
+    },
+    githubUrl: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
+    intro:
+      "Helvety SPO Explorer adds a fast site switcher to modern SharePoint Online pages so users can jump to any site they already have access to without hunting through admin hubs. IT deploys it once in the tenant App Catalog.",
+    sections: [
+      {
+        heading: "Deployment & permissions",
+        kind: "paragraph",
+        body: "Free, with published source on GitHub under AGPL-3.0-or-later. Tenant-deployed via the SharePoint App Catalog. End users only see sites they already have Microsoft 365 permissions for—no separate Helvety account exists.",
+      },
+      {
+        heading: "Day-to-day workflow",
+        kind: "bullets",
+        items: [
+          "Browse all accessible SharePoint sites directly from the header control.",
+          "Search by title, description, or URL with highlighted matches.",
+          "Pin favorites for one-click access from the dropdown menu.",
+          "Adapts automatically to SharePoint light and dark themes.",
+        ],
+      },
+    ],
+    features: [
+      "Loads the SharePoint sites you already have access to",
+      "Instant search with highlighted matches",
+      "Favorites management & quick access dropdown",
+      "Customizable settings panel",
+      "SharePoint light & dark theme awareness",
+      "Local caching so repeat searches stay fast",
+      "Full keyboard navigation & accessibility",
+      "Single tenant-wide SharePoint App Catalog deployment",
+    ],
+    requirements: [
+      "SharePoint Online (Microsoft 365)",
+      "SharePoint Administrator role for tenant App Catalog installation",
+    ],
+    installationSteps: [
+      {
+        title: "Download the .sppkg package",
+        description:
+          "Click Download .sppkg on this page to download the latest helvety-spo-explorer.sppkg release.",
+      },
+      {
+        title: "Open your tenant App Catalog",
+        description:
+          "Sign in as a SharePoint Administrator and open your organization's tenant App Catalog.",
+      },
+      {
+        title: "Upload and deploy",
+        description:
+          "Upload helvety-spo-explorer.sppkg to Apps for SharePoint, deploy it, and enable it tenant-wide for all sites.",
+      },
+      {
+        title: "Allow propagation",
+        description:
+          "Wait up to 20 minutes for the Tenant Wide Extensions list to propagate across modern SharePoint sites.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/1%20-%20SplitButton.png",
+        alt: "Helvety SPO Explorer navigation bar split button in light theme",
+        caption: "Header split button (light theme)",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/2%20-%20Panel.png",
+        alt: "Helvety SPO Explorer sites panel in light theme",
+        caption: "Accessible sites panel",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/4%20-%20Search.png",
+        alt: "Helvety SPO Explorer search with highlighted matches",
+        caption: "Search with highlighted matches",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/5%20-%20QuickAccessFavorites.png",
+        alt: "Helvety SPO Explorer quick access favorites dropdown",
+        caption: "Quick access favorites",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/6%20-%20DarkThemeSplitButton.png",
+        alt: "Helvety SPO Explorer split button in dark theme",
+        caption: "Header split button (dark theme)",
+      },
+      {
+        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/7%20-%20DarkThemePanel.png",
+        alt: "Helvety SPO Explorer sites panel in dark theme",
+        caption: "Sites panel (dark theme)",
+      },
+    ],
+    targetAudience: [
+      "SharePoint administrators",
+      "IT departments",
+      "Microsoft 365 end users",
+    ],
+  },
+];
+
+export function getAllProducts(): readonly Product[] {
+  return PRODUCTS;
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getProductsByCategory(
+  category: "all" | ProductCategory
+): readonly Product[] {
+  if (category === "all") return PRODUCTS;
+  return PRODUCTS.filter((p) => p.category === category);
+}
