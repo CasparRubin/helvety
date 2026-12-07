@@ -20,8 +20,7 @@ import * as React from "react";
 
 import { EditorCanvas } from "@/components/image-editor/editor/editor-canvas";
 import { ImageEditorCommandBar } from "@/components/image-editor/image-editor-command-bar";
-import { ImageEditorToolPropertiesBar } from "@/components/image-editor/image-editor-tool-properties-bar";
-import { LayersPanel } from "@/components/image-editor/layers-panel";
+import { ImageEditorInspectorPanel } from "@/components/image-editor/image-editor-inspector-panel";
 import { useEditorKeyboard } from "@/hooks/image-editor/use-editor-keyboard";
 import { useEditorState } from "@/hooks/image-editor/use-editor-state";
 import { useResizePreview } from "@/hooks/image-editor/use-resize-preview";
@@ -29,10 +28,10 @@ import { useSourceImage } from "@/hooks/image-editor/use-source-image";
 import { useStageFit } from "@/hooks/image-editor/use-stage-fit";
 import { getDefaultToolSizes } from "@/lib/image-editor/default-tool-sizes";
 import {
-  DEFAULT_STROKE,
   DEFAULT_BLUR_RADIUS,
   DEFAULT_CORNER_RADIUS,
   DEFAULT_DIM_OPACITY,
+  DEFAULT_STROKE,
 } from "@/lib/image-editor/editor-types";
 import {
   createDownloadName,
@@ -65,10 +64,21 @@ export function HelvetyImageEditor(): React.JSX.Element {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const canvasContainerRef = React.useRef<HTMLDivElement>(null);
   const { source, loadFile } = useSourceImage();
-  const { state, dispatch, setTool, select, setCrop, resetAnnotations } =
-    useEditorState();
+  const {
+    state,
+    canUndo,
+    canRedo,
+    undo,
+    redo,
+    dispatch,
+    setTool,
+    select,
+    setCrop,
+    resetAnnotations,
+    clearHistory,
+  } = useEditorState();
   const [isExporting, setIsExporting] = React.useState(false);
-  const [layersOpen, setLayersOpen] = React.useState(false);
+  const [inspectorOpen, setInspectorOpen] = React.useState(false);
   const [pendingCrop, setPendingCrop] = React.useState<CropRect | null>(null);
   const [userZoom, setUserZoom] = React.useState(1);
   const [toolColor, setToolColor] = React.useState(DEFAULT_STROKE);
@@ -126,7 +136,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
 
       try {
         await loadFile(file);
-        resetAnnotations();
+        clearHistory();
         setPendingCrop(null);
         setUserZoom(1);
       } catch (error) {
@@ -138,7 +148,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
         });
       }
     },
-    [loadFile, resetAnnotations]
+    [clearHistory, loadFile]
   );
 
   const dragDrop = useDragDrop();
@@ -260,6 +270,21 @@ export function HelvetyImageEditor(): React.JSX.Element {
     setUserZoom((current) => clampUserZoom(current - USER_ZOOM_STEP));
   }, []);
 
+  const handleDuplicateSelected = React.useCallback(() => {
+    if (state.selectedId) {
+      dispatch({ type: "DUPLICATE_ELEMENT", id: state.selectedId });
+    }
+  }, [dispatch, state.selectedId]);
+
+  const handleNudgeSelected = React.useCallback(
+    (dx: number, dy: number) => {
+      if (state.selectedId) {
+        dispatch({ type: "NUDGE_ELEMENT", id: state.selectedId, dx, dy });
+      }
+    },
+    [dispatch, state.selectedId]
+  );
+
   useEditorKeyboard({
     enabled: Boolean(source),
     onDelete: () => {
@@ -268,12 +293,20 @@ export function HelvetyImageEditor(): React.JSX.Element {
       }
     },
     onEscape: () => {
-      if (state.activeTool === "crop" || state.activeTool === "resize") {
-        setTool("select");
+      if (state.selectedId) {
+        select(null);
         return;
       }
-      select(null);
+      if (state.activeTool !== "select") {
+        setTool("select");
+      }
     },
+    onUndo: undo,
+    onRedo: redo,
+    onDuplicate: handleDuplicateSelected,
+    onFitToView: resetCanvasView,
+    onSelectTool: setTool,
+    onNudge: handleNudgeSelected,
   });
 
   React.useEffect(() => {
@@ -323,6 +356,58 @@ export function HelvetyImageEditor(): React.JSX.Element {
     return () => container.removeEventListener("wheel", handleWheel);
   }, [source]);
 
+  const resizeProps =
+    state.activeTool === "resize"
+      ? {
+          currentBytes: resizePreview.currentBytes,
+          targetBytes: resizePreview.targetBytes,
+          resultBytes: resizePreview.resultBytes,
+          resultWidth: resizePreview.resultWidth,
+          resultHeight: resizePreview.resultHeight,
+          isBusy:
+            resizePreview.isBuildingComposite || resizePreview.isCompressing,
+          canDownload: Boolean(resizePreview.resultBlob),
+          error: resizePreview.error,
+          onTargetBytesChange: resizePreview.setTargetBytes,
+          onDownload: handleDownloadResized,
+        }
+      : null;
+
+  const inspectorProps = {
+    hasImage: Boolean(source),
+    imageWidth: source?.naturalWidth ?? 0,
+    imageHeight: source?.naturalHeight ?? 0,
+    activeTool: state.activeTool,
+    elements: state.elements,
+    selectedId: state.selectedId,
+    crop: state.crop,
+    pendingCrop,
+    userZoom,
+    toolColor,
+    toolStrokeWidth,
+    toolBlurRadius,
+    toolDimOpacity,
+    toolCornerRadius,
+    onSetUserZoom: (zoom: number) => setUserZoom(clampUserZoom(zoom)),
+    onFitToView: resetCanvasView,
+    onToolColorChange: setToolColor,
+    onToolStrokeWidthChange: setToolStrokeWidth,
+    onToolBlurRadiusChange: setToolBlurRadius,
+    onToolDimOpacityChange: handleToolDimOpacityChange,
+    onToolCornerRadiusChange: setToolCornerRadius,
+    onSelect: select,
+    onUpdate: handleUpdateElement,
+    onToggleVisibility: (id: string) =>
+      dispatch({ type: "TOGGLE_VISIBILITY", id }),
+    onDuplicate: (id: string) => dispatch({ type: "DUPLICATE_ELEMENT", id }),
+    onDelete: (id: string) => dispatch({ type: "DELETE_ELEMENT", id }),
+    onReorder: (id: string, direction: "up" | "down") =>
+      dispatch({ type: "REORDER_ELEMENT", id, direction }),
+    onApplyCrop: handleApplyCrop,
+    onResetCrop: handleResetCrop,
+    resize: resizeProps,
+  };
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       <input
@@ -342,56 +427,22 @@ export function HelvetyImageEditor(): React.JSX.Element {
       <ImageEditorCommandBar
         hasImage={Boolean(source)}
         activeTool={state.activeTool}
+        hasCrop={Boolean(state.crop)}
+        canUndo={canUndo}
+        canRedo={canRedo}
         isExporting={isExporting}
-        canApplyCrop={Boolean(pendingCrop)}
         userZoom={userZoom}
         onOpenImage={openFilePicker}
         onReplaceImage={handleReplaceImage}
         onSetTool={setTool}
+        onUndo={undo}
+        onRedo={redo}
         onExport={(format) => void handleExport(format)}
         onClear={handleClearAnnotations}
-        onApplyCrop={handleApplyCrop}
-        onResetCrop={handleResetCrop}
-        onOpenLayers={() => setLayersOpen(true)}
+        onOpenInspector={() => setInspectorOpen(true)}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onFitToView={resetCanvasView}
-      />
-
-      <ImageEditorToolPropertiesBar
-        hasImage={Boolean(source)}
-        activeTool={state.activeTool}
-        elements={state.elements}
-        selectedId={state.selectedId}
-        toolColor={toolColor}
-        toolStrokeWidth={toolStrokeWidth}
-        toolBlurRadius={toolBlurRadius}
-        toolDimOpacity={toolDimOpacity}
-        toolCornerRadius={toolCornerRadius}
-        onToolColorChange={setToolColor}
-        onToolStrokeWidthChange={setToolStrokeWidth}
-        onToolBlurRadiusChange={setToolBlurRadius}
-        onToolDimOpacityChange={handleToolDimOpacityChange}
-        onToolCornerRadiusChange={setToolCornerRadius}
-        onUpdate={handleUpdateElement}
-        resize={
-          state.activeTool === "resize"
-            ? {
-                currentBytes: resizePreview.currentBytes,
-                targetBytes: resizePreview.targetBytes,
-                resultBytes: resizePreview.resultBytes,
-                resultWidth: resizePreview.resultWidth,
-                resultHeight: resizePreview.resultHeight,
-                isBusy:
-                  resizePreview.isBuildingComposite ||
-                  resizePreview.isCompressing,
-                canDownload: Boolean(resizePreview.resultBlob),
-                error: resizePreview.error,
-                onTargetBytesChange: resizePreview.setTargetBytes,
-                onDownload: handleDownloadResized,
-              }
-            : null
-        }
       />
 
       <div
@@ -416,12 +467,12 @@ export function HelvetyImageEditor(): React.JSX.Element {
           <div
             ref={canvasContainerRef}
             className={cn(
-              "bg-muted/30 border-border/50 flex min-h-0 flex-1 [scrollbar-gutter:stable] flex-col overflow-auto border p-6",
+              "bg-muted/30 border-border/50 flex min-h-0 flex-1 [scrollbar-gutter:stable] flex-col overflow-auto rounded-xl border p-6",
               dragDrop.isDragging && "border-primary bg-primary/5"
             )}
           >
             {source ? (
-              <div className="flex min-h-full items-start justify-start">
+              <div className="flex min-h-full items-center justify-center">
                 <EditorCanvas
                   sourceImage={source.image}
                   imageWidth={source.naturalWidth}
@@ -441,7 +492,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
             ) : (
               <section
                 className={cn(
-                  "relative min-h-full w-full transition-colors",
+                  "relative min-h-full w-full rounded-lg transition-colors",
                   dragDrop.isDragging
                     ? "border-primary bg-primary/5 border-2 border-dashed"
                     : "border-border cursor-pointer border-2 border-dashed"
@@ -495,38 +546,19 @@ export function HelvetyImageEditor(): React.JSX.Element {
         </div>
 
         <aside
-          aria-label="Image editor layer controls"
-          className="hidden flex-shrink-0 lg:block"
+          aria-label="Image editor inspector and layers"
+          className="hidden shrink-0 lg:block"
         >
-          <LayersPanel
-            hasImage={Boolean(source)}
-            className="h-full"
-            elements={state.elements}
-            selectedId={state.selectedId}
-            onSelect={select}
-            onDelete={(id) => dispatch({ type: "DELETE_ELEMENT", id })}
-            onReorder={(id, direction) =>
-              dispatch({ type: "REORDER_ELEMENT", id, direction })
-            }
-          />
+          <ImageEditorInspectorPanel {...inspectorProps} className="h-full" />
         </aside>
       </div>
 
-      <Sheet open={layersOpen} onOpenChange={setLayersOpen}>
+      <Sheet open={inspectorOpen} onOpenChange={setInspectorOpen}>
         <SheetContent side="right" className="w-80 p-0">
           <SheetHeader className="sr-only">
-            <SheetTitle>Layers</SheetTitle>
+            <SheetTitle>Inspector and Layers</SheetTitle>
           </SheetHeader>
-          <LayersPanel
-            hasImage={Boolean(source)}
-            elements={state.elements}
-            selectedId={state.selectedId}
-            onSelect={select}
-            onDelete={(id) => dispatch({ type: "DELETE_ELEMENT", id })}
-            onReorder={(id, direction) =>
-              dispatch({ type: "REORDER_ELEMENT", id, direction })
-            }
-          />
+          <ImageEditorInspectorPanel {...inspectorProps} className="w-full" />
         </SheetContent>
       </Sheet>
     </div>

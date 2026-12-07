@@ -229,11 +229,13 @@ function renderEditorToStage(
   );
 
   const highlights = state.elements.filter(
-    (element): element is HighlightElement => element.type === "highlight"
+    (element): element is HighlightElement =>
+      element.type === "highlight" && element.visible !== false
   );
   addHighlightDimOverlay(dimLayer, highlights, crop, stageWidth, stageHeight);
 
   for (const element of state.elements) {
+    if (element.visible === false) continue;
     addElementToLayer(annotationLayer, element, sourceImage, crop);
   }
 

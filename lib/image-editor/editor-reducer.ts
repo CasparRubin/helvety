@@ -31,12 +31,20 @@ export type EditorAction =
   | { type: "ADD_ELEMENT"; element: EditorElement }
   | { type: "UPDATE_ELEMENT"; id: string; patch: Partial<EditorElement> }
   | { type: "DELETE_ELEMENT"; id: string }
+  | { type: "DUPLICATE_ELEMENT"; id: string }
+  | { type: "TOGGLE_VISIBILITY"; id: string }
+  | { type: "NUDGE_ELEMENT"; id: string; dx: number; dy: number }
   | { type: "REORDER_ELEMENT"; id: string; direction: "up" | "down" }
   | { type: "SELECT"; id: string | null }
   | { type: "SET_TOOL"; tool: EditorTool }
   | { type: "SET_CROP"; crop: CropRect | null }
   | { type: "RESET_ANNOTATIONS" }
-  | { type: "SYNC_HIGHLIGHT_DIM"; dimOpacity: number };
+  | { type: "SYNC_HIGHLIGHT_DIM"; dimOpacity: number }
+  | {
+      type: "RESTORE_SNAPSHOT";
+      elements: EditorElement[];
+      crop: CropRect | null;
+    };
 
 /** Moves an element one step up or down in z-order (array order). */
 function reorderElements(
@@ -125,6 +133,67 @@ export function editorReducer(
         elements: state.elements.filter((element) => element.id !== action.id),
         selectedId: state.selectedId === action.id ? null : state.selectedId,
       };
+    case "DUPLICATE_ELEMENT": {
+      const source = state.elements.find((element) => element.id === action.id);
+      if (!source) return state;
+      const offset = 16;
+      const duplicated: EditorElement =
+        source.type === "arrow"
+          ? {
+              ...source,
+              id: createElementId(),
+              points: [
+                source.points[0] + offset,
+                source.points[1] + offset,
+                source.points[2] + offset,
+                source.points[3] + offset,
+              ],
+            }
+          : {
+              ...source,
+              id: createElementId(),
+              x: source.x + offset,
+              y: source.y + offset,
+            };
+      return {
+        ...state,
+        elements: [...state.elements, duplicated],
+        selectedId: duplicated.id,
+        activeTool: "select",
+      };
+    }
+    case "TOGGLE_VISIBILITY":
+      return {
+        ...state,
+        elements: state.elements.map((element) =>
+          element.id === action.id
+            ? { ...element, visible: element.visible === false }
+            : element
+        ),
+      };
+    case "NUDGE_ELEMENT":
+      return {
+        ...state,
+        elements: state.elements.map((element) => {
+          if (element.id !== action.id) return element;
+          if (element.type === "arrow") {
+            return {
+              ...element,
+              points: [
+                element.points[0] + action.dx,
+                element.points[1] + action.dy,
+                element.points[2] + action.dx,
+                element.points[3] + action.dy,
+              ],
+            };
+          }
+          return {
+            ...element,
+            x: element.x + action.dx,
+            y: element.y + action.dy,
+          };
+        }),
+      };
     case "REORDER_ELEMENT":
       return {
         ...state,
@@ -153,6 +222,17 @@ export function editorReducer(
             : element
         ),
       };
+    case "RESTORE_SNAPSHOT": {
+      const hasSelected =
+        state.selectedId !== null &&
+        action.elements.some((element) => element.id === state.selectedId);
+      return {
+        ...state,
+        elements: action.elements,
+        crop: action.crop,
+        selectedId: hasSelected ? state.selectedId : null,
+      };
+    }
     default: {
       const _exhaustive: never = action;
       return _exhaustive;

@@ -151,7 +151,8 @@ export function EditorStage({
     if (
       state.activeTool !== "select" ||
       !state.selectedId ||
-      selectedElement?.type === "arrow"
+      selectedElement?.type === "arrow" ||
+      selectedElement?.visible === false
     ) {
       transformer.nodes([]);
       transformer.getLayer()?.batchDraw();
@@ -426,7 +427,8 @@ export function EditorStage({
   );
 
   const highlights = state.elements.filter(
-    (element): element is HighlightElement => element.type === "highlight"
+    (element): element is HighlightElement =>
+      element.type === "highlight" && element.visible !== false
   );
 
   const highlightPreviewHole =
@@ -488,6 +490,7 @@ export function EditorStage({
 
           <Layer>
             {state.elements.map((element) => {
+              if (element.visible === false) return null;
               const selected = element.id === state.selectedId;
               const onSelect = () => {
                 if (state.activeTool === "select") {

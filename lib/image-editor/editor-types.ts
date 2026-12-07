@@ -21,6 +21,7 @@ export interface CropRect {
 export interface TextElement {
   id: string;
   type: "text";
+  visible?: boolean;
   x: number;
   y: number;
   text: string;
@@ -33,6 +34,7 @@ export interface TextElement {
 export interface ArrowElement {
   id: string;
   type: "arrow";
+  visible?: boolean;
   points: [number, number, number, number];
   stroke: string;
   strokeWidth: number;
@@ -42,6 +44,7 @@ export interface ArrowElement {
 export interface BorderElement {
   id: string;
   type: "border";
+  visible?: boolean;
   x: number;
   y: number;
   width: number;
@@ -55,6 +58,7 @@ export interface BorderElement {
 export interface HighlightElement {
   id: string;
   type: "highlight";
+  visible?: boolean;
   x: number;
   y: number;
   width: number;
@@ -67,6 +71,7 @@ export interface HighlightElement {
 export interface BlurElement {
   id: string;
   type: "blur";
+  visible?: boolean;
   x: number;
   y: number;
   width: number;
@@ -109,3 +114,35 @@ export const DEFAULT_CORNER_RADIUS = 8;
 
 /** Upper bound for property sliders (px); number inputs may exceed this. */
 export const SLIDER_MAX_PX = 100;
+
+/** 12-color brand palette shared with Helvety Screen Tools. */
+export const COLOR_PRESETS: ReadonlyArray<{
+  readonly name: string;
+  readonly hex: string;
+}> = [
+  { name: "Helvety Fuchsia", hex: "#FF0066" },
+  { name: "Crimson Red", hex: "#EF4444" },
+  { name: "Amber Orange", hex: "#F97316" },
+  { name: "Sun Yellow", hex: "#FACC15" },
+  { name: "Emerald Green", hex: "#22C55E" },
+  { name: "Cyan", hex: "#06B6D4" },
+  { name: "Cobalt Blue", hex: "#3B82F6" },
+  { name: "Violet", hex: "#8B5CF6" },
+  { name: "White", hex: "#FFFFFF" },
+  { name: "Neutral Gray", hex: "#94A3B8" },
+  { name: "Charcoal", hex: "#1E293B" },
+  { name: "Black", hex: "#000000" },
+];
+
+/** Normalizes a 6-digit hex color to uppercase `#RRGGBB`. */
+export function normalizeHexColor(
+  value: string | undefined,
+  fallback = "#FF0066"
+): string {
+  if (!value) return fallback;
+  const trimmed = value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
+    return trimmed.toUpperCase();
+  }
+  return fallback;
+}
