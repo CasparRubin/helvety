@@ -128,7 +128,7 @@ export function SiteFooter() {
         <div className="border-border text-muted-foreground mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center">
           <p>{COMPANY.copyright}</p>
           <p className="font-mono text-[11px] tracking-tight">
-            {COMPANY.valuesTagline} · UID {COMPANY.uid}
+            {COMPANY.valuesTagline} · UID {COMPANY.uid} · D-U-N-S {COMPANY.duns}
           </p>
         </div>
       </div>
