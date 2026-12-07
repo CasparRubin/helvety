@@ -268,11 +268,154 @@
   animation: swiss-beam-ttb 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Store product preview micro-animations */
+@keyframes preview-draw-stroke {
+  0%,
+  12% {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  58%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes preview-marquee-snap {
+  0%,
+  18%,
+  100% {
+    inset: 6px 10px;
+  }
+  42%,
+  72% {
+    inset: 2px 2px;
+  }
+}
+
+@keyframes preview-pdf-rotate {
+  0%,
+  22%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  38%,
+  68% {
+    transform: rotate(90deg) scale(0.94);
+  }
+}
+
+@keyframes preview-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes preview-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-preview-draw {
+  stroke-dasharray: 160;
+  animation: preview-draw-stroke 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-preview-marquee {
+  inset: 6px 10px;
+}
+
+.animate-preview-pdf-rotate {
+  transform: rotate(0deg) scale(1);
+}
+
+.animate-preview-caret {
+  opacity: 0.7;
+}
+
+.animate-preview-pulse {
+  opacity: 1;
+}
+
+/* Catalog card previews stay calm at rest and animate only on hover */
+.preview-hover-scope .animate-preview-draw {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.group:hover .preview-hover-scope .animate-preview-draw,
+.preview-hover-scope:hover .animate-preview-draw {
+  animation: preview-draw-stroke 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.group:hover .preview-hover-scope .animate-preview-marquee,
+.preview-hover-scope:hover .animate-preview-marquee {
+  animation: preview-marquee-snap 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.group:hover .preview-hover-scope .animate-preview-pdf-rotate,
+.preview-hover-scope:hover .animate-preview-pdf-rotate {
+  animation: preview-pdf-rotate 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.group:hover .preview-hover-scope .animate-preview-caret,
+.preview-hover-scope:hover .animate-preview-caret {
+  animation: preview-caret-blink 1s steps(2, start) infinite;
+}
+
+.group:hover .preview-hover-scope .animate-preview-pulse,
+.preview-hover-scope:hover .animate-preview-pulse {
+  animation: preview-soft-pulse 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-swiss-beam-ltr,
   .animate-swiss-beam-rtl,
   .animate-swiss-beam-ttb {
     animation: none;
     opacity: 0;
+  }
+
+  .animate-preview-draw,
+  .animate-preview-marquee,
+  .animate-preview-pdf-rotate,
+  .animate-preview-caret,
+  .animate-preview-pulse,
+  .group:hover .preview-hover-scope .animate-preview-draw,
+  .preview-hover-scope:hover .animate-preview-draw,
+  .group:hover .preview-hover-scope .animate-preview-marquee,
+  .preview-hover-scope:hover .animate-preview-marquee,
+  .group:hover .preview-hover-scope .animate-preview-pdf-rotate,
+  .preview-hover-scope:hover .animate-preview-pdf-rotate,
+  .group:hover .preview-hover-scope .animate-preview-caret,
+  .preview-hover-scope:hover .animate-preview-caret,
+  .group:hover .preview-hover-scope .animate-preview-pulse,
+  .preview-hover-scope:hover .animate-preview-pulse {
+    animation: none;
+  }
+
+  .animate-preview-draw {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }

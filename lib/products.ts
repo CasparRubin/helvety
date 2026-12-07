@@ -261,23 +261,6 @@ export const PRODUCTS: readonly Product[] = [
       "Up to 100 MB per file, 20 open files, 200 pages per file",
       "No login or account required",
     ],
-    screenshots: [
-      {
-        src: "/screenshots/pdf/Light mode Functionality.png",
-        alt: "Helvety PDF workspace in light mode with multi-page thumbnails",
-        caption: "Workspace in light mode",
-      },
-      {
-        src: "/screenshots/pdf/Dark mode Functionality.png",
-        alt: "Helvety PDF workspace in dark mode with multi-page thumbnails",
-        caption: "Workspace in dark mode",
-      },
-      {
-        src: "/screenshots/pdf/Dark mode Mobile Functionality.png",
-        alt: "Helvety PDF mobile view in dark mode",
-        caption: "Responsive mobile layout",
-      },
-    ],
     targetAudience: [
       "Anyone working with PDFs",
       "Privacy-conscious individuals & teams",
@@ -429,38 +412,6 @@ export const PRODUCTS: readonly Product[] = [
         title: "Allow propagation",
         description:
           "Wait up to 20 minutes for the Tenant Wide Extensions list to propagate across modern SharePoint sites.",
-      },
-    ],
-    screenshots: [
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/1%20-%20SplitButton.png",
-        alt: "Helvety SPO Explorer navigation bar split button in light theme",
-        caption: "Header split button (light theme)",
-      },
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/2%20-%20Panel.png",
-        alt: "Helvety SPO Explorer sites panel in light theme",
-        caption: "Accessible sites panel",
-      },
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/4%20-%20Search.png",
-        alt: "Helvety SPO Explorer search with highlighted matches",
-        caption: "Search with highlighted matches",
-      },
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/5%20-%20QuickAccessFavorites.png",
-        alt: "Helvety SPO Explorer quick access favorites dropdown",
-        caption: "Quick access favorites",
-      },
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/6%20-%20DarkThemeSplitButton.png",
-        alt: "Helvety SPO Explorer split button in dark theme",
-        caption: "Header split button (dark theme)",
-      },
-      {
-        src: "https://raw.githubusercontent.com/Helvety-by-Rubin/SharePoint-Online-Explorer/main/public/screenshots/7%20-%20DarkThemePanel.png",
-        alt: "Helvety SPO Explorer sites panel in dark theme",
-        caption: "Sites panel (dark theme)",
       },
     ],
     targetAudience: [

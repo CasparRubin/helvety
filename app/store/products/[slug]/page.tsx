@@ -4,14 +4,14 @@ import {
   ArrowUpRight,
   Monitor,
   Scale,
+  Sparkles,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
-import { ProductPreview } from "@/components/store/product-preview";
-import { ScreenshotGallery } from "@/components/store/screenshot-gallery";
+import { ProductShowcase } from "@/components/store/product-showcase";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -165,18 +165,15 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        {/* Visual / Screenshots */}
-        <div className="lg:col-span-6">
-          {product.screenshots && product.screenshots.length > 0 ? (
-            <ScreenshotGallery screenshots={product.screenshots} />
-          ) : (
-            <div className="border-border overflow-hidden rounded-xl border shadow-xs">
-              <ProductPreview
-                productId={product.id}
-                className="aspect-[16/10] border-b-0"
-              />
-            </div>
-          )}
+        {/* Interactive Product Showcase */}
+        <div className="space-y-3 lg:col-span-6">
+          <div className="border-border overflow-hidden rounded-xl border shadow-xs">
+            <ProductShowcase productId={product.id} />
+          </div>
+          <div className="flex items-center gap-2">
+            <Sparkles className="text-swiss-red size-3.5 shrink-0" />
+            <p className="text-muted-foreground text-xs">Interactive Demo</p>
+          </div>
         </div>
       </div>
 
