@@ -1,6 +1,15 @@
 "use client";
 
-import { Ban, CloudOff, Cpu, EyeOff, ShieldCheck, Trash2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Ban,
+  CloudOff,
+  Code2,
+  Cpu,
+  EyeOff,
+  ShieldCheck,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
 
@@ -12,7 +21,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { COMPANY } from "@/lib/config";
+import { COMPANY, HELVETY_REPO_URL } from "@/lib/config";
 
 const PRIVACY_GUARANTEES = [
   {
@@ -39,6 +48,11 @@ const PRIVACY_GUARANTEES = [
     icon: Ban,
     title: "No tracking or analytics",
     detail: "No accounts, no trackers, and no AI training on your files.",
+  },
+  {
+    icon: Code2,
+    title: "100% open source",
+    detail: "Verify every claim yourself by inspecting the public source code.",
   },
 ] as const;
 
@@ -93,15 +107,27 @@ export function LocalPrivacyBadge() {
           })}
         </ul>
 
-        <div className="border-border flex items-center justify-between border-t pt-2.5 text-[11px]">
+        <div className="border-border flex items-center justify-between gap-2 border-t pt-2.5 text-[11px]">
           <span className="text-muted-foreground">{COMPANY.valuesTagline}</span>
-          <Link
-            href="/privacy"
-            onClick={() => setOpen(false)}
-            className="text-foreground font-medium underline-offset-4 hover:underline"
-          >
-            Privacy Policy
-          </Link>
+          <div className="flex items-center gap-3">
+            <a
+              href={HELVETY_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="text-foreground inline-flex items-center gap-0.5 font-medium underline-offset-4 hover:underline"
+            >
+              Source
+              <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
+            </a>
+            <Link
+              href="/privacy"
+              onClick={() => setOpen(false)}
+              className="text-foreground font-medium underline-offset-4 hover:underline"
+            >
+              Privacy Policy
+            </Link>
+          </div>
         </div>
       </PopoverContent>
     </Popover>
