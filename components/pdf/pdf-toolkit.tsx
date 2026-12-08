@@ -1,15 +1,16 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { NativeSelect } from "@/components/ui/native-select";
 import {
-  PUBLIC_TOOL_SIDEBAR_PANEL_CLASS,
-  PUBLIC_TOOL_SIDEBAR_WIDTH_CLASS,
-} from "@/components/ui/public-tool-workspace";
-import { X } from "lucide-react";
+  ToolPanelCount,
+  ToolPanelHint,
+  ToolPanelSection,
+  ToolPanelSeparator,
+  ToolStatList,
+  ToolStatRow,
+} from "@/components/tool-workspace";
+import { Button } from "@/components/ui/button";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Trash2Icon } from "lucide-react";
 import * as React from "react";
 
 import { BREAKPOINTS, COLUMNS } from "@/lib/pdf/constants";
@@ -29,8 +30,7 @@ interface PdfToolkitProps {
 }
 
 /**
- * PDF toolkit panel with display settings, statistics, and file management.
- * Desktop only (hidden on stacked/mobile layout via parent).
+ * PDF sidebar sections (overview + files), rendered inside `ToolSidebar`.
  * Actions (add files, download, clear all) are handled by the command bar.
  */
 function PdfToolkitComponent({
@@ -43,6 +43,7 @@ function PdfToolkitComponent({
   onColumnsChange,
 }: PdfToolkitProps): React.JSX.Element {
   const [showColumnSelector, setShowColumnSelector] = React.useState(false);
+  const hasFiles = pdfFiles.length > 0;
 
   // Detect screen width for column selector visibility
   React.useEffect(() => {
@@ -59,37 +60,37 @@ function PdfToolkitComponent({
   }, []);
 
   return (
-    <div
-      className={cn(
-        "flex",
-        PUBLIC_TOOL_SIDEBAR_WIDTH_CLASS,
-        "flex-col gap-6",
-        "h-full max-h-full"
-      )}
-    >
-      <div
-        className={cn(
-          PUBLIC_TOOL_SIDEBAR_PANEL_CLASS,
-          "flex flex-col gap-6",
-          "flex-1 overflow-y-auto"
-        )}
-      >
-        {/* Display - Column selector (desktop/tablet only, and only when files are uploaded) */}
-        {pdfFiles.length > 0 &&
-          showColumnSelector &&
-          columns !== undefined &&
-          onColumnsChange && (
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold">Display</h3>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="column-selector" className="text-sm">
-                    Pages per row
-                  </Label>
-                  <span className="text-muted-foreground text-xs">
-                    {columns} {columns === 1 ? "page" : "pages"}
-                  </span>
-                </div>
+    <>
+      <ToolPanelSection title="Overview">
+        {!hasFiles ? (
+          <ToolPanelHint>
+            Add PDFs or images to see page statistics and display options.
+          </ToolPanelHint>
+        ) : (
+          <>
+            <ToolStatList>
+              <ToolStatRow label="Pages" value={totalPages} />
+              <ToolStatRow label="Files" value={pdfFiles.length} />
+              {deletedCount > 0 ? (
+                <ToolStatRow
+                  label="Deleted"
+                  value={deletedCount}
+                  valueClassName="text-destructive"
+                />
+              ) : null}
+              {rotatedCount > 0 ? (
+                <ToolStatRow label="Rotated" value={rotatedCount} />
+              ) : null}
+            </ToolStatList>
+
+            {showColumnSelector && columns !== undefined && onColumnsChange ? (
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="column-selector"
+                  className="text-muted-foreground text-xs font-medium"
+                >
+                  Pages per row
+                </label>
                 <NativeSelect
                   id="column-selector"
                   value={columns}
@@ -113,88 +114,61 @@ function PdfToolkitComponent({
                   )}
                 </NativeSelect>
               </div>
-            </div>
-          )}
-
-        {/* Statistics */}
-        {pdfFiles.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold">Statistics</h3>
-            <div className="space-y-2 text-sm">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Total Pages</span>
-                  <Badge variant="secondary">{totalPages}</Badge>
-                </div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Files</span>
-                <Badge variant="secondary">{pdfFiles.length}</Badge>
-              </div>
-              {deletedCount > 0 && (
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Deleted</span>
-                  <Badge variant="destructive">{deletedCount}</Badge>
-                </div>
-              )}
-              {rotatedCount > 0 && (
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Rotated</span>
-                  <Badge variant="default">{rotatedCount}</Badge>
-                </div>
-              )}
-            </div>
-          </div>
+            ) : null}
+          </>
         )}
+      </ToolPanelSection>
 
-        {/* File List */}
-        {pdfFiles.length > 0 && (
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold">Files</h3>
-            <div className="space-y-2">
-              {pdfFiles.map((file) => (
+      <ToolPanelSeparator />
+
+      <ToolPanelSection
+        title="Files"
+        meta={<ToolPanelCount>{pdfFiles.length}</ToolPanelCount>}
+        grow
+      >
+        {!hasFiles ? (
+          <ToolPanelHint>Add PDFs or images to see files.</ToolPanelHint>
+        ) : (
+          <ul className="flex flex-col gap-1">
+            {pdfFiles.map((file) => (
+              <li key={file.id}>
                 <div
-                  key={file.id}
-                  className={cn(
-                    "flex items-center gap-2 rounded-md p-2",
-                    "border-border border",
-                    "group"
-                  )}
+                  className="group border-border flex items-center gap-2 rounded-lg border px-2 py-1.5"
                   style={{
                     backgroundColor: addOklchAlpha(file.color, 0.15),
                   }}
                 >
-                  <div
-                    className="h-3 w-3 flex-shrink-0 rounded-full"
+                  <span
+                    className="size-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: file.color }}
+                    aria-hidden
                   />
-                  <div className="min-w-0 flex-1">
-                    <p
-                      className="truncate text-xs font-medium"
-                      title={file.file.name}
-                    >
+                  <div className="min-w-0 flex-1 text-xs">
+                    <p className="truncate font-medium" title={file.file.name}>
                       {file.file.name}
                     </p>
-                    <p className="text-muted-foreground text-xs">
+                    <p className="text-muted-foreground">
                       {file.pageCount} {file.pageCount === 1 ? "page" : "pages"}
                     </p>
                   </div>
                   <Button
+                    type="button"
                     variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 opacity-0 transition-opacity group-hover:opacity-100"
+                    size="icon-xs"
+                    className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100"
                     onClick={() => onRemoveFile(file.id)}
                     aria-label={`Remove ${file.file.name}`}
+                    title="Remove file"
                   >
-                    <X className="h-3 w-3" />
+                    <Trash2Icon className="size-3.5" />
                   </Button>
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
-    </div>
+      </ToolPanelSection>
+    </>
   );
 }
 

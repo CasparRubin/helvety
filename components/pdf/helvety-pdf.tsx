@@ -2,12 +2,12 @@
 
 import { useDragDrop } from "@/hooks/use-drag-drop";
 import { PDF_WORKSPACE_LIMITS_COPY } from "@/lib/config";
-import { cn } from "@/lib/utils";
 import {
-  PUBLIC_TOOL_CANVAS_SHELL_CLASS,
-  PUBLIC_TOOL_WORKSPACE_ROW_CLASS,
-} from "@/components/ui/public-tool-workspace";
-import { Upload } from "lucide-react";
+  ToolCanvas,
+  ToolDropZone,
+  ToolSidebar,
+  ToolWorkspace,
+} from "@/components/tool-workspace";
 import * as React from "react";
 
 import { PdfCommandBar, PdfPageGrid, PdfToolkit } from "@/components/pdf";
@@ -140,161 +140,73 @@ export function HelvetyPdf(): React.JSX.Element {
     [pageState, setError]
   );
 
-  // Handle click on empty drop zone to open file picker
-  const handleEmptyZoneClick = React.useCallback((): void => {
-    if (pdfFiles.length === 0 && fileInputRef.current) {
-      fileInputRef.current.click();
-    }
-  }, [pdfFiles.length]);
+  const openFilePicker = React.useCallback((): void => {
+    fileInputRef.current?.click();
+  }, []);
 
-  const handleEmptyZoneKeyDown = React.useCallback(
-    (e: React.KeyboardEvent): void => {
-      if ((e.key === "Enter" || e.key === " ") && pdfFiles.length === 0) {
-        e.preventDefault();
-        fileInputRef.current?.click();
-      }
-    },
-    [pdfFiles.length]
-  );
+  const [panelOpen, setPanelOpen] = React.useState(false);
+  const hasFiles = pdfFiles.length > 0;
 
   return (
-    <div className="flex h-full flex-col">
-      {/* Command bar - pinned above scrollable workspace */}
+    <div className="flex h-full min-h-0 flex-col">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/pdf,image/*"
+        multiple
+        onChange={handleFileInput}
+        className="hidden"
+        aria-label="Upload PDF files or images"
+      />
+
       <PdfCommandBar
         fileCount={pdfFiles.length}
-        onAddFiles={() => fileInputRef.current?.click()}
+        onAddFiles={openFilePicker}
         onDownload={pdfProcessing.downloadMerged}
         onClearAll={handleClearAll}
+        onOpenPanel={() => setPanelOpen(true)}
         isProcessing={isProcessing}
       />
 
-      {/* Main content area - flex-1 takes remaining height after command bar */}
-      <div
-        className={cn(
-          "min-h-0 flex-1 overflow-hidden",
-          PUBLIC_TOOL_WORKSPACE_ROW_CLASS
-        )}
+      <ToolWorkspace
+        label="PDF Tools workspace"
         onDragEnter={dragDrop.handleDragEnter}
         onDragOver={dragDrop.handleDragOver}
         onDragLeave={dragDrop.handleDragLeave}
         onDrop={(e) => dragDrop.handleDrop(e, handleDropWithFiles)}
-        role="region"
-        aria-label="PDF Tools workspace"
       >
-        {/* Main Canvas Area - outer h-full constrains height, inner flex-1 overflow-y-auto enables scrolling */}
-        <div
-          className={cn(
-            "flex w-full flex-1 flex-col",
-            "h-full max-h-full min-h-0",
-            "relative"
+        <ToolCanvas isDragging={dragDrop.isDragging}>
+          {hasFiles && unifiedPages.length > 0 ? (
+            <PdfPageGrid
+              pdfFiles={pdfFiles}
+              unifiedPages={unifiedPages}
+              pageOrder={pageOrder}
+              deletedPages={pageState.deletedPages}
+              pageRotations={pageState.pageRotations}
+              onReorder={setPageOrder}
+              onToggleDelete={handleToggleDelete}
+              onRotate={handleRotatePage}
+              onResetRotation={handleResetRotation}
+              onExtract={pdfProcessing.extractPage}
+              isProcessing={isProcessing}
+              columns={columns}
+            />
+          ) : (
+            <ToolDropZone
+              descriptionId="pdf-drop-description"
+              title="Drag and drop PDFs or images here"
+              addTarget="your files"
+              limits={`PDFs and images, ${PDF_WORKSPACE_LIMITS_COPY}`}
+              isDragging={dragDrop.isDragging}
+              onBrowse={openFilePicker}
+            />
           )}
-        >
-          <div
-            className={cn(PUBLIC_TOOL_CANVAS_SHELL_CLASS, "overflow-y-auto")}
-          >
-            {/* Unified Drag and Drop Zone / Canvas - min-h-full fills scroll container */}
-            <section
-              className={cn(
-                "relative flex min-h-full w-full flex-1 flex-col rounded-lg transition-colors",
-                dragDrop.isDragging
-                  ? "border-primary bg-primary/5 border-2 border-dashed"
-                  : pdfFiles.length === 0
-                    ? "border-border cursor-pointer border-2 border-dashed"
-                    : "border-0"
-              )}
-              role={pdfFiles.length === 0 ? "button" : undefined}
-              tabIndex={pdfFiles.length === 0 ? 0 : undefined}
-              onClick={handleEmptyZoneClick}
-              onKeyDown={handleEmptyZoneKeyDown}
-              aria-label={
-                pdfFiles.length === 0
-                  ? "File drop zone and page canvas. Click to select files."
-                  : "File drop zone and page canvas"
-              }
-              aria-live="polite"
-              aria-describedby="drop-zone-description"
-            >
-              <span id="drop-zone-description" className="sr-only">
-                {pdfFiles.length === 0
-                  ? "Drag and drop PDF files or images here, click to select files, or use the command bar above to add your files."
-                  : `Drag and drop PDF files or images here, or use the command bar above to add your files. Currently displaying ${pageOrder.length} page${pageOrder.length !== 1 ? "s" : ""}.`}
-              </span>
-              {/* Empty State - Drag and Drop Zone */}
-              {pdfFiles.length === 0 && (
-                <div
-                  className={cn(
-                    "absolute inset-0 flex flex-col items-center justify-center gap-4 p-12"
-                  )}
-                >
-                  <div className="flex flex-col items-center gap-2 text-center">
-                    <Upload
-                      className="text-muted-foreground h-12 w-12"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p
-                        className="text-sm font-medium"
-                        role="heading"
-                        aria-level={2}
-                      >
-                        Drag and drop PDF files or images here
-                      </p>
-                      <p className="text-muted-foreground mt-1 text-xs">
-                        Or use the command bar above to add your files
-                      </p>
-                      <p className="text-muted-foreground mt-1 text-xs">
-                        Processed locally in your browser. No server upload. No
-                        account.
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        PDFs and images, {PDF_WORKSPACE_LIMITS_COPY}.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+        </ToolCanvas>
 
-              {/* Pages Grid - displays PDF pages and images */}
-              {pdfFiles.length > 0 && unifiedPages.length > 0 && (
-                <PdfPageGrid
-                  pdfFiles={pdfFiles}
-                  unifiedPages={unifiedPages}
-                  pageOrder={pageOrder}
-                  deletedPages={pageState.deletedPages}
-                  pageRotations={pageState.pageRotations}
-                  onReorder={setPageOrder}
-                  onToggleDelete={handleToggleDelete}
-                  onRotate={handleRotatePage}
-                  onResetRotation={handleResetRotation}
-                  onExtract={pdfProcessing.extractPage}
-                  isProcessing={isProcessing}
-                  columns={columns}
-                />
-              )}
-
-              {/* Hidden File Input */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/pdf,image/*"
-                multiple
-                onChange={handleFileInput}
-                className="hidden"
-                aria-label="Upload PDF files or images"
-                aria-describedby="file-input-description"
-              />
-              <span id="file-input-description" className="sr-only">
-                Select PDF files or images to add to the workspace. Supports
-                multiple file selection.
-              </span>
-            </section>
-          </div>
-        </div>
-
-        {/* Toolkit Panel - Desktop only: Display, Statistics, Files */}
-        <aside
-          aria-label="PDF Tools controls"
-          className="hidden flex-shrink-0 lg:block"
+        <ToolSidebar
+          label="Overview and Files"
+          mobileOpen={panelOpen}
+          onMobileOpenChange={setPanelOpen}
         >
           <PdfToolkit
             pdfFiles={pdfFiles}
@@ -305,8 +217,8 @@ export function HelvetyPdf(): React.JSX.Element {
             columns={columns}
             onColumnsChange={handleColumnsChange}
           />
-        </aside>
-      </div>
+        </ToolSidebar>
+      </ToolWorkspace>
     </div>
   );
 }

@@ -7,15 +7,14 @@ import {
 import { TOAST_DURATIONS } from "@/lib/constants";
 import { downloadBlob } from "@/lib/file-download";
 import { useDragDrop } from "@/hooks/use-drag-drop";
-import { cn } from "@/lib/utils";
+import { IMAGE_FILE_SIZE_LIMIT_COPY } from "@/lib/config";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+  ToolCanvas,
+  ToolDropZone,
+  ToolSidebar,
+  ToolWorkspace,
+} from "@/components/tool-workspace";
 import { toast } from "@/components/ui/sonner";
-import { UploadIcon } from "lucide-react";
 import * as React from "react";
 
 import { EditorCanvas } from "@/components/image-editor/editor/editor-canvas";
@@ -416,7 +415,6 @@ export function HelvetyImageEditor(): React.JSX.Element {
         accept="image/png,image/jpeg,image/webp"
         className="hidden"
         aria-label="Upload image"
-        aria-describedby="image-editor-drop-description"
         onChange={(event) => {
           const files = event.target.files;
           if (files) void handleFiles(files);
@@ -445,122 +443,52 @@ export function HelvetyImageEditor(): React.JSX.Element {
         onFitToView={resetCanvasView}
       />
 
-      <div
-        className={cn(
-          "mx-auto min-h-0 w-full max-w-[2000px] flex-1 overflow-hidden",
-          "flex flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row"
-        )}
+      <ToolWorkspace
+        label="Image editor workspace"
         onDragEnter={dragDrop.handleDragEnter}
         onDragOver={dragDrop.handleDragOver}
         onDragLeave={dragDrop.handleDragLeave}
         onDrop={(event) => dragDrop.handleDrop(event, handleDropWithFiles)}
-        role="region"
-        aria-label="Image editor workspace"
       >
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 flex-col",
-            "h-full max-h-full min-h-0",
-            "relative"
+        <ToolCanvas ref={canvasContainerRef} isDragging={dragDrop.isDragging}>
+          {source ? (
+            <div className="flex min-h-full items-center justify-center">
+              <EditorCanvas
+                sourceImage={source.image}
+                imageWidth={source.naturalWidth}
+                imageHeight={source.naturalHeight}
+                state={state}
+                dispatch={dispatch}
+                displayScale={displayScale}
+                toolColor={toolColor}
+                toolStrokeWidth={toolStrokeWidth}
+                toolBlurRadius={toolBlurRadius}
+                toolDimOpacity={toolDimOpacity}
+                toolCornerRadius={toolCornerRadius}
+                pendingCrop={pendingCrop}
+                onCropDraftChange={setPendingCrop}
+              />
+            </div>
+          ) : (
+            <ToolDropZone
+              descriptionId="image-editor-drop-description"
+              title="Drag and drop an image here"
+              addTarget="your image"
+              limits={`PNG, JPEG, or WebP, ${IMAGE_FILE_SIZE_LIMIT_COPY}`}
+              isDragging={dragDrop.isDragging}
+              onBrowse={openFilePicker}
+            />
           )}
-        >
-          <div
-            ref={canvasContainerRef}
-            className={cn(
-              "bg-muted/30 border-border/50 flex min-h-0 flex-1 [scrollbar-gutter:stable] flex-col overflow-auto rounded-xl border p-6",
-              dragDrop.isDragging && "border-primary bg-primary/5"
-            )}
-          >
-            {source ? (
-              <div className="flex min-h-full items-center justify-center">
-                <EditorCanvas
-                  sourceImage={source.image}
-                  imageWidth={source.naturalWidth}
-                  imageHeight={source.naturalHeight}
-                  state={state}
-                  dispatch={dispatch}
-                  displayScale={displayScale}
-                  toolColor={toolColor}
-                  toolStrokeWidth={toolStrokeWidth}
-                  toolBlurRadius={toolBlurRadius}
-                  toolDimOpacity={toolDimOpacity}
-                  toolCornerRadius={toolCornerRadius}
-                  pendingCrop={pendingCrop}
-                  onCropDraftChange={setPendingCrop}
-                />
-              </div>
-            ) : (
-              <section
-                className={cn(
-                  "relative min-h-full w-full rounded-lg transition-colors",
-                  dragDrop.isDragging
-                    ? "border-primary bg-primary/5 border-2 border-dashed"
-                    : "border-border cursor-pointer border-2 border-dashed"
-                )}
-                role="button"
-                tabIndex={0}
-                aria-label="File drop zone. Click to select an image."
-                aria-live="polite"
-                aria-describedby="image-editor-drop-description"
-                onClick={openFilePicker}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    openFilePicker();
-                  }
-                }}
-              >
-                <span id="image-editor-drop-description" className="sr-only">
-                  Drag and drop an image here, click to select a file, or use
-                  the command bar above to add your image. PNG, JPEG, or WebP up
-                  to 25 MB.
-                </span>
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-12 text-center">
-                  <UploadIcon
-                    className="text-muted-foreground h-12 w-12"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p
-                      className="text-sm font-medium"
-                      role="heading"
-                      aria-level={2}
-                    >
-                      Drag and drop an image here
-                    </p>
-                    <p className="text-muted-foreground mt-1 text-xs">
-                      Or use the command bar above to add your image
-                    </p>
-                  </div>
-                  <p className="text-muted-foreground text-xs">
-                    Processed locally in your browser. No server upload. No
-                    account.
-                  </p>
-                  <p className="text-muted-foreground text-xs">
-                    PNG, JPEG, or WebP up to 25 MB.
-                  </p>
-                </div>
-              </section>
-            )}
-          </div>
-        </div>
+        </ToolCanvas>
 
-        <aside
-          aria-label="Image editor inspector and layers"
-          className="hidden shrink-0 lg:block"
+        <ToolSidebar
+          label="Inspector and Layers"
+          mobileOpen={inspectorOpen}
+          onMobileOpenChange={setInspectorOpen}
         >
-          <ImageEditorInspectorPanel {...inspectorProps} className="h-full" />
-        </aside>
-      </div>
-
-      <Sheet open={inspectorOpen} onOpenChange={setInspectorOpen}>
-        <SheetContent side="right" className="w-80 p-0">
-          <SheetHeader className="sr-only">
-            <SheetTitle>Inspector and Layers</SheetTitle>
-          </SheetHeader>
-          <ImageEditorInspectorPanel {...inspectorProps} className="w-full" />
-        </SheetContent>
-      </Sheet>
+          <ImageEditorInspectorPanel {...inspectorProps} />
+        </ToolSidebar>
+      </ToolWorkspace>
     </div>
   );
 }

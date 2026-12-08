@@ -2,8 +2,8 @@
 
 /**
  * PDF command bar: pinned below the navbar for the PDF app.
- * Primary actions (always visible): Add Files / Add More, Download PDF
- * Secondary actions (desktop inline, mobile overflow menu): Clear All
+ * Mirrors the Image Editor command bar layout: add/replace on the left,
+ * primary download on the right, then panel toggle (below lg) and clear.
  */
 
 import {
@@ -29,6 +29,7 @@ import {
   DownloadIcon,
   EllipsisVerticalIcon,
   Loader2Icon,
+  PanelRightIcon,
   Trash2Icon,
   UploadIcon,
 } from "lucide-react";
@@ -44,58 +45,95 @@ interface PdfCommandBarProps {
   readonly onDownload: () => void;
   /** Callback to clear all files */
   readonly onClearAll: () => void;
+  /** Opens the sidebar sheet below the lg breakpoint */
+  readonly onOpenPanel: () => void;
   /** Whether a PDF processing operation is in progress */
   readonly isProcessing: boolean;
 }
 
-/**
- * Renders the PDF command bar with primary actions always visible
- * and secondary actions collapsed into a dropdown on mobile.
- */
+/** Renders the PDF command bar. */
 export function PdfCommandBar({
   fileCount,
   onAddFiles,
   onDownload,
   onClearAll,
+  onOpenPanel,
   isProcessing,
 }: PdfCommandBarProps): React.JSX.Element {
   const hasFiles = fileCount > 0;
   const addButtonLabel = hasFiles ? "Add More" : "Add Files";
-
-  // State for mobile clear-all confirmation (opened from dropdown)
   const [showClearDialog, setShowClearDialog] = React.useState(false);
 
   return (
-    <>
-      <CommandBar>
-        {/* Add Files button - always visible */}
-        <Button
-          size="sm"
-          onClick={onAddFiles}
-          disabled={isProcessing}
-          aria-label={addButtonLabel}
-        >
-          <UploadIcon className="size-4 shrink-0 min-[400px]:mr-1.5" />
-          <span className="sr-only min-[400px]:not-sr-only">
-            {addButtonLabel}
-          </span>
-        </Button>
+    <CommandBar>
+      <Button
+        type="button"
+        size="sm"
+        variant={hasFiles ? "outline" : "default"}
+        className="shrink-0"
+        onClick={onAddFiles}
+        disabled={isProcessing}
+        aria-label={addButtonLabel}
+      >
+        <UploadIcon className="size-3.5 shrink-0" data-icon="inline-start" />
+        <span className="sr-only min-[400px]:not-sr-only">
+          {addButtonLabel}
+        </span>
+      </Button>
 
-        {/* Desktop only: Clear All with confirmation */}
-        {hasFiles && (
-          <AlertDialog>
+      <CommandBarSpacer />
+
+      {hasFiles ? (
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Button
+            type="button"
+            size="sm"
+            onClick={onDownload}
+            disabled={isProcessing}
+            aria-label={
+              isProcessing ? "Download PDF (processing)" : "Download PDF"
+            }
+          >
+            {isProcessing ? (
+              <Loader2Icon
+                className="size-3.5 animate-spin"
+                data-icon="inline-start"
+              />
+            ) : (
+              <DownloadIcon className="size-3.5" data-icon="inline-start" />
+            )}
+            <span className="sr-only min-[400px]:not-sr-only">
+              {isProcessing ? "Processing…" : "Download PDF"}
+            </span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            className="lg:hidden"
+            onClick={onOpenPanel}
+            aria-label="Overview & Files"
+            title="Overview & Files"
+          >
+            <PanelRightIcon className="size-4" />
+          </Button>
+
+          <AlertDialog open={showClearDialog} onOpenChange={setShowClearDialog}>
             <AlertDialogTrigger
               render={
                 <Button
-                  variant="outline"
-                  size="sm"
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
                   disabled={isProcessing}
-                  className="hidden md:inline-flex"
+                  className="text-muted-foreground hover:text-destructive hidden md:inline-flex"
+                  aria-label="Clear all files"
+                  title="Clear all files"
                 />
               }
             >
-              <Trash2Icon className="mr-1.5 size-4 shrink-0" />
-              <span>Clear All</span>
+              <Trash2Icon className="size-4" />
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -107,49 +145,28 @@ export function PdfCommandBar({
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={onClearAll} variant="destructive">
+                <AlertDialogAction
+                  variant="destructive"
+                  onClick={() => {
+                    onClearAll();
+                    setShowClearDialog(false);
+                  }}
+                >
                   Clear All
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        )}
 
-        <CommandBarSpacer />
-
-        {/* Download - always visible when files exist */}
-        {hasFiles && (
-          <Button
-            size="sm"
-            onClick={onDownload}
-            disabled={isProcessing}
-            aria-label={
-              isProcessing ? "Download PDF (processing)" : "Download PDF"
-            }
-          >
-            {isProcessing ? (
-              <Loader2Icon className="size-4 shrink-0 animate-spin min-[400px]:mr-1.5" />
-            ) : (
-              <DownloadIcon className="size-4 shrink-0 min-[400px]:mr-1.5" />
-            )}
-            {isProcessing ? (
-              <span className="sr-only min-[400px]:not-sr-only">
-                Processing...
-              </span>
-            ) : (
-              <span className="sr-only min-[400px]:not-sr-only">
-                Download PDF
-              </span>
-            )}
-          </Button>
-        )}
-
-        {/* Mobile only: overflow dropdown for secondary actions */}
-        {hasFiles && (
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
-                <Button variant="outline" size="sm" className="md:hidden" />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  className="md:hidden"
+                />
               }
             >
               <EllipsisVerticalIcon className="size-4" />
@@ -166,27 +183,8 @@ export function PdfCommandBar({
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        )}
-      </CommandBar>
-
-      {/* Mobile clear-all confirmation dialog (triggered from dropdown) */}
-      <AlertDialog open={showClearDialog} onOpenChange={setShowClearDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Clear All Files?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This will remove all files and pages from the canvas. This action
-              is permanent and cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={onClearAll} variant="destructive">
-              Clear All
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+        </div>
+      ) : null}
+    </CommandBar>
   );
 }
