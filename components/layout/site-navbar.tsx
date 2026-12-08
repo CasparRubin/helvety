@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { GitHubIcon, HelvetyIdentifier } from "@/components/brand/helvety-mark";
+import { LocalPrivacyBadge } from "@/components/layout/local-privacy-badge";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -80,7 +81,9 @@ export function SiteNavbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
+          {isToolRoute ? <LocalPrivacyBadge /> : null}
+
           <Button
             variant="ghost"
             size="icon-sm"
