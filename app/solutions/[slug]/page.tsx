@@ -11,7 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
-import { ProductShowcase } from "@/components/store/product-showcase";
+import { ProductShowcase } from "@/components/solutions/product-showcase";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,14 +37,14 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) {
     return {
-      title: "Product Not Found",
+      title: "Solution Not Found",
       robots: { index: false, follow: false },
     };
   }
   return buildPageMetadata({
     title: product.name,
     description: product.shortDescription,
-    path: `/store/products/${product.slug}`,
+    path: `/solutions/${product.slug}`,
   });
 }
 
@@ -71,11 +71,11 @@ export default async function ProductDetailPage({
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-8">
         <Link
-          href="/store/products"
+          href="/solutions"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
         >
           <ArrowLeft className="size-3.5" />
-          Back to Products
+          Back to Solutions
         </Link>
       </nav>
 

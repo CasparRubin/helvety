@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           offered in the EU/EEA.
         </p>
         <p>
-          helvety.com public browser tools and the Store do not require a
+          helvety.com public browser tools and Solutions pages do not require a
           Helvety account. We do not use third-party analytics, advertising
           trackers, or cross-site profiling.
         </p>
@@ -81,9 +81,7 @@ export default function PrivacyPage() {
             your browser. Images are never uploaded to our servers.
           </li>
           <li>
-            <strong className="text-foreground">
-              Store (/store/products):
-            </strong>{" "}
+            <strong className="text-foreground">Solutions (/solutions):</strong>{" "}
             Catalog browsing and download links work without registration.
           </li>
           <li>
@@ -91,7 +89,7 @@ export default function PrivacyPage() {
               Power Platform Configurator:
             </strong>{" "}
             {POWER_PLATFORM_CONFIGURATOR.publicSummary}{" "}
-            {POWER_PLATFORM_CONFIGURATOR.storeCardSuffix} Preferences stay in
+            {POWER_PLATFORM_CONFIGURATOR.solutionCardSuffix} Preferences stay in
             local browser storage; nothing is sent to Helvety servers.
           </li>
           <li>

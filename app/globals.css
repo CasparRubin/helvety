@@ -268,7 +268,7 @@
   animation: swiss-beam-ttb 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Store product preview micro-animations */
+/* Solutions product preview micro-animations */
 @keyframes preview-draw-stroke {
   0%,
   12% {

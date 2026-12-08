@@ -114,17 +114,17 @@ export default function ImpressumPage() {
         <p className="text-muted-foreground text-sm leading-relaxed">
           {COMPANY.name} designs and ships software products and web
           applications across Microsoft 365 integrations, browser utilities, and
-          desktop tooling. Public tools and Store listings are currently free of
-          charge. The helvety.com repository and separately distributed Helvety
-          product repositories are licensed under the {COMPANY.licenseLegalName}
-          . Always check the repository LICENSE file. Development is based in{" "}
-          {COMPANY.country}. The Services are intended for customers in
-          Switzerland and are not offered in the EU/EEA.
+          desktop tooling. Public tools and all Helvety Solutions are currently
+          free of charge. The helvety.com repository and separately distributed
+          Helvety product repositories are licensed under the{" "}
+          {COMPANY.licenseLegalName}. Always check the repository LICENSE file.
+          Development is based in {COMPANY.country}. The Services are intended
+          for customers in Switzerland and are not offered in the EU/EEA.
         </p>
         <ul className="text-muted-foreground list-disc space-y-1.5 pl-5 text-sm">
           <li>
-            <strong className="text-foreground">Store</strong>: public catalog
-            of Helvety products with download and install links.
+            <strong className="text-foreground">Solutions</strong>: public
+            catalog of Helvety products with download and install links.
           </li>
           <li>
             <strong className="text-foreground">PDF Toolkit</strong>: in-browser

@@ -5,7 +5,7 @@ import Link from "next/link";
 import * as React from "react";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
-import { ProductPreview } from "@/components/store/product-preview";
+import { ProductPreview } from "@/components/solutions/product-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -86,7 +86,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
             className="group hover:border-foreground/25 flex flex-col overflow-hidden py-0 transition-colors"
           >
             <Link
-              href={`/store/products/${product.slug}`}
+              href={`/solutions/${product.slug}`}
               className="block focus:outline-none"
               tabIndex={-1}
             >
@@ -104,7 +104,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
               </div>
               <CardTitle className="text-base">
                 <Link
-                  href={`/store/products/${product.slug}`}
+                  href={`/solutions/${product.slug}`}
                   className="hover:underline"
                 >
                   {product.name}
@@ -170,7 +170,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
                 size="sm"
                 variant="ghost"
                 nativeButton={false}
-                render={<Link href={`/store/products/${product.slug}`} />}
+                render={<Link href={`/solutions/${product.slug}`} />}
               >
                 Details
               </Button>

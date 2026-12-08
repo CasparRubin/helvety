@@ -21,6 +21,26 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "@base-ui/react", "sonner"],
   },
+  async redirects() {
+    return [
+      { source: "/store", destination: "/solutions", permanent: true },
+      {
+        source: "/store/products",
+        destination: "/solutions",
+        permanent: true,
+      },
+      {
+        source: "/store/products/:slug",
+        destination: "/solutions/:slug",
+        permanent: true,
+      },
+      {
+        source: "/store/api/:path*",
+        destination: "/solutions/api/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -65,7 +65,7 @@ export const PRODUCT_CATEGORIES: ReadonlyArray<{
   value: "all" | ProductCategory;
   label: string;
 }> = [
-  { value: "all", label: "All Products" },
+  { value: "all", label: "All Solutions" },
   { value: "web-app", label: "Web Apps" },
   { value: "desktop", label: "Desktop" },
   { value: "microsoft-365", label: "Microsoft 365" },

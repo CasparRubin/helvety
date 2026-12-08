@@ -20,7 +20,7 @@ import { GITHUB_ORG_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/store/products", label: "Products" },
+  { href: "/solutions", label: "Solutions" },
   { href: "/pdf", label: "PDF" },
   { href: "/image-editor", label: "Image Editor" },
 ] as const;
@@ -30,8 +30,8 @@ export function SiteNavbar() {
   const [open, setOpen] = React.useState(false);
 
   const isActive = (href: string) =>
-    href === "/store/products"
-      ? pathname.startsWith("/store")
+    href === "/solutions"
+      ? pathname.startsWith("/solutions")
       : pathname === href || pathname.startsWith(`${href}/`);
 
   const isToolRoute =

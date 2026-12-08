@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ProductCatalog } from "@/components/store/product-catalog";
+import { ProductCatalog } from "@/components/solutions/product-catalog";
 import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY } from "@/lib/config";
 import { getAllProducts } from "@/lib/products";
@@ -11,12 +11,12 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Products",
+  title: "Solutions",
   description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
-  path: "/store/products",
+  path: "/solutions",
 });
 
-export default function StoreProductsPage() {
+export default function SolutionsPage() {
   const products = getAllProducts();
   const catalogJsonLd = serializeJsonLd(buildProductCatalogJsonLd(products));
 
@@ -34,10 +34,10 @@ export default function StoreProductsPage() {
         <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="max-w-2xl space-y-2">
             <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-              Helvety Store
+              Free &amp; open source
             </p>
             <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
-              Products
+              Solutions
             </h1>
             <p className="text-muted-foreground text-base leading-relaxed">
               Free, open-source software built in Switzerland. Every browser

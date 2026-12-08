@@ -46,8 +46,8 @@ export default function TermsPage() {
             device without login.
           </li>
           <li>
-            <strong className="text-foreground">Store:</strong> Public product
-            catalog and download links.
+            <strong className="text-foreground">Solutions:</strong> Public
+            product catalog and download links.
           </li>
           <li>
             <strong className="text-foreground">

@@ -73,9 +73,9 @@ export default function HomePage() {
               <Button
                 size="lg"
                 nativeButton={false}
-                render={<Link href="/store/products" />}
+                render={<Link href="/solutions" />}
               >
-                Browse Store
+                Browse Solutions
                 <ArrowRight className="size-4" />
               </Button>
               <Button
@@ -144,7 +144,7 @@ export default function HomePage() {
 
       <SwissDivider direction="rtl" fade delayMs={2500} />
 
-      {/* Editorial Product Directory (distinct from visual Store cards) */}
+      {/* Editorial Product Directory (distinct from visual Solutions cards) */}
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:py-36">
         <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
@@ -159,9 +159,9 @@ export default function HomePage() {
             variant="ghost"
             size="sm"
             nativeButton={false}
-            render={<Link href="/store/products" />}
+            render={<Link href="/solutions" />}
           >
-            Open Store catalog
+            View all Solutions
             <ArrowRight className="size-3.5" />
           </Button>
         </div>
@@ -179,7 +179,7 @@ export default function HomePage() {
                 </span>
                 <div className="min-w-0 space-y-1.5">
                   <Link
-                    href={`/store/products/${product.slug}`}
+                    href={`/solutions/${product.slug}`}
                     className="text-foreground text-base font-medium tracking-tight hover:underline"
                   >
                     {product.name}
@@ -206,7 +206,7 @@ export default function HomePage() {
                   size="sm"
                   variant="ghost"
                   nativeButton={false}
-                  render={<Link href={`/store/products/${product.slug}`} />}
+                  render={<Link href={`/solutions/${product.slug}`} />}
                 >
                   Details
                 </Button>

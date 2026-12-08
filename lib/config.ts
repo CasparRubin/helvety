@@ -33,7 +33,7 @@ export const POWER_PLATFORM_CONFIGURATOR = {
     "https://chromewebstore.google.com/detail/power-platform-configurat/mdneakhceachnimmejciaehnfjfabang",
   publicSummary:
     "Choose classic or new designer for Power Automate flow/run URLs. Control survey flags. Reveal or enable Power Apps form elements.",
-  storeCardSuffix:
+  solutionCardSuffix:
     "Power Automate: choose Classic Designer, New Designer, or Paused; Hide sets v3survey=false on rewrites, while Show only normalizes an existing parameter. Power Apps: reveal hidden tabs, sections, and controls or enable disabled controls on supported model-driven record forms.",
   seoDescription:
     "Choose a Power Automate flow/run designer and survey behavior. Reveal hidden elements or enable disabled controls on model-driven Power Apps forms.",

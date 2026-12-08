@@ -124,9 +124,9 @@ export function buildProductCatalogJsonLd(
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${SITE_URL}/store/products#webpage`,
-        url: `${SITE_URL}/store/products`,
-        name: `Products | ${COMPANY.shortName}`,
+        "@id": `${SITE_URL}/solutions#webpage`,
+        url: `${SITE_URL}/solutions`,
+        name: `Solutions | ${COMPANY.shortName}`,
         description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: {
@@ -136,7 +136,7 @@ export function buildProductCatalogJsonLd(
             "@type": "ListItem",
             position: index + 1,
             name: product.name,
-            url: `${SITE_URL}/store/products/${product.slug}`,
+            url: `${SITE_URL}/solutions/${product.slug}`,
           })),
         },
       },
@@ -152,8 +152,8 @@ export function buildProductCatalogJsonLd(
           {
             "@type": "ListItem",
             position: 2,
-            name: "Products",
-            item: `${SITE_URL}/store/products`,
+            name: "Solutions",
+            item: `${SITE_URL}/solutions`,
           },
         ],
       },
@@ -162,7 +162,7 @@ export function buildProductCatalogJsonLd(
 }
 
 export function buildProductJsonLd(product: Product): Record<string, unknown> {
-  const productUrl = `${SITE_URL}/store/products/${product.slug}`;
+  const productUrl = `${SITE_URL}/solutions/${product.slug}`;
   const actionUrl = product.primaryAction.external
     ? product.primaryAction.href
     : `${SITE_URL}${product.primaryAction.href}`;
@@ -223,8 +223,8 @@ export function buildProductJsonLd(product: Product): Record<string, unknown> {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Products",
-            item: `${SITE_URL}/store/products`,
+            name: "Solutions",
+            item: `${SITE_URL}/solutions`,
           },
           {
             "@type": "ListItem",

@@ -37,16 +37,16 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Products */}
+          {/* Solutions */}
           <div className="space-y-3 md:col-span-3">
             <h2 className="text-foreground text-xs font-medium tracking-wider uppercase">
-              Products
+              Solutions
             </h2>
             <ul className="space-y-2 text-sm">
               {PRODUCTS.map((product) => (
                 <li key={product.id}>
                   <Link
-                    href={`/store/products/${product.slug}`}
+                    href={`/solutions/${product.slug}`}
                     className="text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {product.name}

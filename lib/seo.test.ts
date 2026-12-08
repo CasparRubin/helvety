@@ -14,15 +14,15 @@ import {
 describe("SEO metadata and JSON-LD builders", () => {
   it("builds canonical, Open Graph, and Twitter metadata for subpages", () => {
     const meta = buildPageMetadata({
-      title: "Products",
+      title: "Solutions",
       description: "Catalog description",
-      path: "/store/products",
+      path: "/solutions",
     });
-    expect(meta.title).toBe("Products");
-    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/store/products`);
-    expect(meta.openGraph?.url).toBe(`${SITE_URL}/store/products`);
-    expect(meta.openGraph?.title).toBe(`Products | ${COMPANY.shortName}`);
-    expect(meta.twitter?.title).toBe(`Products | ${COMPANY.shortName}`);
+    expect(meta.title).toBe("Solutions");
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/solutions`);
+    expect(meta.openGraph?.url).toBe(`${SITE_URL}/solutions`);
+    expect(meta.openGraph?.title).toBe(`Solutions | ${COMPANY.shortName}`);
+    expect(meta.twitter?.title).toBe(`Solutions | ${COMPANY.shortName}`);
   });
 
   it("builds valid Organization and WebSite JSON-LD for the homepage", () => {
