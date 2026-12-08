@@ -1,6 +1,6 @@
 /**
  * PDF-app specific constants.
- * For toast durations, use @/lib/pdf/constants.
+ * For toast durations, use @/lib/constants.
  */
 
 /**
@@ -41,14 +41,6 @@ export const COLUMNS = {
 export const DELAYS = {
   /** Delay before revoking blob URLs after download */
   BLOB_URL_CLEANUP: 100,
-} as const;
-
-/**
- * LocalStorage keys
- */
-export const STORAGE_KEYS = {
-  /** Key for storing column preference */
-  COLUMNS: "helvety-pdf-columns",
 } as const;
 
 /**
