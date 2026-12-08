@@ -10,7 +10,6 @@ export function CommandBar({
 }: {
   children: React.ReactNode;
   className?: string;
-  variant?: "solid" | "translucent";
 }) {
   return (
     <nav

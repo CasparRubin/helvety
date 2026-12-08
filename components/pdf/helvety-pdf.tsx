@@ -10,7 +10,9 @@ import {
 } from "@/components/tool-workspace";
 import * as React from "react";
 
-import { PdfCommandBar, PdfPageGrid, PdfToolkit } from "@/components/pdf";
+import { PdfCommandBar } from "@/components/pdf/pdf-command-bar";
+import { PdfOverviewPanel } from "@/components/pdf/pdf-overview-panel";
+import { PdfPageGrid } from "@/components/pdf/pdf-page-grid";
 import { useColumns } from "@/hooks/pdf/use-columns";
 import { useErrorHandler } from "@/hooks/pdf/use-error-handler";
 import { useImageBitmapMemory } from "@/hooks/pdf/use-imagebitmap-memory";
@@ -19,7 +21,7 @@ import { usePdfPageState } from "@/hooks/pdf/use-pdf-page-state";
 import { usePdfProcessing } from "@/hooks/pdf/use-pdf-processing";
 
 /**
- * Main PDF toolkit component.
+ * Main PDF Tools component.
  *
  * Provides an interface for managing PDF files and images:
  * - Upload and validate files (PDFs and images)
@@ -30,7 +32,7 @@ import { usePdfProcessing } from "@/hooks/pdf/use-pdf-processing";
  * For supported PDF/image operations, file content processing happens client-side.
  * Available at no cost (up to 100MB per file, 20 open files, 200 pages per file) and no login required.
  *
- * @returns The main PDF toolkit interface
+ * @returns The PDF Tools workspace
  */
 export function HelvetyPdf(): React.JSX.Element {
   // Custom hooks
@@ -208,7 +210,7 @@ export function HelvetyPdf(): React.JSX.Element {
           mobileOpen={panelOpen}
           onMobileOpenChange={setPanelOpen}
         >
-          <PdfToolkit
+          <PdfOverviewPanel
             pdfFiles={pdfFiles}
             totalPages={pageOrder.length}
             deletedCount={pageState.deletedCount}

@@ -1,11 +1,3 @@
-/** Minimal canvas context used to draw tapered arrow paths. */
-export interface TaperedArrowContext {
-  beginPath(): void;
-  moveTo(x: number, y: number): void;
-  lineTo(x: number, y: number): void;
-  closePath(): void;
-}
-
 /**
  * Builds a closed polygon (flat `[x, y, …]`) for a tapered arrow from tail to head.
  * The shaft is thinner at the tail and widens toward the neck; a distinct pointy
@@ -56,22 +48,4 @@ export function buildTaperedArrowPoints(
     x1 - px * tailHalf,
     y1 - py * tailHalf,
   ];
-}
-
-/** Fills a tapered arrow path on a canvas context. */
-export function drawTaperedArrowPath(
-  context: TaperedArrowContext,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  strokeWidth: number
-): void {
-  const points = buildTaperedArrowPoints(x1, y1, x2, y2, strokeWidth);
-  context.beginPath();
-  context.moveTo(points[0]!, points[1]!);
-  for (let index = 2; index < points.length; index += 2) {
-    context.lineTo(points[index]!, points[index + 1]!);
-  }
-  context.closePath();
 }

@@ -1,3 +1,5 @@
+import { IMAGE_FILE_SIZE_LIMIT_BYTES } from "@/lib/config";
+
 import type { ExportFormat } from "./editor-types";
 
 export const ACCEPTED_IMAGE_MIME_TYPES = [
@@ -27,8 +29,6 @@ function resolveImageMimeType(file: File): string | null {
   return IMAGE_EXTENSION_MIME_TYPES[extension] ?? null;
 }
 
-export const MAX_IMAGE_FILE_BYTES = 25 * 1024 * 1024;
-
 /** Reason a chosen file was rejected. */
 export type ImageValidationError =
   "unsupported-type" | "too-large" | "not-image";
@@ -44,7 +44,7 @@ export function validateImageFile(file: File): ImageValidationResult {
   if (!resolveImageMimeType(file)) {
     return { ok: false, error: "unsupported-type" };
   }
-  if (file.size > MAX_IMAGE_FILE_BYTES) {
+  if (file.size > IMAGE_FILE_SIZE_LIMIT_BYTES) {
     return { ok: false, error: "too-large" };
   }
   return { ok: true };

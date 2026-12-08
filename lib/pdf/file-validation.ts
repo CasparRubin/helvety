@@ -21,20 +21,6 @@ export function isPdfFile(file: File | null | undefined): file is File {
 }
 
 /**
- * Type guard to check if a file is an image based on validation.
- * Uses synchronous validation for performance.
- *
- * @param file - The file to check
- * @returns True if the file is an image and is a valid File object
- */
-export function isImageFile(file: File | null | undefined): file is File {
-  if (!file || !(file instanceof File)) {
-    return false;
-  }
-  return isValidImageFileSync(file);
-}
-
-/**
  * Valid MIME types for PDF files
  */
 const VALID_PDF_MIME_TYPES = new Set<string>(["application/pdf"]);

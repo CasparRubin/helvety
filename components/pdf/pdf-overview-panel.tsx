@@ -18,8 +18,8 @@ import { addOklchAlpha } from "@/lib/pdf/pdf-colors";
 
 import type { PdfFile } from "@/lib/pdf/types";
 
-/** Props for the PdfToolkit component */
-interface PdfToolkitProps {
+/** Props for the PdfOverviewPanel component */
+interface PdfOverviewPanelProps {
   readonly pdfFiles: ReadonlyArray<PdfFile>;
   readonly totalPages: number;
   readonly deletedCount: number;
@@ -33,7 +33,7 @@ interface PdfToolkitProps {
  * PDF sidebar sections (overview + files), rendered inside `ToolSidebar`.
  * Actions (add files, download, clear all) are handled by the command bar.
  */
-function PdfToolkitComponent({
+function PdfOverviewPanelComponent({
   pdfFiles,
   totalPages,
   deletedCount,
@@ -41,7 +41,7 @@ function PdfToolkitComponent({
   onRemoveFile,
   columns,
   onColumnsChange,
-}: PdfToolkitProps): React.JSX.Element {
+}: PdfOverviewPanelProps): React.JSX.Element {
   const [showColumnSelector, setShowColumnSelector] = React.useState(false);
   const hasFiles = pdfFiles.length > 0;
 
@@ -173,4 +173,4 @@ function PdfToolkitComponent({
 }
 
 // Memoize with default shallow comparison to avoid stale renders from custom comparators.
-export const PdfToolkit = React.memo(PdfToolkitComponent);
+export const PdfOverviewPanel = React.memo(PdfOverviewPanelComponent);
