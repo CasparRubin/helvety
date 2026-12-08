@@ -94,6 +94,11 @@ export function buildHomeJsonLd(): Record<string, unknown> {
           addressLocality: "Basel",
           addressCountry: "CH",
         },
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: CONTACT_EMAIL,
+          contactType: "customer support",
+        },
         sameAs: [GITHUB_ORG_URL, HELVETY_REPO_URL],
       },
       {
