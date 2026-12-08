@@ -1,9 +1,10 @@
 import * as React from "react";
 
-import { BREAKPOINTS, COLUMNS } from "@/lib/pdf/constants";
+import { BREAKPOINTS, COLUMNS, STORAGE_KEYS } from "@/lib/pdf/constants";
 
 /**
  * Gets the default column count based on screen size.
+ * Extracted outside the hook since it doesn't need closure access.
  *
  * @returns The default number of columns for the current screen width
  */
@@ -17,36 +18,86 @@ function getDefaultColumns(): number {
 }
 
 /**
- * Custom hook to manage the PDF grid column count.
+ * Custom hook to manage column state with localStorage persistence.
  *
- * Starts from a screen-size default. A column count chosen by the user is kept
- * in memory for the session and applies whenever the column control is
- * available (large screens); nothing is persisted.
+ * Handles:
+ * - Initialization from localStorage or screen size
+ * - Window resize handling
+ * - Persistence to localStorage (only on large screens)
  *
  * @returns A tuple of [columns, setColumns] where columns can be undefined during initialization
  */
 export function useColumns(): [number | undefined, (columns: number) => void] {
   const [columns, setColumns] = React.useState<number | undefined>(undefined);
-  const chosenColumns = React.useRef<number | null>(null);
 
-  React.useEffect(() => {
-    const update = (): void => {
-      const isLarge = window.innerWidth >= BREAKPOINTS.MULTI_COLUMN;
-      setColumns(
-        isLarge && chosenColumns.current !== null
-          ? chosenColumns.current
-          : getDefaultColumns()
-      );
-    };
+  /**
+   * Calculates the appropriate column count based on screen size and localStorage.
+   * Extracted to eliminate duplication between initialization and resize handlers.
+   *
+   * Note: This callback has no dependencies (empty array), making it stable across renders.
+   * Including it in dependency arrays is safe and correct - it will never change.
+   */
+  const calculateColumns = React.useCallback((): number => {
+    if (typeof window === "undefined") return COLUMNS.DEFAULT_MEDIUM;
 
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    const width = window.innerWidth;
+
+    // On large screens (>= MULTI_COLUMN), use localStorage if available.
+    // Storage can throw in privacy modes or when blocked by policy.
+    if (width >= BREAKPOINTS.MULTI_COLUMN) {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEYS.COLUMNS);
+        if (stored) {
+          const parsed = parseInt(stored, 10);
+          if (
+            !isNaN(parsed) &&
+            parsed >= COLUMNS.MIN &&
+            parsed <= COLUMNS.MAX
+          ) {
+            return parsed;
+          }
+        }
+      } catch {
+        // Fall through to the screen-size default.
+      }
+    }
+
+    // No stored value, use default based on screen size
+    return getDefaultColumns();
   }, []);
 
+  // Initialize columns from localStorage or default based on screen size
+  React.useEffect(() => {
+    setColumns(calculateColumns());
+  }, [calculateColumns]);
+
+  // Handle window resize to update columns based on screen size
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleResize = (): void => {
+      setColumns(calculateColumns());
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [calculateColumns]);
+
+  // Handle column change and persist to localStorage
   const handleColumnsChange = React.useCallback((newColumns: number) => {
-    chosenColumns.current = newColumns;
     setColumns(newColumns);
+    // Only save to localStorage on large screens (>= MULTI_COLUMN)
+    // This prevents saving values that shouldn't be used on mobile
+    if (
+      typeof window !== "undefined" &&
+      window.innerWidth >= BREAKPOINTS.MULTI_COLUMN
+    ) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.COLUMNS, newColumns.toString());
+      } catch {
+        // Persistence is best-effort; the in-memory column count still applies.
+      }
+    }
   }, []);
 
   return [columns, handleColumnsChange];

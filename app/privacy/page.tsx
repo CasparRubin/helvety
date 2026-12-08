@@ -177,6 +177,17 @@ export default function PrivacyPage() {
                   Until cleared
                 </TableCell>
               </TableRow>
+              <TableRow>
+                <TableCell className="font-mono text-xs">
+                  helvety-pdf-columns
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  Remember PDF grid column layout
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  Until cleared
+                </TableCell>
+              </TableRow>
             </TableBody>
           </Table>
         </div>
