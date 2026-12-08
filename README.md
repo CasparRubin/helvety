@@ -1,6 +1,6 @@
 # Helvety
 
-Next.js web application for [helvety.com](https://helvety.com): Solutions catalog, local-only PDF toolkit, and browser image editor.
+Next.js web application for [helvety.com](https://helvety.com): Solutions catalog, local-only PDF Tools, and browser Image Editor.
 
 Swiss Software Engineering - Applications, Extensions and Process Automation. **Engineered, Designed & Made in Switzerland.** (`private · simple · clean`)
 
@@ -8,7 +8,7 @@ Swiss Software Engineering - Applications, Extensions and Process Automation. **
 
 - `/` - Brand overview and product suite
 - `/solutions` - [Solutions](https://helvety.com/solutions) catalog and detail pages
-- `/pdf` - [PDF Toolkit](https://helvety.com/pdf) (local-only browser PDF toolkit)
+- `/pdf` - [PDF Tools](https://helvety.com/pdf) (local-only browser PDF merge, reorder, rotate, and extract)
 - `/image-editor` - [Image Editor](https://helvety.com/image-editor) (local-only browser image annotation and resize)
 - `/impressum`, `/privacy`, `/terms` - Swiss legal notices
 

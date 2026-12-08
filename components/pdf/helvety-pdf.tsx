@@ -179,7 +179,7 @@ export function HelvetyPdf(): React.JSX.Element {
         onDragLeave={dragDrop.handleDragLeave}
         onDrop={(e) => dragDrop.handleDrop(e, handleDropWithFiles)}
         role="region"
-        aria-label="PDF toolkit workspace"
+        aria-label="PDF Tools workspace"
       >
         {/* Main Canvas Area - outer h-full constrains height, inner flex-1 overflow-y-auto enables scrolling */}
         <div
@@ -293,7 +293,7 @@ export function HelvetyPdf(): React.JSX.Element {
 
         {/* Toolkit Panel - Desktop only: Display, Statistics, Files */}
         <aside
-          aria-label="PDF toolkit controls"
+          aria-label="PDF Tools controls"
           className="hidden flex-shrink-0 lg:block"
         >
           <PdfToolkit

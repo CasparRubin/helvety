@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/solutions", label: "Solutions" },
-  { href: "/pdf", label: "PDF" },
+  { href: "/pdf", label: "PDF Tools" },
   { href: "/image-editor", label: "Image Editor" },
 ] as const;
 

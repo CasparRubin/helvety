@@ -40,7 +40,7 @@ export default function TermsPage() {
         <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
             <strong className="text-foreground">
-              PDF Toolkit &amp; Image Editor:
+              PDF Tools &amp; Image Editor:
             </strong>{" "}
             Browser tools on helvety.com that process files locally on your
             device without login.
@@ -83,7 +83,7 @@ export default function TermsPage() {
 
       <LegalSection id="local-tools" title="4. Your Content & Local Tools">
         <p className="text-muted-foreground text-sm leading-relaxed">
-          You remain solely responsible for files you open in PDF Toolkit, Image
+          You remain solely responsible for files you open in PDF Tools, Image
           Editor, Screen Tools, or Maguna. Keep backups of important files.
           Local browser tools can lose unsaved work if the tab closes.
         </p>

@@ -84,7 +84,7 @@ export default function HomePage() {
                 nativeButton={false}
                 render={<Link href="/pdf" />}
               >
-                PDF Toolkit
+                PDF Tools
               </Button>
               <Button
                 size="lg"

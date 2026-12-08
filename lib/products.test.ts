@@ -22,7 +22,7 @@ describe("Helvety product catalog", () => {
   });
 
   it("resolves products by slug", () => {
-    expect(getProductBySlug("helvety-pdf")?.name).toBe("PDF Toolkit");
+    expect(getProductBySlug("helvety-pdf")?.name).toBe("PDF Tools");
     expect(getProductBySlug("maguna")?.name).toBe("Maguna");
     expect(getProductBySlug("non-existent")).toBeUndefined();
   });

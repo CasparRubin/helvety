@@ -127,8 +127,8 @@ export default function ImpressumPage() {
             catalog of Helvety products with download and install links.
           </li>
           <li>
-            <strong className="text-foreground">PDF Toolkit</strong>: in-browser
-            PDF toolkit for local workflows.
+            <strong className="text-foreground">PDF Tools</strong>: in-browser
+            PDF tools for local workflows.
           </li>
           <li>
             <strong className="text-foreground">Image Editor</strong>:

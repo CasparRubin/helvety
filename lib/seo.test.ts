@@ -51,9 +51,9 @@ describe("SEO metadata and JSON-LD builders", () => {
 
   it("builds WebApplication JSON-LD and escapes `<` in JSON-LD output", () => {
     const webApp = buildWebToolJsonLd({
-      name: "PDF Toolkit",
+      name: "PDF Tools",
       path: "/pdf",
-      description: "Local PDF toolkit <script>",
+      description: "Local PDF tools <script>",
       featureList: ["Merge PDFs"],
     });
     const serialized = serializeJsonLd(webApp);

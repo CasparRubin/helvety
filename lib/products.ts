@@ -307,7 +307,7 @@ export const PRODUCTS: readonly Product[] = [
   {
     id: "helvety-pdf",
     slug: "helvety-pdf",
-    name: "PDF Toolkit",
+    name: "PDF Tools",
     tagline: "Local-only browser PDF merge, reorder, rotate & extract",
     shortDescription: `Reorder, merge, rotate, extract, or add images to a PDF. Files stay in your browser (${PDF_WORKSPACE_LIMITS_COPY}).`,
     category: "web-app",
@@ -317,7 +317,7 @@ export const PRODUCTS: readonly Product[] = [
     releaseDate: "2025-09-14",
     license: "AGPL-3.0-or-later",
     primaryAction: {
-      label: "Open PDF Toolkit",
+      label: "Open PDF Tools",
       href: "/pdf",
       external: false,
     },

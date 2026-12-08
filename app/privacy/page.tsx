@@ -68,7 +68,7 @@ export default function PrivacyPage() {
       <LegalSection id="services" title="2. Services and Local Processing">
         <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
-            <strong className="text-foreground">PDF Toolkit (/pdf):</strong> All
+            <strong className="text-foreground">PDF Tools (/pdf):</strong> All
             merging, reordering, rotating, extracting, and image conversion runs
             locally inside your browser. Files are never uploaded to our
             servers.
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">
           <strong className="text-foreground">AI model training:</strong> We
-          never use files opened in PDF Toolkit, Image Editor, Screen Tools, or
+          never use files opened in PDF Tools, Image Editor, Screen Tools, or
           Maguna to train AI models. Those files remain strictly on your device.
         </p>
       </LegalSection>
