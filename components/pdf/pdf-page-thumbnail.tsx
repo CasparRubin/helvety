@@ -275,32 +275,25 @@ function PdfPageThumbnailComponent({
 
   /**
    * Callback handler for when the PDF document successfully loads.
-   * The numPages parameter is provided by react-pdf but not used here since
-   * we're rendering a single page thumbnail. The parameter is required by
-   * the library's callback signature.
-   *
-   * @param _loadInfo - Document load information containing numPages (unused but required by react-pdf)
+   * react-pdf passes document info, which a single-page thumbnail does not need.
    */
-  const onDocumentLoadSuccess = React.useCallback(
-    (_loadInfo: { numPages: number }): void => {
-      setLoading(false);
-      setError(false);
-      setErrorMessage(null);
-      setRenderRetryCount(0);
-      if (documentReadyTimeoutRef.current) {
-        clearTimeout(documentReadyTimeoutRef.current);
-      }
-      if (pageRenderTimeoutRef.current) {
-        clearTimeout(pageRenderTimeoutRef.current);
-      }
-      // Delay so the pdf.js worker message handler is ready before we render the page.
-      documentReadyTimeoutRef.current = setTimeout(() => {
-        setDocumentReady(true);
-        schedulePageRenderReady(PDF_RENDER.PAGE_RENDER_DELAY);
-      }, PDF_RENDER.DOCUMENT_READY_DELAY);
-    },
-    [schedulePageRenderReady]
-  );
+  const onDocumentLoadSuccess = React.useCallback((): void => {
+    setLoading(false);
+    setError(false);
+    setErrorMessage(null);
+    setRenderRetryCount(0);
+    if (documentReadyTimeoutRef.current) {
+      clearTimeout(documentReadyTimeoutRef.current);
+    }
+    if (pageRenderTimeoutRef.current) {
+      clearTimeout(pageRenderTimeoutRef.current);
+    }
+    // Delay so the pdf.js worker message handler is ready before we render the page.
+    documentReadyTimeoutRef.current = setTimeout(() => {
+      setDocumentReady(true);
+      schedulePageRenderReady(PDF_RENDER.PAGE_RENDER_DELAY);
+    }, PDF_RENDER.DOCUMENT_READY_DELAY);
+  }, [schedulePageRenderReady]);
 
   React.useEffect(() => {
     return () => {
