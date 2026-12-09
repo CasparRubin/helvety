@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
+import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HeroGrid } from "@/components/ui/hero-grid";
@@ -191,13 +192,11 @@ export default function HomePage() {
               </div>
 
               {/* Category + Platform */}
-              <div className="flex flex-wrap items-center gap-2 pl-8 md:col-span-3 md:pl-0">
+              <div className="flex flex-wrap items-center gap-2.5 pl-8 md:col-span-3 md:pl-0">
                 <Badge variant="secondary" className="font-normal">
                   {product.categoryLabel}
                 </Badge>
-                <span className="text-muted-foreground font-mono text-xs">
-                  {product.runsOn}
-                </span>
+                <PlatformIcons platforms={product.platformTargets} />
               </div>
 
               {/* Direct Actions */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import * as React from "react";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
+import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { ProductPreview } from "@/components/solutions/product-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -98,9 +99,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
                 <Badge variant="secondary" className="font-normal">
                   {product.categoryLabel}
                 </Badge>
-                <span className="text-muted-foreground font-mono text-[11px]">
-                  {product.runsOn}
-                </span>
+                <PlatformIcons platforms={product.platformTargets} />
               </div>
               <CardTitle className="text-base">
                 <Link

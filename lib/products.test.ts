@@ -51,4 +51,10 @@ describe("Helvety product catalog", () => {
     });
     expect(serialized).not.toContain("\u2014");
   });
+
+  it("declares at least one unified platform target for every product", () => {
+    for (const product of getAllProducts()) {
+      expect(product.platformTargets.length).toBeGreaterThan(0);
+    }
+  });
 });

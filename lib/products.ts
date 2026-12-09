@@ -8,6 +8,14 @@ import {
 export type ProductCategory =
   "web-app" | "desktop" | "microsoft-365" | "extension";
 
+export type PlatformId =
+  "windows" | "macos" | "linux" | "browser" | "chrome" | "edge" | "sharepoint";
+
+export interface ProductPlatform {
+  id: PlatformId;
+  label: string;
+}
+
 export type ProductId =
   | "helvety-pdf"
   | "helvety-image-editor"
@@ -44,6 +52,7 @@ export interface Product {
   categoryLabel: string;
   runsOn: string;
   platforms: string[];
+  platformTargets: readonly ProductPlatform[];
   releaseDate: string;
   license: string;
   primaryAction: {
@@ -84,6 +93,11 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
     platforms: ["Windows 10/11", "macOS 12+", "Linux (X11)"],
+    platformTargets: [
+      { id: "windows", label: "Windows 10/11" },
+      { id: "macos", label: "macOS 12+" },
+      { id: "linux", label: "Linux (X11)" },
+    ],
     releaseDate: "2026-04-21",
     license: "AGPL-3.0-or-later",
     primaryAction: {
@@ -173,6 +187,11 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
     platforms: ["Windows 10/11", "macOS 12+", "Linux"],
+    platformTargets: [
+      { id: "windows", label: "Windows 10/11" },
+      { id: "macos", label: "macOS 12+" },
+      { id: "linux", label: "Linux" },
+    ],
     releaseDate: "2026-12-08",
     license: "AGPL-3.0-or-later",
     primaryAction: {
@@ -260,6 +279,7 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Web App",
     runsOn: "Browser",
     platforms: ["Modern Web Browsers"],
+    platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2026-07-04",
     license: "AGPL-3.0-or-later",
     primaryAction: {
@@ -314,6 +334,7 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Web App",
     runsOn: "Browser",
     platforms: ["Modern Web Browsers"],
+    platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2025-09-14",
     license: "AGPL-3.0-or-later",
     primaryAction: {
@@ -365,6 +386,10 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Browser Extension",
     runsOn: "Edge & Chrome",
     platforms: ["Google Chrome 111+", "Microsoft Edge"],
+    platformTargets: [
+      { id: "chrome", label: "Google Chrome 111+" },
+      { id: "edge", label: "Microsoft Edge" },
+    ],
     releaseDate: "2026-04-03",
     license: "AGPL-3.0-or-later",
     primaryAction: {
@@ -440,6 +465,9 @@ export const PRODUCTS: readonly Product[] = [
     categoryLabel: "Microsoft 365",
     runsOn: "SharePoint Online",
     platforms: ["SharePoint Online", "Microsoft 365"],
+    platformTargets: [
+      { id: "sharepoint", label: "SharePoint Online (Microsoft 365)" },
+    ],
     releaseDate: "2025-10-05",
     license: "AGPL-3.0-or-later",
     primaryAction: {

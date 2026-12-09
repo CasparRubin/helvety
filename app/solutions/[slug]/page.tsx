@@ -11,6 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
+import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { ProductShowcase } from "@/components/solutions/product-showcase";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -144,14 +145,12 @@ export default async function ProductDetailPage({
 
           {/* Quick specs */}
           <div className="border-border grid grid-cols-2 gap-4 border-t pt-6 text-sm">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
                 <Monitor className="size-3.5" />
                 Platforms
               </div>
-              <p className="text-foreground font-medium">
-                {product.platforms.join(", ")}
-              </p>
+              <PlatformIcons platforms={product.platformTargets} showLabels />
             </div>
             <div className="space-y-1">
               <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
