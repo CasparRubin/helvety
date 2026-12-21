@@ -105,8 +105,10 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop app
             where model inference, prompts, conversations, and scoped project
-            files stay on your device. Network access is only used when you
-            download model weights from Hugging Face.
+            files stay on your device. It connects to Hugging Face when you
+            download models, and to GitHub to download its local engines and
+            check for engine updates. Commands you approve in Code mode run with
+            your user permissions and can use the network themselves.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">

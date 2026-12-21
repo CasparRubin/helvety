@@ -186,10 +186,10 @@ export const PRODUCTS: readonly Product[] = [
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
-    platforms: ["Windows 10/11", "macOS 12+", "Linux"],
+    platforms: ["Windows 10/11", "macOS 12+ (Apple Silicon)", "Linux"],
     platformTargets: [
       { id: "windows", label: "Windows 10/11" },
-      { id: "macos", label: "macOS 12+" },
+      { id: "macos", label: "macOS 12+ (Apple Silicon)" },
       { id: "linux", label: "Linux" },
     ],
     releaseDate: "2026-12-08",
@@ -206,7 +206,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Privacy by architecture",
         kind: "paragraph",
-        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Network access is only used when you choose to download model weights from Hugging Face.",
+        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine updates. Commands you approve in Code mode can use the network themselves.",
       },
       {
         heading: "Workflow highlights",
@@ -216,7 +216,7 @@ export const PRODUCTS: readonly Product[] = [
           "Hardware-aware model library detecting GPU VRAM, Apple Silicon unified memory, and system RAM.",
           "Curated open-weight GGUF catalog (Qwen 4, Qwen 3.5, Gemma 4) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
           "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Direct, Low, High) and collapsible thought traces.",
-          "Scoped local projects with explicit user approval before tool actions run.",
+          "Scoped local projects: file tools stay inside the folders you attach, and every write, edit, and command needs your approval. Approved commands are not sandboxed and run with your user permissions.",
         ],
       },
       {
@@ -232,12 +232,12 @@ export const PRODUCTS: readonly Product[] = [
       "Custom Hugging Face model URLs and local .gguf file import",
       "Chat, Translate, Q&A, and Code presets",
       "Per-conversation reasoning effort control (Direct / Low / High) with collapsible thought traces",
-      "Scoped local project folders with approval-gated tool calls",
+      "Scoped local project folders with approval for every write, edit, and command",
       "Windows, macOS, and Linux builds",
     ],
     requirements: [
       "Windows 10 or Windows 11 (x64)",
-      "macOS 12 or later (Apple Silicon or Intel)",
+      "macOS 12 or later (Apple Silicon)",
       "Linux with AppImage support",
       "8 GB+ RAM or VRAM depending on the chosen GGUF model",
     ],
@@ -250,7 +250,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Choose the build for your platform",
         description:
-          "Download the Windows NSIS installer or portable ZIP, the macOS DMG, or the Linux AppImage.",
+          "Download the Windows NSIS installer or portable ZIP, the macOS DMG for Apple Silicon, or the Linux AppImage.",
       },
       {
         title: "Install and launch",
