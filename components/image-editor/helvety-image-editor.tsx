@@ -7,6 +7,7 @@ import {
 import { TOAST_DURATIONS } from "@/lib/constants";
 import { downloadBlob } from "@/lib/file-download";
 import { useDragDrop } from "@/hooks/use-drag-drop";
+import { useLaunchedFiles } from "@/hooks/use-launched-files";
 import { IMAGE_FILE_SIZE_LIMIT_COPY } from "@/lib/config";
 import {
   ToolCanvas,
@@ -158,6 +159,9 @@ export function HelvetyImageEditor(): React.JSX.Element {
     },
     [handleFiles]
   );
+
+  // Files opened from the operating system in the installed app
+  useLaunchedFiles((files) => void handleFiles(files));
 
   const handleReplaceImage = React.useCallback(() => {
     openFilePicker();

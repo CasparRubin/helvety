@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "PDF Tools",
   description: PDF_DESCRIPTION,
   path: "/pdf",
+  manifest: "/pdf.webmanifest",
 });
 
 export default function PdfPage() {

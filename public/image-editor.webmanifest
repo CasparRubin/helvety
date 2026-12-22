@@ -1,0 +1,58 @@
+{
+  "id": "/image-editor",
+  "name": "Image Editor by Helvety",
+  "short_name": "Image Editor",
+  "description": "Annotate PNG, JPEG, and WebP images with text, arrows, borders, highlights, blur, crop, and resize. Edits stay on your device.",
+  "lang": "en",
+  "start_url": "/image-editor",
+  "scope": "/image-editor",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "categories": [
+    "photo",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/helvety-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/helvety-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/helvety-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "navigate-new"
+  },
+  "file_handlers": [
+    {
+      "action": "/image-editor",
+      "accept": {
+        "image/png": [
+          ".png"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/webp": [
+          ".webp"
+        ]
+      },
+      "launch_type": "multiple-clients"
+    }
+  ]
+}

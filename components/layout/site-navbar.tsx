@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { GitHubIcon, HelvetyIdentifier } from "@/components/brand/helvety-mark";
+import { InstallAppButton } from "@/components/layout/install-app-button";
 import { LocalPrivacyBadge } from "@/components/layout/local-privacy-badge";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/sheet";
 import { GITHUB_ORG_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import { getWebTool } from "@/lib/web-tools";
 
 const NAV_LINKS = [
   { href: "/solutions", label: "Solutions" },
@@ -34,18 +36,14 @@ export function SiteNavbar() {
       ? pathname.startsWith("/solutions")
       : pathname === href || pathname.startsWith(`${href}/`);
 
-  const isToolRoute =
-    pathname === "/pdf" ||
-    pathname.startsWith("/pdf/") ||
-    pathname === "/image-editor" ||
-    pathname.startsWith("/image-editor/");
+  const tool = getWebTool(pathname);
 
   return (
     <header className="border-border bg-background/85 sticky top-0 z-50 h-14 w-full shrink-0 border-b backdrop-blur-md">
       <div
         className={cn(
           "mx-auto flex h-full w-full items-center justify-between px-4 sm:px-6",
-          isToolRoute ? "max-w-[2000px]" : "max-w-7xl"
+          tool ? "max-w-[2000px]" : "max-w-7xl"
         )}
       >
         <div className="flex items-center gap-6">
@@ -82,7 +80,12 @@ export function SiteNavbar() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          {isToolRoute ? <LocalPrivacyBadge /> : null}
+          {tool ? (
+            <>
+              <InstallAppButton key={tool.path} tool={tool} />
+              <LocalPrivacyBadge />
+            </>
+          ) : null}
 
           <Button
             variant="ghost"

@@ -15,5 +15,6 @@ export default defineConfig([
     "out/**",
     "build/**",
     "public/pdf.worker.min.mjs",
+    "public/sw.js",
   ]),
 ]);

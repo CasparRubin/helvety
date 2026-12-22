@@ -32,7 +32,7 @@ export default function PrivacyPage() {
     <LegalPageShell>
       <LegalHeader
         title="Privacy Policy"
-        lastReviewed="December 8, 2026"
+        lastReviewed="December 22, 2026"
         subtitle="Based on the Swiss Federal Act on Data Protection (nDSG / FADP)"
       />
 
@@ -182,6 +182,11 @@ export default function PrivacyPage() {
             </TableBody>
           </Table>
         </div>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          If you install PDF Tools or Image Editor as an app, your browser also
+          stores the tool&apos;s own program files on your device so it can open
+          offline. Files you open in the tools are never stored there.
+        </p>
       </LegalSection>
 
       <LegalSection id="rights" title="5. Your Rights & Contact">

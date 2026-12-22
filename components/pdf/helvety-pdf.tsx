@@ -1,6 +1,7 @@
 "use client";
 
 import { useDragDrop } from "@/hooks/use-drag-drop";
+import { useLaunchedFiles } from "@/hooks/use-launched-files";
 import { PDF_WORKSPACE_LIMITS_COPY } from "@/lib/config";
 import {
   ToolCanvas,
@@ -101,6 +102,9 @@ export function HelvetyPdf(): React.JSX.Element {
     },
     [validateAndAddFilesBase, setError]
   );
+
+  // Files opened from the operating system in the installed app
+  useLaunchedFiles((files) => void validateAndAddFilesBase(files, setError));
 
   // File removal with state cleanup
   const handleRemoveFile = React.useCallback(

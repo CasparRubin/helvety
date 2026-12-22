@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "bun run sync:pdf-worker && next dev -p 3011",
-    "build": "bun run sync:pdf-worker && next build",
+    "build": "bun run sync:pdf-worker && next build && bun run generate:sw",
     "start": "next start -p 3011",
     "lint": "eslint .",
     "type-check": "next typegen && tsc --noEmit",
@@ -24,6 +24,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sync:pdf-worker": "node scripts/sync-pdf-worker.mjs",
+    "generate:sw": "node scripts/generate-service-worker.mjs",
     "ci:check": "bun run format:check && bun run lint && bun run type-check && bun run test"
   },
   "dependencies": {

@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Image Editor",
   description: IMAGE_EDITOR_DESCRIPTION,
   path: "/image-editor",
+  manifest: "/image-editor.webmanifest",
 });
 
 export default function ImageEditorPage() {

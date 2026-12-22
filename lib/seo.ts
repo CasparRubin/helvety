@@ -17,6 +17,8 @@ export interface PageMetadataOptions {
   title?: string;
   description: string;
   path: string;
+  /** Web app manifest, for pages that install as their own app. */
+  manifest?: string;
 }
 
 /**
@@ -26,6 +28,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  manifest,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path === "/" ? "" : path;
   const canonical = `${SITE_URL}${normalizedPath}`;
@@ -36,6 +39,7 @@ export function buildPageMetadata({
   return {
     ...(title ? { title } : {}),
     description,
+    ...(manifest ? { manifest } : {}),
     alternates: {
       canonical,
     },
