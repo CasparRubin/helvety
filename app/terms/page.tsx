@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalPageShell>
-      <LegalHeader title="Terms of Service" lastReviewed="December 8, 2026" />
+      <LegalHeader title="Terms of Service" lastReviewed="December 22, 2026" />
 
       <LegalSection id="acceptance" title="1. Acceptance">
         <p className="text-muted-foreground text-sm leading-relaxed">
@@ -66,7 +66,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop
-            application for running open-weight LLMs locally on your device.
+            application for running open-weight chat, code, image, and speech
+            models locally on your device.
           </li>
         </ul>
       </LegalSection>

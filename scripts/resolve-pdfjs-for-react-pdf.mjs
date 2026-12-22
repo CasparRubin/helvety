@@ -1,8 +1,6 @@
 /**
  * Resolve pdfjs-dist from react-pdf's dependency context — the same tree the
  * viewer uses at runtime via react-pdf's pdfjs export.
- *
- * Shared by apps/pdf (thin re-export under the app's scripts/).
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -12,7 +10,7 @@ import process from "node:process";
 export const PDFJS_SOURCE_LABEL = "react-pdf>pdfjs-dist";
 
 /**
- * @param {string} [cwd] App workspace directory (typically `apps/pdf`).
+ * @param {string} [cwd] Repository root.
  * @returns {{ version: string, pdfjsRoot: string, workerSourcePath: string, pdfjsPackagePath: string }}
  */
 export function resolvePdfJsForReactPdf(cwd = process.cwd()) {

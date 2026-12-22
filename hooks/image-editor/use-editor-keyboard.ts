@@ -28,7 +28,7 @@ const TOOL_SHORTCUTS: Record<string, EditorTool> = {
   r: "resize",
 };
 
-/** Wires keyboard shortcuts matching Helvety Screen Tools, ignoring text inputs. */
+/** Wires keyboard shortcuts shared with Screen Tools, ignoring text inputs. */
 export function useEditorKeyboard({
   enabled,
   onDelete,

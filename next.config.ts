@@ -4,15 +4,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactCompiler: true,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "raw.githubusercontent.com",
-      },
-    ],
-  },
   turbopack: {
     resolveAlias: {
       canvas: "./lib/pdf/empty-canvas-stub.mjs",

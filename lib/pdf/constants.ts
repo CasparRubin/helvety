@@ -85,8 +85,6 @@ export const INTERSECTION_OBSERVER = {
 export const QUALITY_UPGRADE = {
   /** Delay before upgrading quality after initial render (ms) */
   DELAY: 1000,
-  /** Delay after scroll stops before upgrading quality (ms) */
-  SCROLL_DEBOUNCE: 500,
 } as const;
 
 /**

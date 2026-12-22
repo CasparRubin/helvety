@@ -36,12 +36,6 @@ export interface ProductInstallStep {
   description: string;
 }
 
-export interface ProductScreenshot {
-  src: string;
-  alt: string;
-  caption?: string;
-}
-
 export interface Product {
   id: ProductId;
   slug: ProductId;
@@ -66,7 +60,6 @@ export interface Product {
   features: string[];
   requirements?: string[];
   installationSteps?: ProductInstallStep[];
-  screenshots?: ProductScreenshot[];
   targetAudience: string[];
 }
 
@@ -92,10 +85,10 @@ export const PRODUCTS: readonly Product[] = [
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
-    platforms: ["Windows 10/11", "macOS 12+", "Linux (X11)"],
+    platforms: ["Windows 10/11", "macOS 12+ (Apple Silicon)", "Linux (X11)"],
     platformTargets: [
       { id: "windows", label: "Windows 10/11" },
-      { id: "macos", label: "macOS 12+" },
+      { id: "macos", label: "macOS 12+ (Apple Silicon)" },
       { id: "linux", label: "Linux (X11)" },
     ],
     releaseDate: "2026-04-21",
@@ -107,7 +100,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Start a capture from the tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window or drag a rectangle, with a magnifier and size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+      "Start a capture from the tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with a magnifier and size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -118,7 +111,7 @@ export const PRODUCTS: readonly Product[] = [
         heading: "Workflow highlights",
         kind: "bullets",
         items: [
-          "Frozen overlay selection with window snap or free regions.",
+          "Frozen overlay selection with free regions, plus window snap on Windows.",
           "Magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
           "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
@@ -126,6 +119,7 @@ export const PRODUCTS: readonly Product[] = [
           "Layer list, undo and redo, and flattened PNG export.",
           "Capture and Live Draw start from the tray menu on every platform, with separate global shortcuts on Windows.",
           "Tray behavior, optional current-user autostart, and portable mode.",
+          "In-app updates: checks GitHub for new versions automatically, installs only when you choose to, and can be turned off.",
         ],
       },
       {
@@ -136,7 +130,7 @@ export const PRODUCTS: readonly Product[] = [
     ],
     features: [
       "Screenshot capture from the tray menu, plus global shortcuts on Windows",
-      "Frozen-screen selection overlay with window snapping",
+      "Frozen-screen selection overlay, with window snapping on Windows",
       "Selection magnifier with size readout in screen pixels",
       "Live Draw fullscreen annotation overlay",
       "Home gallery of PNG captures grouped by date",
@@ -147,7 +141,7 @@ export const PRODUCTS: readonly Product[] = [
     ],
     requirements: [
       "Windows 10 or Windows 11",
-      "macOS 12 or later",
+      "macOS 12 or later (Apple Silicon)",
       "Linux with AppImage support (X11 recommended)",
     ],
     installationSteps: [
@@ -182,9 +176,10 @@ export const PRODUCTS: readonly Product[] = [
     id: "maguna",
     slug: "maguna",
     name: "Maguna",
-    tagline: "Local desktop harness for open-weight LLMs via llama.cpp",
+    tagline:
+      "Local desktop harness for open-weight chat, code, image & speech models",
     shortDescription:
-      "Cross-platform desktop app for running open-weight GGUF models locally on your device with hardware-aware recommendations, presets, and scoped projects.",
+      "Cross-platform desktop app for running open-weight chat, code, image, and speech models locally on your device with hardware-aware recommendations and scoped projects.",
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
@@ -203,21 +198,22 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
     intro:
-      "Run open-weight GGUF models directly on your device through a managed llama.cpp sidecar with no Python, Docker, or cloud APIs. Maguna detects your GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls and scoped local projects.",
+      "Run open-weight models directly on your device through managed llama.cpp and stable-diffusion.cpp sidecars with no Python, Docker, or cloud APIs. Maguna detects NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls, image generation, text-to-speech, and scoped local projects.",
     sections: [
       {
         heading: "Privacy by architecture",
         kind: "paragraph",
-        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Commands you approve in Code mode can use the network themselves.",
+        body: "Inference runs 100% on your device via managed llama.cpp and stable-diffusion.cpp sidecars. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Automatic app update checks can be turned off. Commands you approve in Code mode can use the network themselves.",
       },
       {
         heading: "Workflow highlights",
         kind: "bullets",
         items: [
-          "Managed llama.cpp (llama-server) sidecar with no Python or Docker setup.",
-          "Hardware-aware model library detecting GPU VRAM, Apple Silicon unified memory, and system RAM.",
-          "Curated open-weight GGUF catalog (Qwen 4, Qwen 3.5, Gemma 4) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
+          "Managed llama.cpp and stable-diffusion.cpp sidecars with no Python or Docker setup.",
+          "Hardware-aware model library detecting NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM.",
+          "Curated open-weight catalog (Qwen 4, Qwen 3.5, Gemma 4, Z-Image-Turbo, Kokoro, Qwen3-TTS) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
           "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Direct, Low, High) and collapsible thought traces.",
+          "Local image generation, and text-to-speech with preset voices and optional voice cloning from a reference clip.",
           "Scoped local projects: file tools stay inside the folders you attach, and every write, edit, and command needs your approval. Approved commands are not sandboxed and run with your user permissions.",
         ],
       },
@@ -228,11 +224,12 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     features: [
-      "100% on-device LLM inference via managed llama.cpp sidecar",
-      "Automatic GPU VRAM, Apple Silicon unified memory, and RAM detection",
+      "100% on-device inference via managed llama.cpp and stable-diffusion.cpp sidecars",
+      "Automatic NVIDIA GPU VRAM, Apple Silicon unified memory, and RAM detection",
       "Curated GGUF catalog with resumable multi-shard Hugging Face downloads",
       "Custom Hugging Face model URLs and local .gguf file import",
       "Chat, Translate, Q&A, and Code presets",
+      "Local image generation and text-to-speech",
       "Per-conversation reasoning effort control (Direct / Low / High) with collapsible thought traces",
       "Scoped local project folders with approval for every write, edit, and command",
       "Windows, macOS, and Linux builds",
@@ -357,7 +354,7 @@ export const PRODUCTS: readonly Product[] = [
         heading: "What you can do",
         kind: "bullets",
         items: [
-          "Combine PDFs and images (JPEG, PNG, GIF, WebP, BMP, and TIFF) into one clean PDF.",
+          "Combine PDFs and images (JPEG, PNG, GIF, WebP, and BMP) into one clean PDF.",
           "Drag thumbnails to reorder, rotate in quarter turns, or extract a single page.",
           "Handles up to 100 MB per file, 20 open files, and 200 pages per file.",
         ],
@@ -369,7 +366,7 @@ export const PRODUCTS: readonly Product[] = [
       "Drag & drop page reordering with live thumbnails",
       "Rotate pages in 90° increments",
       "Extract individual pages as separate PDFs",
-      "Supports JPEG, PNG, GIF, WebP, BMP, and TIFF images",
+      "Supports JPEG, PNG, GIF, WebP, and BMP images",
       "Up to 100 MB per file, 20 open files, 200 pages per file",
       "No login or account required",
     ],
@@ -416,7 +413,7 @@ export const PRODUCTS: readonly Product[] = [
           "Adjusts flow and run URLs on supported Power Automate hosts while active.",
           "Paused mode disables URL rewrites while keeping the extension installed.",
           "Power Apps helpers run only on supported model-driven record forms using the client-side Xrm API.",
-          "Preferences stay in local browser storage; no data is sent to Helvety servers.",
+          "Preferences are saved in browser extension storage and may sync through your browser account; no data is sent to Helvety servers.",
         ],
       },
     ],
@@ -425,7 +422,7 @@ export const PRODUCTS: readonly Product[] = [
       "Control optional v3survey prompt parameter",
       "Reveal hidden tabs, sections, and controls on model-driven Power Apps forms",
       "Enable disabled controls exposed by the Power Apps Xrm Client API",
-      "Preferences stored locally on your device",
+      "Preferences stored in your browser, never on Helvety servers",
       "Works in Google Chrome 111+ and Chromium-based Microsoft Edge",
       "Free with published source on GitHub",
     ],
@@ -490,7 +487,7 @@ export const PRODUCTS: readonly Product[] = [
         heading: "Day-to-day workflow",
         kind: "bullets",
         items: [
-          "Browse all accessible SharePoint sites directly from the header control.",
+          "Browse up to 500 accessible SharePoint sites directly from the header control.",
           "Search by title, description, or URL with highlighted matches.",
           "Pin favorites for one-click access from the dropdown menu.",
           "Adapts automatically to SharePoint light and dark themes.",
@@ -547,11 +544,4 @@ export function getAllProducts(): readonly Product[] {
 
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
-}
-
-export function getProductsByCategory(
-  category: "all" | ProductCategory
-): readonly Product[] {
-  if (category === "all") return PRODUCTS;
-  return PRODUCTS.filter((p) => p.category === category);
 }

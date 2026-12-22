@@ -14,7 +14,7 @@ const PDF_WORKER_PUBLIC_PATH = "/pdf.worker.min.mjs";
 let workerInitPromise: Promise<void> | null = null;
 
 /**
- * Confirms the zone-public worker script is reachable before marking ready.
+ * Confirms the public worker script is reachable before marking ready.
  * Prefers HEAD so the full worker body is not downloaded twice; falls back to
  * GET when the host does not allow HEAD.
  *
@@ -60,11 +60,8 @@ interface UsePdfWorkerReturn {
 /**
  * Custom hook for initializing PDF.js worker.
  *
- * The worker is configured to use a basePath-prefixed local worker file from
- * the public folder, which is automatically kept in sync with react-pdf's
- * resolved `pdfjs-dist` via the `sync:pdf-worker` script. That file must be served as a normal static asset (Next `public/`); zone `proxy.ts`
- * `config.matcher` follows `SECURITY_PROXY_MATCHER` in `@helvety/shared/proxy`
- * (inlined static literal) so `.mjs` requests are not run through the security proxy.
+ * The worker is a local file in the public folder, kept in sync with
+ * react-pdf's resolved `pdfjs-dist` by the `sync:pdf-worker` script.
  *
  * Uses a module-level promise to ensure only one worker is initialized across
  * all component instances.
@@ -93,8 +90,8 @@ export function usePdfWorker(fileType: "pdf" | "image"): UsePdfWorkerReturn {
     }
 
     // Import react-pdf for pdfjs.GlobalWorkerOptions only; worker bytes match
-    // react-pdf's resolved pdfjs-dist (synced to public/ by shared
-    // scripts/sync-pdf-worker.mjs via the zone wrapper). Ready only after the
+    // react-pdf's resolved pdfjs-dist (synced to public/ by
+    // scripts/sync-pdf-worker.mjs). Ready only after the
     // public worker URL responds successfully (not a fixed settle delay).
     workerInitPromise = import("react-pdf")
       .then(async (mod) => {

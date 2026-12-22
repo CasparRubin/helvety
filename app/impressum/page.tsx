@@ -26,7 +26,7 @@ export default function ImpressumPage() {
     <LegalPageShell>
       <LegalHeader
         title="Impressum"
-        lastReviewed="December 8, 2026"
+        lastReviewed="December 22, 2026"
         subtitle="Impressum gemäss Art. 3 Abs. 1 lit. s UWG / Legal Notice pursuant to the Swiss Unfair Competition Act"
       />
 
@@ -141,7 +141,8 @@ export default function ImpressumPage() {
           </li>
           <li>
             <strong className="text-foreground">Maguna</strong>: cross-platform
-            desktop harness for running open-weight LLMs locally via llama.cpp.
+            desktop harness for running open-weight chat, code, image, and
+            speech models locally.
           </li>
           <li>
             <strong className="text-foreground">SPO Explorer</strong>:

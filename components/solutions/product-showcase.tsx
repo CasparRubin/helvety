@@ -17,7 +17,6 @@ import {
   LockOpen,
   Monitor,
   MousePointer2,
-  Pencil,
   RotateCw,
   Scaling,
   Sliders,
@@ -100,10 +99,11 @@ const CAPTURE_TARGETS = [
   },
 ] as const;
 
-const DRAW_COLORS = [
-  { name: "Magenta", value: "#FF0066" },
-  { name: "Blue", value: "#2563EB" },
-  { name: "Emerald", value: "#10B981" },
+const LIVE_DRAW_HINTS = [
+  { keys: "Drag", shape: "Freehand" },
+  { keys: "Shift", shape: "Rectangle" },
+  { keys: "Alt", shape: "Arrow" },
+  { keys: "Ctrl", shape: "Line" },
 ] as const;
 
 function ScreenToolsShowcase() {
@@ -111,7 +111,6 @@ function ScreenToolsShowcase() {
     "capture"
   );
   const [targetIdx, setTargetIdx] = React.useState(0);
-  const [strokeColor, setStrokeColor] = React.useState<string>("#FF0066");
   const [blurOn, setBlurOn] = React.useState(true);
 
   const target = CAPTURE_TARGETS[targetIdx] ?? CAPTURE_TARGETS[0];
@@ -236,7 +235,7 @@ function ScreenToolsShowcase() {
               >
                 <path
                   d="M 42 86 C 84 22, 134 94, 184 38 S 254 70, 282 28"
-                  stroke={strokeColor}
+                  stroke="#FF0066"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   className="animate-preview-draw"
@@ -247,35 +246,22 @@ function ScreenToolsShowcase() {
                   width="88"
                   height="68"
                   rx="8"
-                  stroke={strokeColor}
+                  stroke="#FF0066"
                   strokeWidth="2"
                   strokeDasharray="5 4"
                   opacity="0.7"
                 />
               </svg>
 
-              <div className="bg-background/95 border-border absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-1 shadow-xs">
-                <Pencil className="size-3" style={{ color: strokeColor }} />
-                <Square className="text-muted-foreground size-3" />
-                <Sparkles className="text-muted-foreground size-3" />
-                <span className="bg-border h-3 w-px" />
-                <div className="flex items-center gap-1">
-                  {DRAW_COLORS.map((c) => (
-                    <button
-                      key={c.value}
-                      type="button"
-                      onClick={() => setStrokeColor(c.value)}
-                      aria-label={`Select ${c.name} stroke`}
-                      aria-pressed={strokeColor === c.value}
-                      className={cn(
-                        "size-3 rounded-full transition-transform",
-                        strokeColor === c.value &&
-                          "ring-foreground scale-110 ring-1 ring-offset-1"
-                      )}
-                      style={{ backgroundColor: c.value }}
-                    />
-                  ))}
-                </div>
+              <div className="bg-background/95 border-border text-muted-foreground absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] whitespace-nowrap shadow-xs sm:gap-2 sm:px-3 sm:text-[10px]">
+                {LIVE_DRAW_HINTS.map((hint) => (
+                  <span key={hint.shape}>
+                    <span className="text-foreground font-mono">
+                      {hint.keys}
+                    </span>{" "}
+                    {hint.shape}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -383,6 +369,7 @@ const EDITOR_TOOLS = [
   { key: "V", label: "Select", icon: MousePointer2 },
   { key: "T", label: "Text", icon: Type },
   { key: "A", label: "Arrow", icon: ArrowUpRight },
+  { key: "B", label: "Border", icon: Square },
   { key: "H", label: "Highlight", icon: Highlighter },
   { key: "U", label: "Blur", icon: WandSparkles },
   { key: "C", label: "Crop", icon: Crop },

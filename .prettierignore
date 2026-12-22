@@ -4,4 +4,3 @@ build
 out
 public
 *.min.js
-**/lib/config/version.ts

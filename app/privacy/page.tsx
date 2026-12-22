@@ -89,8 +89,9 @@ export default function PrivacyPage() {
               Power Platform Configurator:
             </strong>{" "}
             {POWER_PLATFORM_CONFIGURATOR.publicSummary}{" "}
-            {POWER_PLATFORM_CONFIGURATOR.solutionCardSuffix} Preferences stay in
-            local browser storage; nothing is sent to Helvety servers.
+            {POWER_PLATFORM_CONFIGURATOR.solutionCardSuffix} Preferences are
+            saved in browser extension storage and may sync through your browser
+            account; nothing is sent to Helvety servers.
           </li>
           <li>
             <strong className="text-foreground">SPO Explorer:</strong> Runs
@@ -100,15 +101,18 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-foreground">Screen Tools:</strong> Desktop
             app where screenshots, Live Draw, and editor content stay on your
-            device.
+            device. It connects to GitHub to check for and download app updates.
+            Automatic checks can be turned off.
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop app
-            where model inference, prompts, conversations, and scoped project
-            files stay on your device. It connects to Hugging Face when you
-            download models, and to GitHub to download its local engines and
-            check for engine and app updates. Commands you approve in Code mode
-            run with your user permissions and can use the network themselves.
+            where model inference, prompts, conversations, generated images and
+            speech, voice reference clips, and scoped project files stay on your
+            device. It connects to Hugging Face when you download models, and to
+            GitHub to download its local engines and check for engine and app
+            updates. Automatic app update checks can be turned off. Commands you
+            approve in Code mode run with your user permissions and can use the
+            network themselves.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">

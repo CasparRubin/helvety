@@ -11,6 +11,13 @@ import type { Product, ProductCategory } from "./products";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+/** Page-level Open Graph data replaces the root image file, so every page names it. */
+const SHARE_IMAGE = {
+  url: `${SITE_URL}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: `${COMPANY.shortName} - ${COMPANY.description}`,
+};
 const AGPL_LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 
 export interface PageMetadataOptions {
@@ -50,11 +57,13 @@ export function buildPageMetadata({
       url: canonical,
       title: fullTitle,
       description,
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
+      images: [SHARE_IMAGE],
     },
   };
 }
@@ -171,10 +180,6 @@ export function buildProductJsonLd(product: Product): Record<string, unknown> {
     ? product.primaryAction.href
     : `${SITE_URL}${product.primaryAction.href}`;
 
-  const screenshots = product.screenshots?.map((shot) =>
-    shot.src.startsWith("http") ? shot.src : `${SITE_URL}${shot.src}`
-  );
-
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -211,9 +216,6 @@ export function buildProductJsonLd(product: Product): Record<string, unknown> {
           : { installUrl: actionUrl }),
         sameAs: [product.githubUrl],
         featureList: product.features,
-        ...(screenshots && screenshots.length > 0
-          ? { screenshot: screenshots }
-          : {}),
       },
       {
         "@type": "BreadcrumbList",

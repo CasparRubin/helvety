@@ -1,9 +1,8 @@
 /**
- * Copy pdfjs-dist's bundled worker into the current app's `public/` for static serving.
+ * Copy pdfjs-dist's bundled worker into `public/` for static serving.
  * Resolves pdfjs-dist from react-pdf's dependency tree (runtime API source).
  *
- * Shared by apps/pdf (thin wrapper under the app's scripts/).
- * Run with cwd set to the zone app (e.g. `cd apps/pdf && bun run sync:pdf-worker`).
+ * Run from the repository root: `bun run sync:pdf-worker`.
  */
 import { randomUUID } from "node:crypto";
 import { cp, mkdir, rename, rm, writeFile } from "node:fs/promises";

@@ -8,9 +8,6 @@ node_modules/
 !.yarn/releases
 !.yarn/versions
 
-# Turborepo
-.turbo/
-
 # Build
 .next/
 out/
@@ -62,6 +59,3 @@ next-env.d.ts
 # Lock files (using bun)
 package-lock.json
 *.lock-*.tmp
-
-# Auto-generated version files
-**/lib/config/version.ts

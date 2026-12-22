@@ -23,6 +23,9 @@ describe("SEO metadata and JSON-LD builders", () => {
     expect(meta.openGraph?.url).toBe(`${SITE_URL}/solutions`);
     expect(meta.openGraph?.title).toBe(`Solutions | ${COMPANY.shortName}`);
     expect(meta.twitter?.title).toBe(`Solutions | ${COMPANY.shortName}`);
+    const image = { url: `${SITE_URL}/opengraph-image` };
+    expect(meta.openGraph?.images).toMatchObject([image]);
+    expect(meta.twitter?.images).toMatchObject([image]);
   });
 
   it("builds valid Organization and WebSite JSON-LD for the homepage", () => {

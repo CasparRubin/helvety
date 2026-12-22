@@ -115,7 +115,7 @@ export const DEFAULT_CORNER_RADIUS = 8;
 /** Upper bound for property sliders (px); number inputs may exceed this. */
 export const SLIDER_MAX_PX = 100;
 
-/** 12-color brand palette shared with Helvety Screen Tools. */
+/** 12-color brand palette shared with Screen Tools. */
 export const COLOR_PRESETS: ReadonlyArray<{
   readonly name: string;
   readonly hex: string;

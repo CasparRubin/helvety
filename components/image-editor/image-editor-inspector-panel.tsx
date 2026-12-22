@@ -251,7 +251,7 @@ function elementIcon(type: EditorElement["type"]): React.JSX.Element {
   }
 }
 
-/** Unified right Inspector + Layers sidebar matching Helvety Screen Tools. */
+/** Unified right Inspector + Layers sidebar matching Screen Tools. */
 export function ImageEditorInspectorPanel({
   hasImage,
   imageWidth,
