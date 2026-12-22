@@ -88,7 +88,7 @@ export const PRODUCTS: readonly Product[] = [
     name: "Screen Tools",
     tagline: "Screenshots, Live Draw & built-in PNG editor",
     shortDescription:
-      "Cross-platform desktop app for hotkey screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
+      "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
@@ -107,7 +107,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Use a global shortcut to freeze the screen, snap to a window or drag a rectangle, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+      "Start a capture from the tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window or drag a rectangle, with a magnifier and size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -119,11 +119,12 @@ export const PRODUCTS: readonly Product[] = [
         kind: "bullets",
         items: [
           "Frozen overlay selection with window snap or free regions.",
+          "Magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
           "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
-          "Built-in PNG editor: Canvas, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
+          "Built-in PNG editor: Select, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
           "Layer list, undo and redo, and flattened PNG export.",
-          "Separate global chords for capture and Live Draw.",
+          "Capture and Live Draw start from the tray menu on every platform, with separate global shortcuts on Windows.",
           "Tray behavior, optional current-user autostart, and portable mode.",
         ],
       },
@@ -134,8 +135,9 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     features: [
-      "Global hotkey screenshot capture",
+      "Screenshot capture from the tray menu, plus global shortcuts on Windows",
       "Frozen-screen selection overlay with window snapping",
+      "Selection magnifier with size readout in screen pixels",
       "Live Draw fullscreen annotation overlay",
       "Home gallery of PNG captures grouped by date",
       "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier & resize",
@@ -162,12 +164,12 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Install",
         description:
-          "On Windows, extract the portable ZIP or run the per-user NSIS setup (no admin rights required). On macOS, copy the app to Applications and grant Accessibility & Screen Recording permissions. On Linux, make the AppImage executable and run it.",
+          "On Windows, extract the portable ZIP or run the per-user NSIS setup (no admin rights required). On macOS, copy the app to Applications and allow Screen Recording if macOS asks for it. On Linux, make the AppImage executable and run it.",
       },
       {
-        title: "Configure hotkeys",
+        title: "Start capturing",
         description:
-          "Open Settings to customize capture and Live Draw shortcuts and system tray behavior.",
+          "Start a screenshot or Live Draw from the tray menu. On Windows, you can also use global shortcuts and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
       },
     ],
     targetAudience: [

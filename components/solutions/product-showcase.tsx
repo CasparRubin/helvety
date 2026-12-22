@@ -284,7 +284,7 @@ function ScreenToolsShowcase() {
                 Transparent fullscreen overlay on your live desktop
               </span>
               <span className="text-foreground font-mono text-[10px]">
-                Esc to clear
+                Esc to exit
               </span>
             </div>
           </div>
