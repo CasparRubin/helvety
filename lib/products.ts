@@ -208,7 +208,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Privacy by architecture",
         kind: "paragraph",
-        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine updates. Commands you approve in Code mode can use the network themselves.",
+        body: "Inference runs 100% on your device via a managed llama-server sidecar. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Commands you approve in Code mode can use the network themselves.",
       },
       {
         heading: "Workflow highlights",
