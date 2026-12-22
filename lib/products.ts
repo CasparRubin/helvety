@@ -100,7 +100,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Start a capture from the tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with a magnifier and size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+      "Start a capture from the app or tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with zoom, a magnifier, and a size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -112,12 +112,12 @@ export const PRODUCTS: readonly Product[] = [
         kind: "bullets",
         items: [
           "Frozen overlay selection with free regions, plus window snap on Windows.",
-          "Magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
+          "Scroll to zoom in while selecting, plus a magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
           "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
           "Built-in PNG editor: Select, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
-          "Layer list, undo and redo, and flattened PNG export.",
-          "Capture and Live Draw start from the tray menu on every platform, with separate global shortcuts on Windows.",
+          "Layer list, undo and redo, and flattened PNG export as a new file or over the original.",
+          "Capture and Live Draw start from the app or tray menu on every platform, with separate global shortcuts on Windows.",
           "Tray behavior, optional current-user autostart, and portable mode.",
           "In-app updates: checks GitHub for new versions automatically, installs only when you choose to, and can be turned off.",
         ],
@@ -129,9 +129,9 @@ export const PRODUCTS: readonly Product[] = [
       },
     ],
     features: [
-      "Screenshot capture from the tray menu, plus global shortcuts on Windows",
+      "Screenshot capture from the app or tray menu, plus global shortcuts on Windows",
       "Frozen-screen selection overlay, with window snapping on Windows",
-      "Selection magnifier with size readout in screen pixels",
+      "Selection zoom and magnifier with size readout in screen pixels",
       "Live Draw fullscreen annotation overlay",
       "Home gallery of PNG captures grouped by date",
       "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier & resize",
@@ -163,7 +163,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Start capturing",
         description:
-          "Start a screenshot or Live Draw from the tray menu. On Windows, you can also use global shortcuts and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
+          "Start a screenshot or Live Draw from the app's sidebar or the tray menu. On Windows, you can also use global shortcuts and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
       },
     ],
     targetAudience: [
