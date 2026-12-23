@@ -62,7 +62,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="text-foreground">Screen Tools:</strong> Desktop
-            application for screenshots, Live Draw, and PNG editing.
+            application for screenshots, Live Draw, Live Cursor, and PNG
+            editing.
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop

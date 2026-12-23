@@ -136,8 +136,8 @@ export default function ImpressumPage() {
           </li>
           <li>
             <strong className="text-foreground">Screen Tools</strong>:
-            cross-platform desktop capture, Live Draw overlay, gallery, and PNG
-            editor.
+            cross-platform desktop capture, Live Draw overlay, Live Cursor,
+            gallery, and PNG editor.
           </li>
           <li>
             <strong className="text-foreground">Maguna</strong>: cross-platform

@@ -79,9 +79,9 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-screen-tools",
     slug: "helvety-screen-tools",
     name: "Screen Tools",
-    tagline: "Screenshots, Live Draw & built-in PNG editor",
+    tagline: "Screenshots, Live Draw, Live Cursor & built-in PNG editor",
     shortDescription:
-      "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor.",
+      "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, an easy-to-follow Live Cursor on Windows, and a gallery with a built-in PNG editor.",
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
@@ -100,7 +100,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Start a capture from the app or tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with zoom, a magnifier, and a size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+      "Start a capture from the app or tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with zoom, a magnifier, and a size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, make your cursor easy to follow with Live Cursor (Windows only for now), browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -114,10 +114,11 @@ export const PRODUCTS: readonly Product[] = [
           "Frozen overlay selection with free regions, plus window snap on Windows.",
           "Scroll to zoom in while selecting, plus a magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
+          "Live Cursor on Windows: a larger cursor with a glow, separate effects for each mouse button and for scrolling, and an optional comet tail.",
           "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
           "Built-in PNG editor: Select, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
           "Layer list, undo and redo, and flattened PNG export as a new file or over the original.",
-          "Capture and Live Draw start from the app or tray menu on every platform, with separate global shortcuts on Windows.",
+          "Capture and Live Draw start from the app or tray menu on every platform. On Windows, each mode, including Live Cursor, has its own global shortcut.",
           "Tray behavior, optional current-user autostart, and portable mode.",
           "In-app updates: checks GitHub for new versions automatically, installs only when you choose to, and can be turned off.",
         ],
@@ -133,6 +134,7 @@ export const PRODUCTS: readonly Product[] = [
       "Frozen-screen selection overlay, with window snapping on Windows",
       "Selection zoom and magnifier with size readout in screen pixels",
       "Live Draw fullscreen annotation overlay",
+      "Live Cursor with adjustable size, colors, and click and scroll effects on Windows",
       "Home gallery of PNG captures grouped by date",
       "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier & resize",
       "Layer list with undo and redo",
@@ -163,7 +165,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Start capturing",
         description:
-          "Start a screenshot or Live Draw from the app's sidebar or the tray menu. On Windows, you can also use global shortcuts and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
+          "Start a screenshot or Live Draw from the app's sidebar or the tray menu. On Windows, you can also start Live Cursor there, use global shortcuts, and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
       },
     ],
     targetAudience: [
