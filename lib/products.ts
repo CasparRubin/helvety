@@ -198,7 +198,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
     intro:
-      "Run open-weight models directly on your device through managed llama.cpp and stable-diffusion.cpp sidecars with no Python, Docker, or cloud APIs. Maguna detects NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls, image generation, text-to-speech, and scoped local projects.",
+      "Run open-weight models directly on your device through managed llama.cpp and stable-diffusion.cpp sidecars with no Python, Docker, or cloud APIs. Maguna detects NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls, image input, image generation, text-to-speech, speech-to-text, and scoped local projects.",
     sections: [
       {
         heading: "Privacy by architecture",
@@ -211,9 +211,11 @@ export const PRODUCTS: readonly Product[] = [
         items: [
           "Managed llama.cpp and stable-diffusion.cpp sidecars with no Python or Docker setup.",
           "Hardware-aware model library detecting NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM.",
-          "Curated open-weight catalog (Qwen 4, Qwen 3.5, Gemma 4, Z-Image-Turbo, Kokoro, Qwen3-TTS) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
-          "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Direct, Low, High) and collapsible thought traces.",
+          "Curated open-weight catalog (Muse Glimmer 1.5, Qwen 4, Qwen 3.5, Gemma 4, Z-Image-Turbo, Kokoro, Qwen3-TTS, Cohere Transcribe 2.0) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
+          "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Low, High, and Direct where the model supports it) and collapsible thought traces.",
+          "Image input: attach or paste up to 4 images per message when the loaded model can read them.",
           "Local image generation, and text-to-speech with preset voices and optional voice cloning from a reference clip.",
+          "Speech-to-text for recordings in 14 languages with automatic language detection.",
           "Scoped local projects: file tools stay inside the folders you attach, and every write, edit, and command needs your approval. Approved commands are not sandboxed and run with your user permissions.",
         ],
       },
@@ -229,8 +231,9 @@ export const PRODUCTS: readonly Product[] = [
       "Curated GGUF catalog with resumable multi-shard Hugging Face downloads",
       "Custom Hugging Face model URLs and local .gguf file import",
       "Chat, Translate, Q&A, and Code presets",
-      "Local image generation and text-to-speech",
-      "Per-conversation reasoning effort control (Direct / Low / High) with collapsible thought traces",
+      "Image input for models that can read images",
+      "Local image generation, text-to-speech, and speech-to-text",
+      "Per-conversation reasoning effort control with collapsible thought traces",
       "Scoped local project folders with approval for every write, edit, and command",
       "Windows, macOS, and Linux builds",
     ],

@@ -106,13 +106,14 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop app
-            where model inference, prompts, conversations, generated images and
-            speech, voice reference clips, and scoped project files stay on your
-            device. It connects to Hugging Face when you download models, and to
-            GitHub to download its local engines and check for engine and app
-            updates. Automatic app update checks can be turned off. Commands you
-            approve in Code mode run with your user permissions and can use the
-            network themselves.
+            where model inference, prompts, conversations, attached images,
+            recordings and their transcripts, generated images and speech, voice
+            reference clips, and scoped project files stay on your device. It
+            connects to Hugging Face when you download models, and to GitHub to
+            download its local engines and check for engine and app updates.
+            Automatic app update checks can be turned off. Commands you approve
+            in Code mode run with your user permissions and can use the network
+            themselves.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">
