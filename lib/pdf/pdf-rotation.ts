@@ -1,14 +1,8 @@
 import { ROTATION_ANGLES } from "./constants";
-import {
-  computeEffectiveRotation,
-  needsContentTransform,
-  normalizeRotation,
-} from "./pdf-rotation-math";
+import { needsContentTransform, normalizeRotation } from "./pdf-rotation-math";
 import { validateFiniteNumber } from "./validation-utils";
 
 import type { PDFDocument, PDFPage } from "pdf-lib";
-
-export { computeEffectiveRotation, needsContentTransform, normalizeRotation };
 
 /** Loads pdf-lib only when merge/extract actually runs. */
 async function loadPdfLib() {
