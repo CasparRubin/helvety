@@ -26,6 +26,8 @@ export interface PageMetadataOptions {
   path: string;
   /** Web app manifest, for pages that install as their own app. */
   manifest?: string;
+  /** Site path of a 1200 x 630 image that replaces the default share image. */
+  shareImage?: { path: string; alt: string };
 }
 
 /**
@@ -36,9 +38,17 @@ export function buildPageMetadata({
   description,
   path,
   manifest,
+  shareImage,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path === "/" ? "" : path;
   const canonical = `${SITE_URL}${normalizedPath}`;
+  const image = shareImage
+    ? {
+        ...SHARE_IMAGE,
+        url: `${SITE_URL}${shareImage.path}`,
+        alt: shareImage.alt,
+      }
+    : SHARE_IMAGE;
   const fullTitle = title
     ? `${title} | ${COMPANY.shortName}`
     : `${COMPANY.shortName} | ${COMPANY.description}`;
@@ -57,13 +67,13 @@ export function buildPageMetadata({
       url: canonical,
       title: fullTitle,
       description,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [SHARE_IMAGE],
+      images: [image],
     },
   };
 }
@@ -216,6 +226,13 @@ export function buildProductJsonLd(product: Product): Record<string, unknown> {
           : { installUrl: actionUrl }),
         sameAs: [product.githubUrl],
         featureList: product.features,
+        ...(product.tour
+          ? {
+              screenshot: product.tour.map(
+                (item) => `${SITE_URL}${item.image.src}`
+              ),
+            }
+          : {}),
       },
       {
         "@type": "BreadcrumbList",

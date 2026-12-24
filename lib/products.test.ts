@@ -1,7 +1,14 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { COMPANY, CONTACT_EMAIL, POWER_PLATFORM_CONFIGURATOR } from "./config";
-import { getAllProducts, getProductBySlug } from "./products";
+import {
+  getAllProducts,
+  getFeaturedProduct,
+  getProductBySlug,
+} from "./products";
 
 describe("Helvety product catalog", () => {
   it("exposes all six core Helvety products", () => {
@@ -38,6 +45,26 @@ describe("Helvety product catalog", () => {
       products: getAllProducts(),
     });
     expect(serialized).not.toContain("\u2014");
+  });
+
+  it("features Screen Tools, with every tour file in place", () => {
+    expect(getAllProducts().filter((p) => p.featured)).toHaveLength(1);
+    const featured = getFeaturedProduct();
+    expect(featured?.slug).toBe("helvety-screen-tools");
+    expect(featured?.tour?.length).toBeGreaterThan(1);
+    const files = [
+      featured?.shareImage,
+      ...(featured?.tour ?? []).flatMap((item) => [
+        item.image.src,
+        item.video,
+        item.art?.src,
+      ]),
+    ].filter((file) => file !== undefined);
+    for (const file of files) {
+      expect(existsSync(path.join(process.cwd(), "public", file)), file).toBe(
+        true
+      );
+    }
   });
 
   it("declares at least one unified platform target for every product", () => {

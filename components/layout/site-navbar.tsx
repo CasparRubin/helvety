@@ -21,7 +21,10 @@ import { GITHUB_ORG_URL } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { getWebTool } from "@/lib/web-tools";
 
+const SCREEN_TOOLS_PATH = "/solutions/helvety-screen-tools";
+
 const NAV_LINKS = [
+  { href: SCREEN_TOOLS_PATH, label: "Screen Tools" },
   { href: "/solutions", label: "Solutions" },
   { href: "/pdf", label: "PDF Tools" },
   { href: "/image-editor", label: "Image Editor" },
@@ -33,7 +36,7 @@ export function SiteNavbar() {
 
   const isActive = (href: string) =>
     href === "/solutions"
-      ? pathname.startsWith("/solutions")
+      ? pathname.startsWith("/solutions") && pathname !== SCREEN_TOOLS_PATH
       : pathname === href || pathname.startsWith(`${href}/`);
 
   const tool = getWebTool(pathname);

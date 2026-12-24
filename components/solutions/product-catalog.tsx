@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 
@@ -21,6 +22,7 @@ import {
   PRODUCT_CATEGORIES,
   type Product,
   type ProductCategory,
+  type ProductTourItem,
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -84,14 +86,23 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
         {filtered.map((product) => (
           <Card
             key={product.id}
-            className="group hover:border-foreground/25 flex flex-col overflow-hidden py-0 transition-colors"
+            className={cn(
+              "group hover:border-foreground/25 flex flex-col overflow-hidden py-0 transition-colors",
+              product.featured && "md:col-span-2",
+              // Next to a full catalog it is as tall as two cards.
+              product.featured && selectedCategory === "all" && "lg:row-span-2"
+            )}
           >
             <Link
               href={`/solutions/${product.slug}`}
               className="block focus:outline-none"
               tabIndex={-1}
             >
-              <ProductPreview productId={product.id} />
+              {product.featured && product.tour ? (
+                <FeaturedPreview tour={product.tour} />
+              ) : (
+                <ProductPreview productId={product.id} />
+              )}
             </Link>
 
             <CardHeader className="pt-5 pb-2">
@@ -101,7 +112,9 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
                 </Badge>
                 <PlatformIcons platforms={product.platformTargets} />
               </div>
-              <CardTitle className="text-base">
+              <CardTitle
+                className={product.featured ? "text-2xl" : "text-base"}
+              >
                 <Link
                   href={`/solutions/${product.slug}`}
                   className="hover:underline"
@@ -109,12 +122,29 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
                   {product.name}
                 </Link>
               </CardTitle>
-              <CardDescription className="pt-1 leading-relaxed">
+              <CardDescription
+                className={cn(
+                  "pt-1 leading-relaxed",
+                  product.featured && "text-base"
+                )}
+              >
                 {product.shortDescription}
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="flex-1 pt-2 pb-4">
+            <CardContent className="flex flex-1 flex-col justify-between gap-6 pt-2 pb-4">
+              {product.featured && product.tour ? (
+                <ul className="border-border grid gap-x-8 gap-y-5 border-t pt-5 sm:grid-cols-2">
+                  {product.tour.map((item) => (
+                    <li key={item.id} className="space-y-0.5 text-sm">
+                      <p className="text-foreground font-medium">
+                        {item.label}
+                      </p>
+                      <p className="text-muted-foreground">{item.heading}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               <div className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
                 <span className="bg-muted rounded px-2 py-0.5 font-mono text-[11px]">
                   Free
@@ -175,6 +205,38 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
               </Button>
             </CardFooter>
           </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Lead screenshot with the product's other tools below it. */
+function FeaturedPreview({ tour }: { tour: readonly ProductTourItem[] }) {
+  const [lead, ...others] = tour;
+  if (!lead) return null;
+  return (
+    <div className="border-border bg-muted border-b">
+      <Image
+        src={lead.image.src}
+        width={lead.image.width}
+        height={lead.image.height}
+        alt=""
+        unoptimized
+        preload
+        className="block h-auto w-full"
+      />
+      <div className="border-border bg-border hidden grid-cols-4 gap-px border-t sm:grid">
+        {others.map((item) => (
+          <Image
+            key={item.id}
+            src={item.image.src}
+            width={item.image.width}
+            height={item.image.height}
+            alt=""
+            unoptimized
+            className="block aspect-video size-full object-cover object-top"
+          />
         ))}
       </div>
     </div>

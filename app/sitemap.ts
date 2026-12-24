@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const productRoutes = getAllProducts().map((product) => ({
     url: `${SITE_URL}/solutions/${product.slug}`,
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: product.featured ? 0.9 : 0.7,
   }));
 
   return [...staticRoutes, ...productRoutes];

@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
+import { FeaturedProduct } from "@/components/solutions/featured-product";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HeroGrid } from "@/components/ui/hero-grid";
 import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY, GITHUB_ORG_URL } from "@/lib/config";
-import { PRODUCTS } from "@/lib/products";
+import { getFeaturedProduct, PRODUCTS } from "@/lib/products";
 import { buildHomeJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -33,6 +34,7 @@ const VALUES = [
 ] as const;
 
 export default function HomePage() {
+  const featured = getFeaturedProduct();
   const homeJsonLd = serializeJsonLd(buildHomeJsonLd());
 
   return (
@@ -74,11 +76,27 @@ export default function HomePage() {
               <Button
                 size="lg"
                 nativeButton={false}
-                render={<Link href="/solutions" />}
+                render={
+                  <Link
+                    href={
+                      featured ? `/solutions/${featured.slug}` : "/solutions"
+                    }
+                  />
+                }
               >
-                Browse Solutions
+                {featured ? featured.name : "Browse Solutions"}
                 <ArrowRight className="size-4" />
               </Button>
+              {featured ? (
+                <Button
+                  size="lg"
+                  variant="outline"
+                  nativeButton={false}
+                  render={<Link href="/solutions" />}
+                >
+                  All Solutions
+                </Button>
+              ) : null}
               <Button
                 size="lg"
                 variant="outline"
@@ -116,6 +134,13 @@ export default function HomePage() {
       </section>
 
       <SwissDivider accent fade />
+
+      {featured ? (
+        <>
+          <FeaturedProduct product={featured} />
+          <SwissDivider fade delayMs={1200} />
+        </>
+      ) : null}
 
       {/* Compact Swiss Values Strip */}
       <section>

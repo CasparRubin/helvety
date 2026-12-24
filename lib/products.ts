@@ -36,6 +36,22 @@ export interface ProductInstallStep {
   description: string;
 }
 
+/** One tool of a product, shown with a real screenshot or a short clip. */
+export interface ProductTourItem {
+  id: string;
+  label: string;
+  /** Limits worth knowing before downloading, such as platform support. */
+  note?: string;
+  heading: string;
+  body: string;
+  /** Also the poster while a clip has not started. */
+  image: { src: string; width: number; height: number };
+  alt: string;
+  video?: string;
+  /** Public domain painting shown faintly behind the screenshot. */
+  art?: { src: string; credit: string };
+}
+
 export interface Product {
   id: ProductId;
   slug: ProductId;
@@ -61,6 +77,12 @@ export interface Product {
   requirements?: string[];
   installationSteps?: ProductInstallStep[];
   targetAudience: string[];
+  /** The main product: leads the homepage and the catalog. Needs a `tour`. */
+  featured?: boolean;
+  /** The first item is the lead picture. */
+  tour?: readonly ProductTourItem[];
+  /** Site path of a 1200 x 630 image for link previews. */
+  shareImage?: string;
 }
 
 export const PRODUCT_CATEGORIES: ReadonlyArray<{
@@ -100,7 +122,7 @@ export const PRODUCTS: readonly Product[] = [
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Start a capture from the app or tray menu, or with a global shortcut on Windows, to freeze the screen. Snap to a window (Windows only for now) or drag a rectangle, with zoom, a magnifier, and a size readout for precise selection, then save or copy the capture. Draw on the live desktop with Live Draw, make your cursor easy to follow with Live Cursor (Windows only for now), browse saved PNGs in the home gallery, and open them in the built-in editor to crop, blur, highlight, add text, borders, arrows, a magnifier, sample colors, or resize. Captures and edits stay on your device.",
+      "Capture your screen, mark up the result, draw on the live desktop, and make your cursor easy to follow. Free, without an account, and your captures stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -115,7 +137,8 @@ export const PRODUCTS: readonly Product[] = [
           "Scroll to zoom in while selecting, plus a magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
           "Live Cursor on Windows: a larger cursor with a glow, separate effects for each mouse button and for scrolling, and an optional comet tail.",
-          "Home gallery of PNG captures grouped by date, with Recycle Bin delete on Windows.",
+          "Home gallery of PNG captures grouped by date, with rename, and Recycle Bin delete on Windows.",
+          "A welcome tour on the first start shows each tool and its shortcut.",
           "Built-in PNG editor: Select, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
           "Layer list, undo and redo, and flattened PNG export as a new file or over the original.",
           "Capture and Live Draw start from the app or tray menu on every platform. On Windows, each mode, including Live Cursor, has its own global shortcut.",
@@ -172,6 +195,82 @@ export const PRODUCTS: readonly Product[] = [
       "Developers & engineers",
       "Support & documentation teams",
       "Presenters & educators",
+    ],
+    featured: true,
+    shareImage: "/screen-tools/share.png",
+    tour: [
+      {
+        id: "editor",
+        label: "Editor",
+        heading: "Mark up your screenshots",
+        body: "Add text, arrows, borders, and highlights, blur what should stay private, or enlarge a detail with the magnifier. Each annotation is a layer you can move, hide, or undo.",
+        image: { src: "/screen-tools/editor.webp", width: 2098, height: 1240 },
+        alt: "The Screen Tools editor with a sales dashboard capture: an arrow and a border mark the best week, a magnifier enlarges the revenue, and email addresses are blurred.",
+        art: {
+          src: "/screen-tools/art/editor.webp",
+          credit: "Caspar Wolf, Lauteraar",
+        },
+      },
+      {
+        id: "screenshot",
+        label: "Screenshot",
+        heading: "Capture exactly what you need",
+        body: "The screen freezes while you select. Drag a region, or snap to a window on Windows. A magnifier shows the exact pixels and the size, and scrolling zooms in on small details.",
+        image: { src: "/screen-tools/capture.webp", width: 2560, height: 1440 },
+        alt: "Selecting a chart on a frozen, dimmed screen. A magnifier next to the cursor shows the pixels and the selection size.",
+        art: {
+          src: "/screen-tools/art/screenshot.webp",
+          credit: "Caspar Wolf, Rhone Glacier near Gletsch, 1778",
+        },
+      },
+      {
+        id: "live-draw",
+        label: "Live Draw",
+        heading: "Draw on your live screen",
+        body: "Point things out while you present or share your screen. Draw freehand, or hold a key for rectangles, arrows, lines, and ellipses. Press Esc and the drawing rewinds.",
+        image: {
+          src: "/screen-tools/live-draw.webp",
+          width: 2560,
+          height: 1440,
+        },
+        alt: "Drawing a trend line, a rectangle, an arrow, and an ellipse over a live dashboard, then rewinding the drawing with Esc.",
+        video: "/screen-tools/live-draw.mp4",
+        art: {
+          src: "/screen-tools/art/live-draw.webp",
+          credit: "Caspar Wolf, Lake Uri seen from Seelisberg, 1777",
+        },
+      },
+      {
+        id: "live-cursor",
+        label: "Live Cursor",
+        note: "Windows only for now",
+        heading: "Make your cursor easy to follow",
+        body: "A larger cursor with a glow shows every click and scroll while you use your other apps. Choose its size and colors, or keep your normal cursor and add only the effects.",
+        image: {
+          src: "/screen-tools/live-cursor.webp",
+          width: 2560,
+          height: 1440,
+        },
+        alt: "A large, colorful cursor with a glow moves over a dashboard and shows waves for clicks and arrows for scrolling.",
+        video: "/screen-tools/live-cursor.mp4",
+        art: {
+          src: "/screen-tools/art/live-cursor.webp",
+          credit:
+            "Caspar Wolf, Finsteraar Glacier with the Finsteraarhorn, 1774",
+        },
+      },
+      {
+        id: "gallery",
+        label: "Gallery",
+        heading: "Find your captures again",
+        body: "Captures are grouped by day, week, and month in a folder on your device. Filter, rename, preview, or open one in the editor.",
+        image: { src: "/screen-tools/gallery.webp", width: 1760, height: 1150 },
+        alt: "The Screen Tools gallery with captures grouped under Today, Yesterday, and This week.",
+        art: {
+          src: "/screen-tools/art/gallery.webp",
+          credit: "Caspar Wolf, Grindelwald",
+        },
+      },
     ],
   },
   {
@@ -549,4 +648,8 @@ export function getAllProducts(): readonly Product[] {
 
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProduct(): Product | undefined {
+  return PRODUCTS.find((p) => p.featured);
 }
