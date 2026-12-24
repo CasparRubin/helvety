@@ -52,6 +52,13 @@ export interface ProductTourItem {
   art?: { src: string; credit: string };
 }
 
+export interface ProductDownload {
+  platform: PlatformId;
+  label: string;
+  /** File name in the GitHub release; `{version}` becomes its version. */
+  file: string;
+}
+
 export interface Product {
   id: ProductId;
   slug: ProductId;
@@ -70,6 +77,10 @@ export interface Product {
     href: string;
     external?: boolean;
   };
+  /** Installers offered as direct downloads of the newest release. */
+  downloads?: readonly ProductDownload[];
+  /** What to know before choosing one of the `downloads`. */
+  downloadNote?: string;
   githubUrl: string;
   intro: string;
   sections: ProductSection[];
@@ -81,8 +92,8 @@ export interface Product {
   featured?: boolean;
   /** The first item is the lead picture. */
   tour?: readonly ProductTourItem[];
-  /** Site path of a 1200 x 630 image for link previews. */
-  shareImage?: string;
+  /** A 1200 x 630 image for link previews. */
+  shareImage?: { src: string; alt: string };
 }
 
 export const PRODUCT_CATEGORIES: ReadonlyArray<{
@@ -120,6 +131,24 @@ export const PRODUCTS: readonly Product[] = [
       href: "https://github.com/Helvety-by-Rubin/Screen-Tools/releases",
       external: true,
     },
+    downloads: [
+      {
+        platform: "windows",
+        label: "Windows",
+        file: "Helvety.Screen.Tools_{version}_x64-setup.exe",
+      },
+      {
+        platform: "macos",
+        label: "macOS",
+        file: "Helvety.Screen.Tools_{version}_aarch64.dmg",
+      },
+      {
+        platform: "linux",
+        label: "Linux",
+        file: "Helvety.Screen.Tools_{version}_amd64.AppImage",
+      },
+    ],
+    downloadNote: "The macOS version needs Apple Silicon.",
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
       "Capture your screen, mark up the result, draw on the live desktop, and make your cursor easy to follow. Free, without an account, and your captures stay on your device.",
@@ -171,19 +200,14 @@ export const PRODUCTS: readonly Product[] = [
     ],
     installationSteps: [
       {
-        title: "Open GitHub Releases",
+        title: "Download",
         description:
-          "Use the Download on GitHub button on this page to open the Screen Tools releases.",
-      },
-      {
-        title: "Choose the build for your platform",
-        description:
-          "Download the Windows portable ZIP or NSIS setup, the macOS DMG, or the Linux AppImage.",
+          "Use the button for your system at the top of this page. You get the Windows setup, the macOS DMG, or the Linux AppImage of the latest version. A portable ZIP for Windows is with the release notes on GitHub.",
       },
       {
         title: "Install",
         description:
-          "On Windows, extract the portable ZIP or run the per-user NSIS setup (no admin rights required). On macOS, copy the app to Applications and allow Screen Recording if macOS asks for it. On Linux, make the AppImage executable and run it.",
+          "On Windows, run the setup (no admin rights required) or extract the portable ZIP. On macOS, copy the app to Applications. It is not notarized yet, so macOS may ask you to confirm opening it. Allow Screen Recording if macOS asks for it. On Linux, make the AppImage executable and run it.",
       },
       {
         title: "Start capturing",
@@ -197,8 +221,30 @@ export const PRODUCTS: readonly Product[] = [
       "Presenters & educators",
     ],
     featured: true,
-    shareImage: "/screen-tools/share.png",
+    shareImage: {
+      src: "/screen-tools/share.png",
+      alt: "The Screen Tools editor with an arrow, a border, a magnifier, and blurred email addresses on a sales dashboard capture.",
+    },
     tour: [
+      {
+        id: "live-cursor",
+        label: "Live Cursor",
+        note: "Windows only for now",
+        heading: "Make your cursor easy to follow",
+        body: "A larger cursor with a glow shows every click and scroll while you use your other apps. Choose its size and colors, or keep your normal cursor and add only the effects.",
+        image: {
+          src: "/screen-tools/live-cursor.webp",
+          width: 2560,
+          height: 1440,
+        },
+        alt: "A large, colorful cursor with a glow moves over a dashboard and shows waves for clicks and arrows for scrolling.",
+        video: "/screen-tools/live-cursor.mp4",
+        art: {
+          src: "/screen-tools/art/live-cursor.webp",
+          credit:
+            "Caspar Wolf, Finsteraar Glacier with the Finsteraarhorn, 1774",
+        },
+      },
       {
         id: "editor",
         label: "Editor",
@@ -238,25 +284,6 @@ export const PRODUCTS: readonly Product[] = [
         art: {
           src: "/screen-tools/art/live-draw.webp",
           credit: "Caspar Wolf, Lake Uri seen from Seelisberg, 1777",
-        },
-      },
-      {
-        id: "live-cursor",
-        label: "Live Cursor",
-        note: "Windows only for now",
-        heading: "Make your cursor easy to follow",
-        body: "A larger cursor with a glow shows every click and scroll while you use your other apps. Choose its size and colors, or keep your normal cursor and add only the effects.",
-        image: {
-          src: "/screen-tools/live-cursor.webp",
-          width: 2560,
-          height: 1440,
-        },
-        alt: "A large, colorful cursor with a glow moves over a dashboard and shows waves for clicks and arrows for scrolling.",
-        video: "/screen-tools/live-cursor.mp4",
-        art: {
-          src: "/screen-tools/art/live-cursor.webp",
-          credit:
-            "Caspar Wolf, Finsteraar Glacier with the Finsteraarhorn, 1774",
         },
       },
       {

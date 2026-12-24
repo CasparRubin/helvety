@@ -53,7 +53,7 @@ describe("Helvety product catalog", () => {
     expect(featured?.slug).toBe("helvety-screen-tools");
     expect(featured?.tour?.length).toBeGreaterThan(1);
     const files = [
-      featured?.shareImage,
+      featured?.shareImage?.src,
       ...(featured?.tour ?? []).flatMap((item) => [
         item.image.src,
         item.video,

@@ -14,10 +14,13 @@ import { cn } from "@/lib/utils";
 export function ProductMedia({
   item,
   priority = false,
+  showLabel = false,
   className,
 }: {
   item: ProductTourItem;
   priority?: boolean;
+  /** Names the tool below the frame, where no text next to it does. */
+  showLabel?: boolean;
   className?: string;
 }) {
   const frame = (
@@ -54,9 +57,15 @@ export function ProductMedia({
         <div aria-hidden className="bg-background/50 absolute inset-0 -z-10" />
         {frame}
       </div>
-      <p className="text-muted-foreground mt-2 text-right text-xs">
-        Background: {item.art.credit}
-      </p>
+      <div className="text-muted-foreground mt-2 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs">
+        {showLabel ? (
+          <p>
+            {item.label}
+            {item.note ? ` · ${item.note}` : ""}
+          </p>
+        ) : null}
+        <p className="ml-auto">Background: {item.art.credit}</p>
+      </div>
     </div>
   );
 }

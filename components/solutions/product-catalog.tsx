@@ -213,7 +213,9 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
 
 /** Lead screenshot with the product's other tools below it. */
 function FeaturedPreview({ tour }: { tour: readonly ProductTourItem[] }) {
-  const [lead, ...others] = tour;
+  // Clips do not play here, so a screenshot leads.
+  const lead = tour.find((item) => !item.video) ?? tour[0];
+  const others = tour.filter((item) => item !== lead);
   if (!lead) return null;
   return (
     <div className="border-border bg-muted border-b">

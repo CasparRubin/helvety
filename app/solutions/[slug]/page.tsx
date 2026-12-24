@@ -11,6 +11,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
+import { DownloadButtons } from "@/components/solutions/download-buttons";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { ProductMedia } from "@/components/solutions/product-media";
 import { ProductShowcase } from "@/components/solutions/product-showcase";
@@ -49,9 +50,12 @@ export async function generateMetadata({
     title: product.name,
     description: product.shortDescription,
     path: `/solutions/${product.slug}`,
-    ...(product.shareImage && product.tour?.[0]
+    ...(product.shareImage
       ? {
-          shareImage: { path: product.shareImage, alt: product.tour[0].alt },
+          shareImage: {
+            path: product.shareImage.src,
+            alt: product.shareImage.alt,
+          },
         }
       : {}),
   });
@@ -113,29 +117,33 @@ export default async function ProductDetailPage({
             </p>
           </div>
 
+          <DownloadButtons product={product} className="pt-1" />
+
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button
-              size="lg"
-              nativeButton={false}
-              render={
-                product.primaryAction.external ? (
-                  <a
-                    href={product.primaryAction.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
+            {product.downloads ? null : (
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={
+                  product.primaryAction.external ? (
+                    <a
+                      href={product.primaryAction.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  ) : (
+                    <Link href={product.primaryAction.href} />
+                  )
+                }
+              >
+                {product.primaryAction.label}
+                {product.primaryAction.external ? (
+                  <ArrowUpRight className="size-4" />
                 ) : (
-                  <Link href={product.primaryAction.href} />
-                )
-              }
-            >
-              {product.primaryAction.label}
-              {product.primaryAction.external ? (
-                <ArrowUpRight className="size-4" />
-              ) : (
-                <ArrowRight className="size-4" />
-              )}
-            </Button>
+                  <ArrowRight className="size-4" />
+                )}
+              </Button>
+            )}
 
             <Button
               size="lg"
@@ -183,10 +191,16 @@ export default async function ProductDetailPage({
           <figure id={lead.id} className="scroll-mt-20 space-y-5">
             <ProductMedia item={lead} priority />
             <figcaption className="grid gap-2 lg:grid-cols-12 lg:gap-12">
-              <h2 className="text-foreground text-2xl font-semibold tracking-tight lg:col-span-4">
-                {lead.heading}
-              </h2>
-              <p className="text-muted-foreground text-base leading-relaxed lg:col-span-8">
+              <div className="space-y-2 lg:col-span-4">
+                <p className="text-muted-foreground font-mono text-xs">
+                  {lead.label}
+                  {lead.note ? ` · ${lead.note}` : ""}
+                </p>
+                <h2 className="text-foreground text-2xl font-semibold tracking-tight text-balance">
+                  {lead.heading}
+                </h2>
+              </div>
+              <p className="text-muted-foreground text-base leading-relaxed lg:col-span-8 lg:pt-6">
                 {lead.body}
               </p>
             </figcaption>

@@ -1,6 +1,7 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { DownloadButtons } from "@/components/solutions/download-buttons";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { ProductMedia } from "@/components/solutions/product-media";
 import { Button } from "@/components/ui/button";
@@ -29,31 +30,21 @@ export function FeaturedProduct({ product }: { product: Product }) {
           <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">
             {product.shortDescription}
           </p>
+          <DownloadButtons product={product} className="pt-3" />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button size="lg" nativeButton={false} render={<Link href={href} />}>
-            See {product.name}
-            <ArrowRight className="size-4" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            nativeButton={false}
-            render={
-              <a
-                href={product.primaryAction.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-          >
-            {product.primaryAction.label}
-            <ArrowUpRight className="size-4" />
-          </Button>
-        </div>
+        <Button
+          size="lg"
+          variant="outline"
+          className="self-start lg:self-auto"
+          nativeButton={false}
+          render={<Link href={href} />}
+        >
+          See {product.name}
+          <ArrowRight className="size-4" />
+        </Button>
       </div>
 
-      <ProductMedia item={lead} />
+      <ProductMedia item={lead} showLabel />
 
       <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
         {product.tour?.map((item) => (
