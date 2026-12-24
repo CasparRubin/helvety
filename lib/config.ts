@@ -27,6 +27,14 @@ export const COMPANY = {
     "GNU Affero General Public License version 3 (AGPL-3.0) or later",
 } as const;
 
+/** Where the Services are offered. Keep it in line with the markets chosen in third-party stores. */
+export const SERVICE_AREA = {
+  offered:
+    "Switzerland, the United States, Canada, Australia, New Zealand, Japan, and Singapore",
+  notOffered:
+    "the European Union, the European Economic Area (EU/EEA), or the United Kingdom",
+} as const;
+
 /** What "private · simple · clean" means in practice. */
 export const COMPANY_VALUES = [
   {

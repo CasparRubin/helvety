@@ -18,6 +18,7 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
+  SERVICE_AREA,
 } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -32,7 +33,7 @@ export default function PrivacyPage() {
     <LegalPageShell>
       <LegalHeader
         title="Privacy Policy"
-        lastReviewed="December 22, 2026"
+        lastReviewed="December 24, 2026"
         subtitle="Based on the Swiss Federal Act on Data Protection (nDSG / FADP)"
       />
 
@@ -41,8 +42,8 @@ export default function PrivacyPage() {
           {COMPANY.name} (&quot;we,&quot; &quot;us,&quot; or &quot;the
           Company&quot;) explains how we handle information when you use
           helvety.com and related Helvety products (&quot;the Services&quot;).
-          The Services are intended for customers in Switzerland and are not
-          offered in the EU/EEA.
+          The Services are intended for customers in {SERVICE_AREA.offered}.
+          They are not offered in {SERVICE_AREA.notOffered}.
         </p>
         <p>
           helvety.com public browser tools and Solutions pages do not require a
@@ -100,9 +101,15 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong className="text-foreground">Screen Tools:</strong> Desktop
-            app where screenshots, Live Draw, and editor content stay on your
-            device. It connects to GitHub to check for and download app updates.
-            Automatic checks can be turned off.
+            app where screenshots, screen videos and their sound, Live Draw, and
+            editor content stay on your device. A screen video includes the
+            sound your computer plays unless you turn that off, and your
+            microphone only if you turn it on. The microphone is used only while
+            you record. On Windows, the app checks key presses on your device to
+            recognize its keyboard shortcuts, and never saves or sends them. It
+            connects to GitHub to check for and download app updates. Automatic
+            checks can be turned off. If you install it from the Microsoft
+            Store, Microsoft delivers the updates instead.
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop app
@@ -135,7 +142,7 @@ export default function PrivacyPage() {
             <TableBody>
               <TableRow>
                 <TableCell className="font-medium">Hosting / CDN</TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="text-muted-foreground whitespace-normal">
                   Serves helvety.com and static assets (Vercel). Standard
                   hosting logs (IP address, request timestamps) are processed
                   for delivery and security.
@@ -143,14 +150,31 @@ export default function PrivacyPage() {
               </TableRow>
               <TableRow>
                 <TableCell className="font-medium">GitHub Releases</TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="text-muted-foreground whitespace-normal">
                   Public source repositories, SPO Explorer (.sppkg), Screen
                   Tools installers, and Maguna installers.
                 </TableCell>
               </TableRow>
               <TableRow>
+                <TableCell className="font-medium">Microsoft Store</TableCell>
+                <TableCell className="text-muted-foreground whitespace-normal">
+                  Distribution and updates of the Microsoft Store version of
+                  Screen Tools by Microsoft. Microsoft collects data about
+                  installs, usage, and crashes under its{" "}
+                  <a
+                    href="https://www.microsoft.com/privacy/privacystatement"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground underline"
+                  >
+                    Privacy Statement
+                  </a>{" "}
+                  and gives us reports about them.
+                </TableCell>
+              </TableRow>
+              <TableRow>
                 <TableCell className="font-medium">Chrome Web Store</TableCell>
-                <TableCell className="text-muted-foreground">
+                <TableCell className="text-muted-foreground whitespace-normal">
                   Distribution of Power Platform Configurator by Google.
                 </TableCell>
               </TableRow>
@@ -197,7 +221,7 @@ export default function PrivacyPage() {
       <LegalSection id="rights" title="5. Your Rights & Contact">
         <p className="text-muted-foreground text-sm leading-relaxed">
           Under the Swiss nDSG you may request access, correction, or deletion
-          of personal data we hold by emailing{" "}
+          of personal data we hold, wherever you live, by emailing{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="hover:text-foreground underline"

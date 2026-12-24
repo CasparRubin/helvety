@@ -12,6 +12,7 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
+  SERVICE_AREA,
 } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -26,7 +27,7 @@ export default function ImpressumPage() {
     <LegalPageShell>
       <LegalHeader
         title="Impressum"
-        lastReviewed="December 22, 2026"
+        lastReviewed="December 24, 2026"
         subtitle="Impressum gemäss Art. 3 Abs. 1 lit. s UWG / Legal Notice pursuant to the Swiss Unfair Competition Act"
       />
 
@@ -119,7 +120,8 @@ export default function ImpressumPage() {
           Helvety product repositories are licensed under the{" "}
           {COMPANY.licenseLegalName}. Always check the repository LICENSE file.
           Development is based in {COMPANY.country}. The Services are intended
-          for customers in Switzerland and are not offered in the EU/EEA.
+          for customers in {SERVICE_AREA.offered}. They are not offered in{" "}
+          {SERVICE_AREA.notOffered}.
         </p>
         <ul className="text-muted-foreground list-disc space-y-1.5 pl-5 text-sm">
           <li>

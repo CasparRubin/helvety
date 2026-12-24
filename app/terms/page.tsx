@@ -10,6 +10,7 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   POWER_PLATFORM_CONFIGURATOR,
+  SERVICE_AREA,
 } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalPageShell>
-      <LegalHeader title="Terms of Service" lastReviewed="December 22, 2026" />
+      <LegalHeader title="Terms of Service" lastReviewed="December 24, 2026" />
 
       <LegalSection id="acceptance" title="1. Acceptance">
         <p className="text-muted-foreground text-sm leading-relaxed">
@@ -31,8 +32,8 @@ export default function TermsPage() {
           <Link href="/privacy" className="hover:text-foreground underline">
             Privacy Policy
           </Link>
-          . {COMPANY.name} is the provider. The Services are intended for
-          customers in Switzerland.
+          . {COMPANY.name} is the provider. Section 3 lists the countries where
+          the Services are offered.
         </p>
       </LegalSection>
 
@@ -62,8 +63,8 @@ export default function TermsPage() {
           </li>
           <li>
             <strong className="text-foreground">Screen Tools:</strong> Desktop
-            application for screenshots, Live Draw, Live Cursor, and PNG
-            editing.
+            application for screenshots, screen videos, Live Draw, Live Cursor,
+            and PNG editing.
           </li>
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop
@@ -75,11 +76,11 @@ export default function TermsPage() {
 
       <LegalSection id="eligibility" title="3. Geographic Eligibility">
         <p className="text-muted-foreground text-sm leading-relaxed">
-          The Services are intended for customers in Switzerland. We do not
-          offer the Services to persons or entities located in the European
-          Union or the European Economic Area (EU/EEA). Technical reachability
-          of a public URL from outside Switzerland is not an offer in the
-          EU/EEA. You must be at least 16 years old to use the Services.
+          The Services are intended for customers in {SERVICE_AREA.offered}. We
+          do not offer the Services to persons or entities located in{" "}
+          {SERVICE_AREA.notOffered}. That a public URL can be reached from
+          another country is not an offer there. You must be at least 16 years
+          old to use the Services.
         </p>
       </LegalSection>
 
@@ -107,8 +108,8 @@ export default function TermsPage() {
           permitted by Swiss law. To the fullest extent permitted by law,{" "}
           {COMPANY.name} and Caspar Camille Rubin are not liable for indirect,
           incidental, or consequential damages arising from use of the Services.
-          Nothing excludes liability that cannot be limited under mandatory
-          Swiss law.
+          Nothing in these Terms excludes liability or consumer rights that
+          cannot be limited under the mandatory law that applies to you.
         </p>
       </LegalSection>
 
