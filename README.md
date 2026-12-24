@@ -7,10 +7,11 @@ Swiss Software Engineering - Applications, Extensions and Process Automation. **
 ## Routes
 
 - `/` - Brand overview and product suite
-- `/solutions` - [Solutions](https://helvety.com/solutions) catalog and detail pages
+- `/solutions` - [Solutions](https://helvety.com/solutions) catalog and detail pages; the Screen Tools download buttons always lead to the latest GitHub release
 - `/pdf` - [PDF Tools](https://helvety.com/pdf) (local-only browser PDF merge, reorder, rotate, and extract)
 - `/image-editor` - [Image Editor](https://helvety.com/image-editor) (local-only browser image annotation and resize)
 - PDF Tools and Image Editor can be installed as separate apps in Chromium browsers. Once installed, they work offline and open files from the operating system
+- `/about` - Company, values, and contact
 - `/impressum`, `/privacy`, `/terms` - Swiss legal notices
 
 ## Development

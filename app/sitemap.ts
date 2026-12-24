@@ -9,13 +9,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions",
     "/pdf",
     "/image-editor",
+    "/about",
     "/impressum",
     "/privacy",
     "/terms",
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     changeFrequency:
-      route === "/impressum" || route === "/privacy" || route === "/terms"
+      route === "/about" ||
+      route === "/impressum" ||
+      route === "/privacy" ||
+      route === "/terms"
         ? ("monthly" as const)
         : ("weekly" as const),
     priority: route === "" ? 1 : route === "/solutions" ? 0.9 : 0.8,

@@ -27,6 +27,22 @@ export const COMPANY = {
     "GNU Affero General Public License version 3 (AGPL-3.0) or later",
 } as const;
 
+/** What "private · simple · clean" means in practice. */
+export const COMPANY_VALUES = [
+  {
+    label: "Private",
+    detail: "No accounts, no uploads, no analytics.",
+  },
+  {
+    label: "Simple",
+    detail: "Calm, focused interfaces built to get out of your way.",
+  },
+  {
+    label: "Clean",
+    detail: "Quality, verifiable open-source code.",
+  },
+] as const;
+
 /** Canonical Power Platform Configurator copy (synced with extension manifest). */
 export const POWER_PLATFORM_CONFIGURATOR = {
   chromeWebStoreUrl:

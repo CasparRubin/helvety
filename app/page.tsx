@@ -2,14 +2,14 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { GitHubIcon, HelvetyLogo } from "@/components/brand/helvety-mark";
+import { HelvetyLogo } from "@/components/brand/helvety-mark";
 import { FeaturedProduct } from "@/components/solutions/featured-product";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HeroGrid } from "@/components/ui/hero-grid";
 import { SwissDivider } from "@/components/ui/swiss-divider";
-import { COMPANY, GITHUB_ORG_URL } from "@/lib/config";
+import { COMPANY, COMPANY_VALUES } from "@/lib/config";
 import { getFeaturedProduct, PRODUCTS } from "@/lib/products";
 import { buildHomeJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
@@ -17,21 +17,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: `${COMPANY.description}. ${COMPANY.closingLine} Free, open-source desktop apps, local browser tools, and extensions.`,
   path: "/",
 });
-
-const VALUES = [
-  {
-    label: "Private",
-    detail: "No accounts, no uploads, no analytics.",
-  },
-  {
-    label: "Simple",
-    detail: "Calm, focused interfaces built to get out of your way.",
-  },
-  {
-    label: "Clean",
-    detail: "Quality, verifiable open-source code.",
-  },
-] as const;
 
 export default function HomePage() {
   const featured = getFeaturedProduct();
@@ -46,7 +31,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <HeroGrid />
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:py-40">
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
           <div className="max-w-3xl space-y-8">
             <div className="flex flex-wrap items-center gap-3">
               <HelvetyLogo className="border-border/60 h-9 w-auto rounded-md border shadow-2xs sm:h-10" />
@@ -71,64 +56,6 @@ export default function HomePage() {
               {COMPANY.description}. Free desktop apps, local browser tools, and
               extensions.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={
-                  <Link
-                    href={
-                      featured ? `/solutions/${featured.slug}` : "/solutions"
-                    }
-                  />
-                }
-              >
-                {featured ? featured.name : "Browse Solutions"}
-                <ArrowRight className="size-4" />
-              </Button>
-              {featured ? (
-                <Button
-                  size="lg"
-                  variant="outline"
-                  nativeButton={false}
-                  render={<Link href="/solutions" />}
-                >
-                  All Solutions
-                </Button>
-              ) : null}
-              <Button
-                size="lg"
-                variant="outline"
-                nativeButton={false}
-                render={<Link href="/pdf" />}
-              >
-                PDF Tools
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                nativeButton={false}
-                render={<Link href="/image-editor" />}
-              >
-                Image Editor
-              </Button>
-              <Button
-                size="lg"
-                variant="ghost"
-                nativeButton={false}
-                render={
-                  <a
-                    href={GITHUB_ORG_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
-              >
-                <GitHubIcon className="size-4" />
-                GitHub
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -146,7 +73,7 @@ export default function HomePage() {
       <section>
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="divide-border grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
-            {VALUES.map((item, idx) => (
+            {COMPANY_VALUES.map((item, idx) => (
               <div
                 key={item.label}
                 className="py-10 md:px-12 md:py-14 md:first:pl-0 md:last:pr-0"

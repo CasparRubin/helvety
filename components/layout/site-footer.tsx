@@ -93,12 +93,20 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* Company */}
           <div className="space-y-3 md:col-span-2">
             <h2 className="text-foreground text-xs font-medium tracking-wider uppercase">
-              Legal
+              Company
             </h2>
             <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/about"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  About
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/impressum"
