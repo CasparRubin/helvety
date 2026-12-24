@@ -2,13 +2,20 @@
 
 import {
   ArrowRight,
-  FileText,
-  Image as ImageIcon,
-  Menu,
+  Building2,
   Camera,
+  FileText,
+  FolderSearch,
+  Image as ImageIcon,
+  Mail,
+  Menu,
   MessageSquare,
+  ReceiptText,
+  ShieldCheck,
+  SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
@@ -17,6 +24,7 @@ import { GitHubIcon, HelvetyIdentifier } from "@/components/brand/helvety-mark";
 import { InstallAppButton } from "@/components/layout/install-app-button";
 import { LocalPrivacyBadge } from "@/components/layout/local-privacy-badge";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { PlatformIcon } from "@/components/solutions/platform-icons";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -25,7 +33,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import {
   Sheet,
@@ -34,57 +41,132 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { GITHUB_ORG_URL } from "@/lib/config";
+import {
+  COMPANY,
+  COMPANY_VALUES,
+  CONTACT_EMAIL,
+  GITHUB_ORG_URL,
+} from "@/lib/config";
+import type { PlatformId } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { getWebTool } from "@/lib/web-tools";
 
-const SOLUTION_LINKS: ReadonlyArray<{
+interface NavLink {
   href: string;
   label: string;
   description: string;
   icon: LucideIcon;
-}> = [
+}
+
+interface DesktopAppLink extends NavLink {
+  image: string;
+  platforms: readonly PlatformId[];
+}
+
+const DESKTOP_APPS: readonly DesktopAppLink[] = [
   {
     href: "/solutions/helvety-screen-tools",
     label: "Screen Tools",
-    description: "Desktop app to capture, mark up, and draw.",
+    description: "Capture, mark up, and draw on your live screen.",
     icon: Camera,
+    image: "/screen-tools/live-draw.webp",
+    platforms: ["windows", "macos", "linux"],
   },
   {
     href: "/solutions/maguna",
     label: "Maguna",
-    description: "Desktop app to run open-weight AI models locally.",
+    description: "Run open-weight AI models locally on your device.",
     icon: MessageSquare,
-  },
-  {
-    href: "/pdf",
-    label: "PDF Tools",
-    description: "Merge, reorder, and rotate PDFs in your browser.",
-    icon: FileText,
-  },
-  {
-    href: "/image-editor",
-    label: "Image Editor",
-    description: "Annotate, crop, and resize images in your browser.",
-    icon: ImageIcon,
+    image: "/maguna/chat.webp",
+    platforms: ["windows", "macos", "linux"],
   },
 ];
 
-const COMPANY_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/impressum", label: "Impressum" },
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
-] as const;
+const LINK_GROUPS: ReadonlyArray<{
+  heading: string;
+  links: readonly NavLink[];
+}> = [
+  {
+    heading: "In your browser",
+    links: [
+      {
+        href: "/pdf",
+        label: "PDF Tools",
+        description: "Merge, reorder, and rotate PDFs.",
+        icon: FileText,
+      },
+      {
+        href: "/image-editor",
+        label: "Image Editor",
+        description: "Annotate, crop, and resize images.",
+        icon: ImageIcon,
+      },
+    ],
+  },
+  {
+    heading: "For Microsoft 365",
+    links: [
+      {
+        href: "/solutions/helvety-power-platform-configurator",
+        label: "Power Platform Configurator",
+        description: "Extension for Power Automate and Power Apps.",
+        icon: SlidersHorizontal,
+      },
+      {
+        href: "/solutions/helvety-spo-explorer",
+        label: "SPO Explorer",
+        description: "Jump between SharePoint sites.",
+        icon: FolderSearch,
+      },
+    ],
+  },
+];
+
+const SOLUTION_GROUPS = [
+  { heading: "Desktop apps", links: DESKTOP_APPS },
+  ...LINK_GROUPS,
+];
+
+const COMPANY_LINKS: readonly NavLink[] = [
+  {
+    href: "/about",
+    label: "About",
+    description: "Who we are and what we value.",
+    icon: Building2,
+  },
+  {
+    href: "/impressum",
+    label: "Impressum",
+    description: "Company details and legal notice.",
+    icon: ReceiptText,
+  },
+  {
+    href: "/privacy",
+    label: "Privacy Policy",
+    description: "How your data is handled.",
+    icon: ShieldCheck,
+  },
+  {
+    href: "/terms",
+    label: "Terms of Service",
+    description: "Terms for our site and software.",
+    icon: FileText,
+  },
+];
 
 export function SiteNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const flyoutOpenedAt = React.useRef(0);
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
   const inSolutions =
-    isActive("/solutions") || SOLUTION_LINKS.some(({ href }) => isActive(href));
+    isActive("/solutions") ||
+    SOLUTION_GROUPS.some(({ links }) =>
+      links.some(({ href }) => isActive(href))
+    );
+  const inCompany = COMPANY_LINKS.some(({ href }) => isActive(href));
 
   const tool = getWebTool(pathname);
 
@@ -108,6 +190,18 @@ export function SiteNavbar() {
           <NavigationMenu
             aria-label="Main navigation"
             className="hidden md:flex"
+            onValueChange={(value, details) => {
+              if (value !== null) {
+                flyoutOpenedAt.current = details.event.timeStamp;
+              } else if (
+                details.reason === "trigger-press" &&
+                details.event.timeStamp - flyoutOpenedAt.current < 500
+              ) {
+                // Moving to a trigger already switched to its flyout; the click
+                // that follows should not close it again.
+                details.cancel();
+              }
+            }}
           >
             <NavigationMenuList className="gap-1">
               <NavigationMenuItem>
@@ -120,55 +214,21 @@ export function SiteNavbar() {
                   Solutions
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="w-96">
-                    {SOLUTION_LINKS.map((link) => (
-                      <li key={link.href}>
-                        <NavigationMenuLink
-                          closeOnClick
-                          active={isActive(link.href)}
-                          className="items-start gap-3 p-3"
-                          render={<Link href={link.href} />}
-                        >
-                          <span className="bg-background border-border flex size-9 shrink-0 items-center justify-center rounded-md border">
-                            <link.icon className="size-4" aria-hidden="true" />
-                          </span>
-                          <span className="space-y-0.5">
-                            <span className="text-foreground block font-medium">
-                              {link.label}
-                            </span>
-                            <span className="text-muted-foreground block text-xs leading-relaxed">
-                              {link.description}
-                            </span>
-                          </span>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                    <li className="border-border mt-1 border-t pt-1">
-                      <NavigationMenuLink
-                        closeOnClick
-                        active={pathname === "/solutions"}
-                        className="justify-between px-3 py-2.5 font-medium"
-                        render={<Link href="/solutions" />}
-                      >
-                        All Solutions
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </NavigationMenuLink>
-                    </li>
-                  </ul>
+                  <SolutionsFlyout pathname={pathname} isActive={isActive} />
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  active={isActive("/about")}
+                <NavigationMenuTrigger
                   className={cn(
-                    navigationMenuTriggerStyle(),
                     "h-8 bg-transparent",
-                    !isActive("/about") && "text-muted-foreground"
+                    !inCompany && "text-muted-foreground"
                   )}
-                  render={<Link href="/about" />}
                 >
                   About
-                </NavigationMenuLink>
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <AboutFlyout isActive={isActive} />
+                </NavigationMenuContent>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
@@ -224,19 +284,26 @@ export function SiteNavbar() {
                   aria-label="Mobile navigation"
                   className="flex flex-col gap-1 overflow-y-auto px-2 pb-6"
                 >
-                  <p className="text-muted-foreground px-3 py-2 text-xs font-medium">
-                    Solutions
-                  </p>
-                  {SOLUTION_LINKS.map((link) => (
-                    <MobileLink
-                      key={link.href}
-                      href={link.href}
-                      active={isActive(link.href)}
-                      onNavigate={() => setOpen(false)}
-                    >
-                      <link.icon className="size-4" aria-hidden="true" />
-                      {link.label}
-                    </MobileLink>
+                  {SOLUTION_GROUPS.map((group) => (
+                    <React.Fragment key={group.heading}>
+                      <p className="text-muted-foreground px-3 pt-3 pb-1 text-xs font-medium">
+                        {group.heading}
+                      </p>
+                      {group.links.map((link) => (
+                        <MobileLink
+                          key={link.href}
+                          href={link.href}
+                          active={isActive(link.href)}
+                          onNavigate={() => setOpen(false)}
+                        >
+                          <link.icon
+                            className="size-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          {link.label}
+                        </MobileLink>
+                      ))}
+                    </React.Fragment>
                   ))}
                   <MobileLink
                     href="/solutions"
@@ -266,6 +333,192 @@ export function SiteNavbar() {
         </div>
       </div>
     </header>
+  );
+}
+
+type IsActive = (href: string) => boolean;
+
+/** Scrolls on short windows instead of running off the screen. */
+const FLYOUT_CLASS = "max-h-[calc(100svh-5rem)] overflow-y-auto";
+
+function SolutionsFlyout({
+  pathname,
+  isActive,
+}: {
+  pathname: string;
+  isActive: IsActive;
+}) {
+  return (
+    <div className={cn(FLYOUT_CLASS, "w-[min(42rem,calc(100vw-2rem))]")}>
+      <FlyoutHeading>Desktop apps</FlyoutHeading>
+      <ul className="grid grid-cols-2 gap-1">
+        {DESKTOP_APPS.map((app) => (
+          <li key={app.href}>
+            <NavigationMenuLink
+              closeOnClick
+              active={isActive(app.href)}
+              className="h-full flex-col items-stretch gap-3 p-3"
+              render={<Link href={app.href} />}
+            >
+              <Image
+                src={app.image}
+                alt=""
+                width={640}
+                height={360}
+                sizes="320px"
+                className="border-border aspect-video w-full rounded-md border"
+              />
+              <span className="space-y-0.5">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-foreground font-medium">
+                    {app.label}
+                  </span>
+                  <span className="text-muted-foreground flex items-center gap-2">
+                    {app.platforms.map((id) => (
+                      <PlatformIcon key={id} id={id} className="size-3" />
+                    ))}
+                    <span className="sr-only">Windows, macOS, and Linux</span>
+                  </span>
+                </span>
+                <span className="text-muted-foreground block text-xs leading-relaxed">
+                  {app.description}
+                </span>
+              </span>
+            </NavigationMenuLink>
+          </li>
+        ))}
+      </ul>
+
+      <div className="border-border mt-1 grid grid-cols-2 gap-1 border-t pt-1">
+        {LINK_GROUPS.map((group) => (
+          <div key={group.heading}>
+            <FlyoutHeading>{group.heading}</FlyoutHeading>
+            <ul>
+              {group.links.map((link) => (
+                <FlyoutLink
+                  key={link.href}
+                  link={link}
+                  active={isActive(link.href)}
+                />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-border mt-1 border-t pt-1">
+        <NavigationMenuLink
+          closeOnClick
+          active={pathname === "/solutions"}
+          className="justify-between px-3 py-2.5"
+          render={<Link href="/solutions" />}
+        >
+          <span className="font-medium">All Solutions</span>
+          <span className="text-muted-foreground flex items-center gap-2 text-xs">
+            Free and open source
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </span>
+        </NavigationMenuLink>
+      </div>
+    </div>
+  );
+}
+
+function AboutFlyout({ isActive }: { isActive: IsActive }) {
+  return (
+    <div className={cn(FLYOUT_CLASS, "w-[min(38rem,calc(100vw-2rem))]")}>
+      <div className="grid grid-cols-2 gap-1">
+        <div className="bg-muted/50 flex flex-col gap-4 rounded-md p-4">
+          <p className="text-foreground text-sm font-medium">{COMPANY.name}</p>
+          <dl className="space-y-3">
+            {COMPANY_VALUES.map((value) => (
+              <div key={value.label} className="space-y-0.5">
+                <dt className="text-foreground text-xs font-medium">
+                  {value.label}
+                </dt>
+                <dd className="text-muted-foreground text-xs leading-relaxed">
+                  {value.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-muted-foreground mt-auto flex items-center gap-2 text-xs">
+            <span
+              className="bg-swiss-red size-2 shrink-0 rounded-full"
+              aria-hidden="true"
+            />
+            {COMPANY.closingLine}
+          </p>
+        </div>
+        <ul>
+          {COMPANY_LINKS.map((link) => (
+            <FlyoutLink
+              key={link.href}
+              link={link}
+              active={isActive(link.href)}
+            />
+          ))}
+        </ul>
+      </div>
+
+      <div className="border-border mt-1 grid grid-cols-2 gap-1 border-t pt-1">
+        <NavigationMenuLink
+          closeOnClick
+          className="px-3 py-2.5"
+          render={<a href={`mailto:${CONTACT_EMAIL}`} />}
+        >
+          <Mail className="size-4" aria-hidden="true" />
+          {CONTACT_EMAIL}
+        </NavigationMenuLink>
+        <NavigationMenuLink
+          closeOnClick
+          className="px-3 py-2.5"
+          render={
+            <a
+              href={GITHUB_ORG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          }
+        >
+          <GitHubIcon className="size-4" />
+          Source on GitHub
+        </NavigationMenuLink>
+      </div>
+    </div>
+  );
+}
+
+function FlyoutHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium">
+      {children}
+    </p>
+  );
+}
+
+function FlyoutLink({ link, active }: { link: NavLink; active: boolean }) {
+  return (
+    <li>
+      <NavigationMenuLink
+        closeOnClick
+        active={active}
+        className="items-start gap-3 p-3"
+        render={<Link href={link.href} />}
+      >
+        <span className="bg-background border-border flex size-9 shrink-0 items-center justify-center rounded-md border">
+          <link.icon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="space-y-0.5">
+          <span className="text-foreground block font-medium">
+            {link.label}
+          </span>
+          <span className="text-muted-foreground block text-xs leading-relaxed">
+            {link.description}
+          </span>
+        </span>
+      </NavigationMenuLink>
+    </li>
   );
 }
 
