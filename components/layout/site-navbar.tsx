@@ -67,7 +67,7 @@ const DESKTOP_APPS: readonly DesktopAppLink[] = [
   {
     href: "/solutions/helvety-screen-tools",
     label: "Screen Tools",
-    description: "Capture, mark up, and draw on your live screen.",
+    description: "Capture, record, and draw on your live screen.",
     icon: Camera,
     image: "/screen-tools/live-draw.webp",
     platforms: ["windows", "macos", "linux"],

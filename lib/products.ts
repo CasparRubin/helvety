@@ -112,9 +112,9 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-screen-tools",
     slug: "helvety-screen-tools",
     name: "Screen Tools",
-    tagline: "Screenshots, Live Draw, Live Cursor & built-in PNG editor",
+    tagline: "Screenshots, screen videos, Live Draw, Live Cursor & PNG editor",
     shortDescription:
-      "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, an easy-to-follow Live Cursor on Windows, and a gallery with a built-in PNG editor.",
+      "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor. On Windows, it also records screen videos and has an easy-to-follow Live Cursor.",
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
@@ -151,7 +151,7 @@ export const PRODUCTS: readonly Product[] = [
     downloadNote: "The macOS version needs Apple Silicon.",
     githubUrl: "https://github.com/Helvety-by-Rubin/Screen-Tools",
     intro:
-      "Capture your screen, mark up the result, draw on the live desktop, and make your cursor easy to follow. Free, without an account, and your captures stay on your device.",
+      "Capture your screen, mark up the result, draw on the live desktop, and, on Windows, record a short video or make your cursor easy to follow. Free, without an account, and your captures stay on your device.",
     sections: [
       {
         heading: "Distribution",
@@ -164,13 +164,15 @@ export const PRODUCTS: readonly Product[] = [
         items: [
           "Frozen overlay selection with free regions, plus window snap on Windows.",
           "Scroll to zoom in while selecting, plus a magnifier at the cursor showing exact pixels and the selection size in screen pixels.",
+          "Screen Video on Windows: records a window or region after a short countdown, with computer audio and, if you turn it on, your microphone. The recorded area stays in place when a window moves.",
+          "Videos are small MP4 files that are copied for you, ready to paste into Teams, Slack, Signal, or Discord.",
           "Live Draw shapes, freehand, and sparkle on a transparent fullscreen overlay.",
           "Live Cursor on Windows: a larger cursor with a glow, separate effects for each mouse button and for scrolling, and an optional comet tail.",
-          "Home gallery of PNG captures grouped by date, with rename, and Recycle Bin delete on Windows.",
+          "Home gallery of screenshots and videos grouped by date, with rename, and Recycle Bin delete on Windows.",
           "A welcome tour on the first start shows each tool and its shortcut.",
           "Built-in PNG editor: Select, Text, Border, Blur, Highlight, Arrow, Magnifier, Crop, Resize, and Color.",
           "Layer list, undo and redo, and flattened PNG export as a new file or over the original.",
-          "Capture and Live Draw start from the app or tray menu on every platform. On Windows, each mode, including Live Cursor, has its own global shortcut.",
+          "Capture and Live Draw start from the app or tray menu on every platform. On Windows, each mode, including Screen Video and Live Cursor, has its own global shortcut.",
           "Tray behavior, optional current-user autostart, and portable mode.",
           "In-app updates: checks GitHub for new versions automatically, installs only when you choose to, and can be turned off.",
         ],
@@ -185,9 +187,10 @@ export const PRODUCTS: readonly Product[] = [
       "Screenshot capture from the app or tray menu, plus global shortcuts on Windows",
       "Frozen-screen selection overlay, with window snapping on Windows",
       "Selection zoom and magnifier with size readout in screen pixels",
+      "Screen Video of a window or region as a small MP4, with computer audio and optional microphone, on Windows",
       "Live Draw fullscreen annotation overlay",
       "Live Cursor with adjustable size, colors, and click and scroll effects on Windows",
-      "Home gallery of PNG captures grouped by date",
+      "Home gallery of screenshots and videos grouped by date",
       "Built-in PNG editor with crop, blur, highlight, text, borders, arrows, magnifier & resize",
       "Layer list with undo and redo",
       "Portable mode and optional current-user autostart",
@@ -212,7 +215,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Start capturing",
         description:
-          "Start a screenshot or Live Draw from the app's sidebar or the tray menu. On Windows, you can also start Live Cursor there, use global shortcuts, and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
+          "Start a screenshot or Live Draw from the app's sidebar or the tray menu. On Windows, you can also start Screen Video and Live Cursor there, use global shortcuts, and customize them in Settings. Global shortcuts are not available on macOS and Linux yet.",
       },
     ],
     targetAudience: [
