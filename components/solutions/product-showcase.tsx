@@ -15,7 +15,6 @@ import {
   Layers,
   Lock,
   LockOpen,
-  Monitor,
   MousePointer2,
   RotateCw,
   Scaling,
@@ -32,7 +31,7 @@ import type { ProductId } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 /**
- * Interactive, code-driven miniature demos for each Helvety product detail page.
+ * Interactive, code-driven miniature demos for product pages without a screenshot tour.
  * Built directly from each tool's real controls, shortcuts, and UI conventions.
  */
 export function ProductShowcase({
@@ -61,7 +60,6 @@ export function ProductShowcase({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[500px]">
-        {productId === "helvety-screen-tools" && <ScreenToolsShowcase />}
         {productId === "maguna" && <MagunaShowcase />}
         {productId === "helvety-image-editor" && <ImageEditorShowcase />}
         {productId === "helvety-pdf" && <PdfShowcase />}
@@ -75,292 +73,7 @@ export function ProductShowcase({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 1. Screen Tools                                                            */
-/* -------------------------------------------------------------------------- */
-
-const CAPTURE_TARGETS = [
-  {
-    id: "window",
-    label: "Editor Window",
-    dims: "1280 × 720",
-    inset: "inset-3",
-  },
-  {
-    id: "region",
-    label: "Custom Region",
-    dims: "640 × 360",
-    inset: "top-6 right-10 bottom-6 left-10",
-  },
-  {
-    id: "full",
-    label: "Full Display",
-    dims: "2560 × 1440",
-    inset: "inset-1",
-  },
-] as const;
-
-const LIVE_DRAW_HINTS = [
-  { keys: "Drag", shape: "Freehand" },
-  { keys: "Shift", shape: "Rectangle" },
-  { keys: "Alt", shape: "Arrow" },
-  { keys: "Ctrl", shape: "Line" },
-] as const;
-
-function ScreenToolsShowcase() {
-  const [mode, setMode] = React.useState<"capture" | "livedraw" | "editor">(
-    "capture"
-  );
-  const [targetIdx, setTargetIdx] = React.useState(0);
-  const [blurOn, setBlurOn] = React.useState(true);
-
-  const target = CAPTURE_TARGETS[targetIdx] ?? CAPTURE_TARGETS[0];
-
-  return (
-    <div className="bg-card border-border overflow-hidden rounded-xl border shadow-sm">
-      {/* Top bar */}
-      <div className="border-border bg-muted/40 flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
-        <div className="flex items-center gap-1.5">
-          <Monitor className="text-muted-foreground size-3.5" />
-          <span className="text-foreground text-xs font-medium">
-            Screen Tools
-          </span>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Screen Tools mode"
-          className="bg-background border-border flex items-center rounded-md border p-0.5 text-[11px]"
-        >
-          {(
-            [
-              { id: "capture", label: "Capture" },
-              { id: "livedraw", label: "Live Draw" },
-              { id: "editor", label: "PNG Editor" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === tab.id}
-              onClick={() => setMode(tab.id)}
-              className={cn(
-                "rounded px-2 py-0.5 font-medium transition-colors",
-                mode === tab.id
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Stage */}
-      <div className="p-3.5">
-        {mode === "capture" && (
-          <div className="space-y-2.5">
-            <div className="bg-muted/40 border-border relative h-36 overflow-hidden rounded-lg border">
-              {/* Mock desktop content */}
-              <div className="grid h-full grid-cols-12 gap-2 p-3 opacity-70">
-                <div className="bg-background border-border col-span-4 rounded border p-2">
-                  <div className="bg-foreground/15 mb-1.5 h-1.5 w-3/4 rounded-full" />
-                  <div className="bg-foreground/10 mb-1 h-1 w-full rounded-full" />
-                  <div className="bg-foreground/10 h-1 w-2/3 rounded-full" />
-                </div>
-                <div className="bg-background border-border col-span-8 rounded border p-2">
-                  <div className="bg-foreground/15 mb-2 h-2 w-1/2 rounded-full" />
-                  <div className="bg-muted/70 h-14 rounded" />
-                </div>
-              </div>
-
-              {/* Snap selection frame */}
-              <div
-                className={cn(
-                  "border-foreground bg-background/15 absolute rounded border border-dashed transition-all duration-300",
-                  target.inset
-                )}
-              >
-                <span className="border-foreground absolute -top-1 -left-1 size-2 border-t-2 border-l-2" />
-                <span className="border-foreground absolute -top-1 -right-1 size-2 border-t-2 border-r-2" />
-                <span className="border-foreground absolute -bottom-1 -left-1 size-2 border-b-2 border-l-2" />
-                <span className="border-foreground absolute -right-1 -bottom-1 size-2 border-r-2 border-b-2" />
-
-                <span className="bg-foreground text-background absolute top-1.5 right-1.5 rounded px-1.5 py-0.5 font-mono text-[10px]">
-                  {target.dims}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1">
-                {CAPTURE_TARGETS.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setTargetIdx(idx)}
-                    aria-pressed={targetIdx === idx}
-                    className={cn(
-                      "rounded-md border px-2 py-0.5 text-[11px] transition-colors",
-                      targetIdx === idx
-                        ? "border-foreground/40 bg-muted text-foreground font-medium"
-                        : "border-border text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-              <span className="text-muted-foreground font-mono text-[10px]">
-                Frozen overlay · Snap
-              </span>
-            </div>
-          </div>
-        )}
-
-        {mode === "livedraw" && (
-          <div className="space-y-2.5">
-            <div className="bg-muted/35 border-border relative flex h-36 items-center justify-center overflow-hidden rounded-lg border">
-              <div className="grid w-full grid-cols-3 gap-2 px-4 opacity-50">
-                <div className="bg-background border-border h-20 rounded border" />
-                <div className="bg-background border-border h-20 rounded border" />
-                <div className="bg-background border-border h-20 rounded border" />
-              </div>
-
-              <svg
-                viewBox="0 0 320 120"
-                className="pointer-events-none absolute inset-0 size-full"
-                fill="none"
-              >
-                <path
-                  d="M 42 86 C 84 22, 134 94, 184 38 S 254 70, 282 28"
-                  stroke="#FF0066"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  className="animate-preview-draw"
-                />
-                <rect
-                  x="116"
-                  y="24"
-                  width="88"
-                  height="68"
-                  rx="8"
-                  stroke="#FF0066"
-                  strokeWidth="2"
-                  strokeDasharray="5 4"
-                  opacity="0.7"
-                />
-              </svg>
-
-              <div className="bg-background/95 border-border text-muted-foreground absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] whitespace-nowrap shadow-xs sm:gap-2 sm:px-3 sm:text-[10px]">
-                {LIVE_DRAW_HINTS.map((hint) => (
-                  <span key={hint.shape}>
-                    <span className="text-foreground font-mono">
-                      {hint.keys}
-                    </span>{" "}
-                    {hint.shape}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-muted-foreground">
-                Transparent fullscreen overlay on your live desktop
-              </span>
-              <span className="text-foreground font-mono text-[10px]">
-                Esc to exit
-              </span>
-            </div>
-          </div>
-        )}
-
-        {mode === "editor" && (
-          <div className="space-y-2.5">
-            <div className="bg-muted/35 border-border relative flex h-36 items-center justify-between gap-3 overflow-hidden rounded-lg border p-3">
-              <div className="bg-background border-border relative flex h-full flex-1 flex-col justify-between rounded-md border p-2.5">
-                <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-foreground font-medium">
-                    capture-2026-04-21.png
-                  </span>
-                  <span className="text-muted-foreground font-mono">
-                    1280 × 720
-                  </span>
-                </div>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-muted-foreground text-[10px]">
-                      Token:
-                    </span>
-                    <span
-                      className={cn(
-                        "bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[10px] transition-all",
-                        blurOn && "blur-[3px] select-none"
-                      )}
-                    >
-                      hv_live_94k2x8a1
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 rounded border border-[#FF0066]/70 bg-[#FF0066]/8 px-2 py-1 text-[10px] font-medium">
-                    <ArrowUpRight className="size-3 text-[#FF0066]" />
-                    <span>Flattened PNG export</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex w-28 flex-col justify-between self-stretch text-[10px]">
-                <div className="space-y-1">
-                  <div className="text-muted-foreground flex items-center gap-1 font-medium">
-                    <Layers className="size-3" />
-                    Layers
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setBlurOn((v) => !v)}
-                    aria-pressed={blurOn}
-                    className={cn(
-                      "border-border flex w-full items-center justify-between rounded border px-2 py-1 transition-colors",
-                      blurOn
-                        ? "bg-muted text-foreground font-medium"
-                        : "text-muted-foreground"
-                    )}
-                  >
-                    <span>Blur mask</span>
-                    {blurOn ? (
-                      <Eye className="size-3" />
-                    ) : (
-                      <EyeOff className="size-3" />
-                    )}
-                  </button>
-                  <div className="bg-muted/50 text-foreground flex items-center justify-between rounded px-2 py-1">
-                    <span>Highlight</span>
-                    <Highlighter className="size-3 text-[#FF0066]" />
-                  </div>
-                </div>
-                <span className="text-muted-foreground font-mono text-[9px]">
-                  Local · No upload
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-muted-foreground">
-                Click &ldquo;Blur mask&rdquo; to toggle redaction
-              </span>
-              <span className="text-foreground font-mono text-[10px]">
-                Ctrl+Z / Ctrl+Y
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* 2. Image Editor                                                            */
+/* 1. Image Editor                                                            */
 /* -------------------------------------------------------------------------- */
 
 type EditorLayerKey = "arrow" | "highlight" | "blur" | "text";
@@ -537,7 +250,7 @@ function ImageEditorShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. PDF Tools                                                               */
+/* 2. PDF Tools                                                               */
 /* -------------------------------------------------------------------------- */
 
 interface DemoPdfPage {
@@ -672,7 +385,7 @@ function PdfShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Power Platform Configurator                                             */
+/* 3. Power Platform Configurator                                             */
 /* -------------------------------------------------------------------------- */
 
 function PowerPlatformShowcase() {
@@ -877,7 +590,7 @@ function PowerPlatformShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. SPO Explorer                                                            */
+/* 4. SPO Explorer                                                            */
 /* -------------------------------------------------------------------------- */
 
 const DEMO_SPO_SITES = [
@@ -1025,7 +738,7 @@ function SpoExplorerShowcase() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 6. Maguna                                                                  */
+/* 5. Maguna                                                                  */
 /* -------------------------------------------------------------------------- */
 
 const MAGUNA_PRESETS = [

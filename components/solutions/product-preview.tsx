@@ -1,19 +1,15 @@
 import {
   Check,
   Cpu,
-  Crop,
   FileText,
   FolderSearch,
   Globe,
   Highlighter,
   Layers,
-  Monitor,
-  Pencil,
   RotateCw,
   Sliders,
   Sparkles,
   Star,
-  Type,
   WandSparkles,
 } from "lucide-react";
 
@@ -21,7 +17,7 @@ import type { ProductId } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 /**
- * Clean, product-focused miniature UI schematics for each Helvety product.
+ * Clean, product-focused miniature UI schematics for products without screenshots.
  * Theme-aware, crisp at any DPI, with subtle CSS/SVG motion that respects prefers-reduced-motion.
  */
 export function ProductPreview({
@@ -50,7 +46,6 @@ export function ProductPreview({
       />
 
       <div className="relative z-10 w-full max-w-[296px] transition-transform duration-300 group-hover:-translate-y-0.5">
-        {productId === "helvety-screen-tools" && <ScreenToolsSchematic />}
         {productId === "maguna" && <MagunaSchematic />}
         {productId === "helvety-image-editor" && <ImageEditorSchematic />}
         {productId === "helvety-pdf" && <PdfSchematic />}
@@ -58,59 +53,6 @@ export function ProductPreview({
           <PowerPlatformSchematic />
         )}
         {productId === "helvety-spo-explorer" && <SpoExplorerSchematic />}
-      </div>
-    </div>
-  );
-}
-
-function ScreenToolsSchematic() {
-  return (
-    <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
-      <div className="mb-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <Monitor className="text-muted-foreground size-3.5" />
-          <span className="text-foreground text-[11px] font-medium">
-            Capture Region
-          </span>
-        </div>
-        <span className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
-          1280 × 720
-        </span>
-      </div>
-      <div className="bg-muted/30 relative h-20 rounded">
-        {/* Animated snapping capture marquee */}
-        <div className="border-foreground/55 bg-muted/40 animate-preview-marquee absolute flex items-center justify-center rounded border border-dashed">
-          <div className="border-foreground absolute -top-1 -left-1 size-2 border-t-2 border-l-2" />
-          <div className="border-foreground absolute -top-1 -right-1 size-2 border-t-2 border-r-2" />
-          <div className="border-foreground absolute -bottom-1 -left-1 size-2 border-b-2 border-l-2" />
-          <div className="border-foreground absolute -right-1 -bottom-1 size-2 border-r-2 border-b-2" />
-
-          {/* Animated Live Draw freehand stroke */}
-          <svg
-            viewBox="0 0 180 60"
-            className="pointer-events-none absolute inset-0 size-full overflow-visible"
-            fill="none"
-          >
-            <path
-              d="M 18 42 C 42 14, 72 48, 102 22 S 146 36, 162 18"
-              stroke="#FF0066"
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              className="animate-preview-draw"
-            />
-          </svg>
-
-          <div className="bg-background/95 border-border relative z-10 flex items-center gap-2 rounded-md border px-2.5 py-1 shadow-xs">
-            <Pencil className="size-3 text-[#FF0066]" />
-            <Crop className="text-muted-foreground size-3" />
-            <Highlighter className="text-muted-foreground size-3" />
-            <Type className="text-muted-foreground size-3" />
-          </div>
-        </div>
-      </div>
-      <div className="mt-2.5 flex items-center justify-between text-[10px]">
-        <span className="text-muted-foreground">Live Draw · PNG Editor</span>
-        <span className="text-foreground font-mono">Win · macOS · Linux</span>
       </div>
     </div>
   );

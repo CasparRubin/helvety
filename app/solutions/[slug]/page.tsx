@@ -283,8 +283,6 @@ export default async function ProductDetailPage({
 
         {/* Sidebar: Requirements & Installation */}
         <aside className="space-y-6 lg:col-span-5">
-          {lead ? <InteractiveDemo product={product} /> : null}
-
           {product.installationSteps &&
             product.installationSteps.length > 0 && (
               <Card>
