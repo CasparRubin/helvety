@@ -6,6 +6,7 @@ import {
   Image as ImageIcon,
   Menu,
   Camera,
+  MessageSquare,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -48,6 +49,12 @@ const SOLUTION_LINKS: ReadonlyArray<{
     label: "Screen Tools",
     description: "Desktop app to capture, mark up, and draw.",
     icon: Camera,
+  },
+  {
+    href: "/solutions/maguna",
+    label: "Maguna",
+    description: "Desktop app to run open-weight AI models locally.",
+    icon: MessageSquare,
   },
   {
     href: "/pdf",

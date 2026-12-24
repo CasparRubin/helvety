@@ -24,7 +24,7 @@ export function ProductMedia({
   className?: string;
 }) {
   const frame = (
-    <div className="border-border bg-muted relative overflow-hidden rounded-lg border shadow-xl sm:rounded-xl">
+    <div className="group/clip border-border bg-muted relative overflow-hidden rounded-lg border shadow-xl sm:rounded-xl">
       {item.video ? (
         <ProductClip item={item} />
       ) : (
@@ -129,7 +129,12 @@ function ProductClip({ item }: { item: ProductTourItem }) {
         type="button"
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${item.label} video`}
-        className="border-border bg-background/90 text-foreground hover:bg-background focus-visible:ring-ring absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full border shadow-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className={cn(
+          "border-border bg-background/90 text-foreground hover:bg-background focus-visible:ring-ring absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full border shadow-sm transition focus-visible:ring-2 focus-visible:outline-none",
+          // Would cover part of the interface while a clip plays.
+          playing &&
+            "[@media(hover:hover)]:not-group-hover/clip:not-focus-visible:opacity-0"
+        )}
       >
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
       </button>

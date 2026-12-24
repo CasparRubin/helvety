@@ -324,9 +324,27 @@ export const PRODUCTS: readonly Product[] = [
       href: "https://github.com/Helvety-by-Rubin/Maguna/releases",
       external: true,
     },
+    downloads: [
+      {
+        platform: "windows",
+        label: "Windows",
+        file: "Maguna_{version}_x64-setup.exe",
+      },
+      {
+        platform: "macos",
+        label: "macOS",
+        file: "Maguna_{version}_aarch64.dmg",
+      },
+      {
+        platform: "linux",
+        label: "Linux",
+        file: "Maguna_{version}_amd64.AppImage",
+      },
+    ],
+    downloadNote: "The macOS version needs Apple Silicon.",
     githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
     intro:
-      "Run open-weight models directly on your device through managed llama.cpp and stable-diffusion.cpp sidecars with no Python, Docker, or cloud APIs. Maguna detects NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM to recommend models that fit your machine, supports resumable Hugging Face downloads and local .gguf imports, and includes Chat, Translate, Q&A, and Code presets with reasoning effort controls, image input, image generation, text-to-speech, speech-to-text, and scoped local projects.",
+      "Chat, code, create images, and work with speech using open-weight models that run on your own device. Free, without an account, and your prompts and files are not sent to Helvety.",
     sections: [
       {
         heading: "Privacy by architecture",
@@ -373,30 +391,93 @@ export const PRODUCTS: readonly Product[] = [
     ],
     installationSteps: [
       {
-        title: "Open GitHub Releases",
+        title: "Download",
         description:
-          "Use the Download on GitHub button on this page to open the Maguna releases.",
+          "Use the button for your system at the top of this page. You get the Windows setup, the macOS DMG, or the Linux AppImage of the latest version. A portable ZIP for Windows is with the release notes on GitHub.",
       },
       {
-        title: "Choose the build for your platform",
+        title: "Install",
         description:
-          "Download the Windows NSIS installer or portable ZIP, the macOS DMG for Apple Silicon, or the Linux AppImage.",
-      },
-      {
-        title: "Install and launch",
-        description:
-          "On Windows, run the per-user NSIS setup (no admin rights required) or extract the portable ZIP. On macOS, copy Maguna to Applications. On Linux, make the AppImage executable and run it.",
+          "On Windows, run the setup (no admin rights required) or extract the portable ZIP. On macOS, copy Maguna to Applications. On Linux, make the AppImage executable and run it.",
       },
       {
         title: "Download or import a model",
         description:
-          "Open the Model Library to download a recommended GGUF model for your hardware or import an existing local .gguf file.",
+          "Open Models in the sidebar, install the local engine, and download a model recommended for your device. You can also import a .gguf file you already have.",
       },
     ],
     targetAudience: [
       "Privacy-conscious users running local LLMs",
       "Developers & engineers",
       "Teams working with sensitive offline documents",
+    ],
+    shareImage: {
+      src: "/maguna/share.png",
+      alt: "Maguna answers a question about winter care for house plants with a table, using a model that runs on the device.",
+    },
+    tour: [
+      {
+        id: "chat",
+        label: "Chat",
+        heading: "Chat with a model on your device",
+        body: "Ask questions, translate, or draft text with open-weight models that run on your own hardware. Choose how much the model thinks before it answers, and add images if the model can read them.",
+        image: { src: "/maguna/chat.webp", width: 2240, height: 1260 },
+        alt: "A question about winter care for four plants, and the reply appearing as a table with light and water for each plant.",
+        video: "/maguna/chat.mp4",
+        art: {
+          src: "/maguna/art/chat.webp",
+          credit: "François Diday, Lake Lucerne near Brunnen, 1855",
+        },
+      },
+      {
+        id: "code",
+        label: "Code",
+        heading: "Let it work on your code, step by step",
+        body: "Attach the folders of a project and describe a change. File tools stay inside those folders, and every edit and command waits for your approval. Approved commands run with your user permissions.",
+        image: { src: "/maguna/code.webp", width: 2240, height: 1260 },
+        alt: "Maguna reads a file in a small project, shows the proposed edit before and after, and waits for Approve or Reject.",
+        video: "/maguna/code.mp4",
+        art: {
+          src: "/maguna/art/code.webp",
+          credit: "François Diday, Wetterhorn",
+        },
+      },
+      {
+        id: "images",
+        label: "Images",
+        heading: "Create images from a description",
+        body: "Describe a picture, choose its format, and generate it on your device. Earlier images stay in the history next to it.",
+        image: { src: "/maguna/images.webp", width: 2240, height: 1260 },
+        alt: "A generated picture of a sunlit plant shop with ferns and olive trees, next to a history of earlier images.",
+        art: {
+          src: "/maguna/art/images.webp",
+          credit: "François Diday, Alpine Landscape with Lake, 1852",
+        },
+      },
+      {
+        id: "speech",
+        label: "Speech",
+        heading: "Turn text into speech, and speech into text",
+        body: "Generate speech in ten languages, with preset voices or a voice from a short reference clip. Transcribe recordings in 14 languages, with automatic language detection.",
+        image: { src: "/maguna/speech.webp", width: 2240, height: 1260 },
+        alt: "The Speech page with a French sentence ready to generate, and finished recordings in English and German below it.",
+        art: {
+          src: "/maguna/art/speech.webp",
+          credit: "François Diday, Lake Brienz with Figures in a Ferry Boat",
+        },
+      },
+      {
+        id: "models",
+        label: "Models",
+        heading: "Find a model that fits your device",
+        body: "Maguna checks your graphics card and memory, then marks the models that fit and the ones it recommends. Download them from Hugging Face, or import your own .gguf files.",
+        image: { src: "/maguna/models.webp", width: 2240, height: 1260 },
+        alt: "The model library with download buttons, model sizes and licenses, and labels for models that fit in video memory or are recommended.",
+        art: {
+          src: "/maguna/art/models.webp",
+          credit: "François Diday, Rosenlaui, 1841",
+        },
+      },
     ],
   },
   {

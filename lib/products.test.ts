@@ -47,19 +47,25 @@ describe("Helvety product catalog", () => {
     expect(serialized).not.toContain("\u2014");
   });
 
-  it("features Screen Tools, with every tour file in place", () => {
+  it("features Screen Tools only", () => {
     expect(getAllProducts().filter((p) => p.featured)).toHaveLength(1);
     const featured = getFeaturedProduct();
     expect(featured?.slug).toBe("helvety-screen-tools");
     expect(featured?.tour?.length).toBeGreaterThan(1);
-    const files = [
-      featured?.shareImage?.src,
-      ...(featured?.tour ?? []).flatMap((item) => [
-        item.image.src,
-        item.video,
-        item.art?.src,
-      ]),
-    ].filter((file) => file !== undefined);
+  });
+
+  it("has every tour file in place", () => {
+    const files = getAllProducts()
+      .flatMap((product) => [
+        product.shareImage?.src,
+        ...(product.tour ?? []).flatMap((item) => [
+          item.image.src,
+          item.video,
+          item.art?.src,
+        ]),
+      ])
+      .filter((file) => file !== undefined);
+    expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       expect(existsSync(path.join(process.cwd(), "public", file)), file).toBe(
         true

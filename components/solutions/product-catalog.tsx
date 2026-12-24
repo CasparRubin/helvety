@@ -100,6 +100,8 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
             >
               {product.featured && product.tour ? (
                 <FeaturedPreview tour={product.tour} />
+              ) : product.tour?.[0] ? (
+                <TourPreview item={product.tour[0]} />
               ) : (
                 <ProductPreview productId={product.id} />
               )}
@@ -207,6 +209,22 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
           </Card>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Lead screenshot of a product that is not featured. */
+function TourPreview({ item }: { item: ProductTourItem }) {
+  return (
+    <div className="border-border bg-muted border-b">
+      <Image
+        src={item.image.src}
+        width={item.image.width}
+        height={item.image.height}
+        alt=""
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+        className="block h-auto w-full"
+      />
     </div>
   );
 }

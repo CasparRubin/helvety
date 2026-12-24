@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { resolveLatestDownload } from "./latest-release";
-import { getFeaturedProduct } from "./products";
+import { getAllProducts } from "./products";
 
 const product = { githubUrl: "https://github.com/example/app" };
 const download = { file: "App_{version}_x64-setup.exe" };
@@ -42,13 +42,19 @@ describe("latest release downloads", () => {
     expect(await resolveLatestDownload(product, download)).toBeNull();
   });
 
-  it("offers Screen Tools for Windows, macOS, and Linux", () => {
-    const downloads = getFeaturedProduct()?.downloads ?? [];
-    expect(downloads.map((item) => item.platform)).toEqual([
-      "windows",
-      "macos",
-      "linux",
+  it("offers Screen Tools and Maguna for Windows, macOS, and Linux", () => {
+    const products = getAllProducts().filter((item) => item.downloads);
+    expect(products.map((item) => item.slug)).toEqual([
+      "helvety-screen-tools",
+      "maguna",
     ]);
-    for (const { file } of downloads) expect(file).toContain("{version}");
+    for (const { downloads = [] } of products) {
+      expect(downloads.map((item) => item.platform)).toEqual([
+        "windows",
+        "macos",
+        "linux",
+      ]);
+      for (const { file } of downloads) expect(file).toContain("{version}");
+    }
   });
 });
