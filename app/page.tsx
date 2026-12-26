@@ -123,7 +123,7 @@ export default function HomePage() {
           {PRODUCTS.map((product, index) => (
             <div
               key={product.id}
-              className="hover:bg-muted/35 grid grid-cols-1 items-center gap-4 px-2 py-7 transition-colors md:grid-cols-12 md:gap-6 md:px-3"
+              className="group hover:bg-muted/35 relative grid grid-cols-1 items-center gap-4 px-2 py-7 transition-colors md:grid-cols-12 md:gap-6 md:px-3"
             >
               {/* Index + Name + Tagline */}
               <div className="flex items-start gap-4 md:col-span-6">
@@ -133,7 +133,7 @@ export default function HomePage() {
                 <div className="min-w-0 space-y-1.5">
                   <Link
                     href={`/solutions/${product.slug}`}
-                    className="text-foreground text-base font-medium tracking-tight hover:underline"
+                    className="text-foreground focus-visible:after:ring-ring/50 text-base font-medium tracking-tight outline-none group-hover:underline after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-3 focus-visible:after:ring-inset"
                   >
                     {product.name}
                   </Link>
@@ -151,7 +151,7 @@ export default function HomePage() {
                 <PlatformIcons platforms={product.platformTargets} />
               </div>
 
-              {/* Direct Actions */}
+              {/* The name link covers the whole row; only the last button sits above it */}
               <div className="flex items-center gap-2 pl-8 md:col-span-3 md:justify-end md:pl-0">
                 <Button
                   size="sm"
@@ -164,6 +164,7 @@ export default function HomePage() {
                 <Button
                   size="sm"
                   variant="outline"
+                  className="relative z-10"
                   nativeButton={false}
                   render={
                     product.primaryAction.external ? (
