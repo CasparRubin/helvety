@@ -28,7 +28,7 @@ export function ProductPreview({
   return (
     <div
       className={cn(
-        "preview-hover-scope bg-muted/40 border-border relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b p-5 select-none",
+        "preview-hover-scope bg-muted/40 border-border relative flex h-72 w-full items-center justify-center overflow-hidden rounded-xl border p-5 select-none sm:h-112",
         className
       )}
       aria-hidden="true"
@@ -43,7 +43,7 @@ export function ProductPreview({
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[296px] transition-transform duration-300 group-hover:-translate-y-0.5">
+      <div className="relative z-10 w-full max-w-[296px] sm:scale-150">
         {productId === "helvety-image-editor" && <ImageEditorSchematic />}
         {productId === "helvety-pdf" && <PdfSchematic />}
         {productId === "helvety-power-platform-configurator" && (

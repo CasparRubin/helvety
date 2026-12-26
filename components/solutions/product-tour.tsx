@@ -1,26 +1,21 @@
 import { ProductMedia } from "@/components/solutions/product-media";
 import type { ProductTourItem } from "@/lib/products";
-import { cn } from "@/lib/utils";
 
 /**
  * Walks through a product one tool at a time, with real screenshots and clips.
+ * Every tool is stacked the same way: text first, full-width media below.
  */
 export function ProductTour({ items }: { items: readonly ProductTourItem[] }) {
   return (
-    <div className="space-y-16 sm:space-y-24">
+    <div className="space-y-20 sm:space-y-28">
       {items.map((item, index) => (
         <section
           key={item.id}
           id={item.id}
           aria-labelledby={`${item.id}-heading`}
-          className="grid scroll-mt-20 items-center gap-6 lg:grid-cols-12 lg:gap-12"
+          className="scroll-mt-20 space-y-8"
         >
-          <div
-            className={cn(
-              "space-y-3 lg:col-span-4",
-              index % 2 === 1 && "lg:order-2"
-            )}
-          >
+          <div className="max-w-2xl space-y-3">
             <p className="text-muted-foreground font-mono text-xs">
               {item.label}
               {item.note ? ` · ${item.note}` : ""}
@@ -35,7 +30,7 @@ export function ProductTour({ items }: { items: readonly ProductTourItem[] }) {
               {item.body}
             </p>
           </div>
-          <ProductMedia item={item} className="lg:col-span-8" />
+          <ProductMedia item={item} priority={index === 0} />
         </section>
       ))}
     </div>

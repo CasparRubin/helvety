@@ -13,7 +13,6 @@ import { notFound } from "next/navigation";
 import { GitHubIcon } from "@/components/brand/helvety-mark";
 import { DownloadButtons } from "@/components/solutions/download-buttons";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
-import { ProductMedia } from "@/components/solutions/product-media";
 import { ProductShowcase } from "@/components/solutions/product-showcase";
 import { ProductTour } from "@/components/solutions/product-tour";
 import { Badge } from "@/components/ui/badge";
@@ -73,7 +72,7 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const [lead, ...tour] = product.tour ?? [];
+  const tour = product.tour;
   const productJsonLd = serializeJsonLd(buildProductJsonLd(product));
 
   return (
@@ -96,7 +95,7 @@ export default async function ProductDetailPage({
       {/* Product Hero */}
       <div className="grid items-start gap-10 lg:grid-cols-12">
         <div
-          className={cn("space-y-6", lead ? "lg:col-span-8" : "lg:col-span-6")}
+          className={cn("space-y-6", tour ? "lg:col-span-8" : "lg:col-span-6")}
         >
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.categoryLabel}</Badge>
@@ -183,33 +182,16 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        {lead ? null : <InteractiveDemo product={product} />}
+        {tour ? null : <InteractiveDemo product={product} />}
       </div>
 
-      {lead ? (
-        <div className="mt-12 space-y-16 sm:space-y-24">
-          <figure id={lead.id} className="scroll-mt-20 space-y-5">
-            <ProductMedia item={lead} priority />
-            <figcaption className="grid gap-2 lg:grid-cols-12 lg:gap-12">
-              <div className="space-y-2 lg:col-span-4">
-                <p className="text-muted-foreground font-mono text-xs">
-                  {lead.label}
-                  {lead.note ? ` · ${lead.note}` : ""}
-                </p>
-                <h2 className="text-foreground text-2xl font-semibold tracking-tight text-balance">
-                  {lead.heading}
-                </h2>
-              </div>
-              <p className="text-muted-foreground text-base leading-relaxed lg:col-span-8 lg:pt-6">
-                {lead.body}
-              </p>
-            </figcaption>
-          </figure>
+      {tour ? (
+        <div className="mt-16 sm:mt-20">
           <ProductTour items={tour} />
         </div>
       ) : null}
 
-      <SwissDivider accent fade className={lead ? "my-16 sm:my-24" : "my-12"} />
+      <SwissDivider accent fade className={tour ? "my-16 sm:my-24" : "my-12"} />
 
       {/* Features & Details */}
       <div className="grid gap-12 lg:grid-cols-12">

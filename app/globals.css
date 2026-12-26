@@ -340,7 +340,7 @@
   opacity: 1;
 }
 
-/* Catalog card previews stay calm at rest and animate only on hover */
+/* Catalog previews stay calm at rest and animate only on hover */
 .preview-hover-scope .animate-preview-draw {
   animation: none;
   stroke-dashoffset: 0;

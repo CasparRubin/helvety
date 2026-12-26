@@ -1,28 +1,19 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
+import { ProductMedia } from "@/components/solutions/product-media";
 import { ProductPreview } from "@/components/solutions/product-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
   PRODUCT_CATEGORIES,
   type Product,
   type ProductCategory,
-  type ProductTourItem,
 } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -81,184 +72,107 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
         })}
       </div>
 
-      {/* Product Grid */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((product) => (
-          <Card
+      {/* One full-width section per product, all in the same layout */}
+      <div className="divide-border divide-y">
+        {filtered.map((product, index) => (
+          <ProductSection
             key={product.id}
-            className={cn(
-              "group hover:border-foreground/25 flex flex-col overflow-hidden py-0 transition-colors",
-              product.featured && "md:col-span-2",
-              // Next to a full catalog it is as tall as two cards.
-              product.featured && selectedCategory === "all" && "lg:row-span-2"
-            )}
-          >
-            <Link
-              href={`/solutions/${product.slug}`}
-              className="block focus:outline-none"
-              tabIndex={-1}
-            >
-              {product.featured && product.tour ? (
-                <FeaturedPreview tour={product.tour} />
-              ) : product.tour?.[0] ? (
-                <TourPreview item={product.tour[0]} />
-              ) : (
-                <ProductPreview productId={product.id} />
-              )}
-            </Link>
-
-            <CardHeader className="pt-5 pb-2">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <Badge variant="secondary" className="font-normal">
-                  {product.categoryLabel}
-                </Badge>
-                <PlatformIcons platforms={product.platformTargets} />
-              </div>
-              <CardTitle
-                className={product.featured ? "text-2xl" : "text-base"}
-              >
-                <Link
-                  href={`/solutions/${product.slug}`}
-                  className="hover:underline"
-                >
-                  {product.name}
-                </Link>
-              </CardTitle>
-              <CardDescription
-                className={cn(
-                  "pt-1 leading-relaxed",
-                  product.featured && "text-base"
-                )}
-              >
-                {product.shortDescription}
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="flex flex-1 flex-col justify-between gap-6 pt-2 pb-4">
-              {product.featured && product.tour ? (
-                <ul className="border-border grid gap-x-8 gap-y-5 border-t pt-5 sm:grid-cols-2">
-                  {product.tour.map((item) => (
-                    <li key={item.id} className="space-y-0.5 text-sm">
-                      <p className="text-foreground font-medium">
-                        {item.label}
-                      </p>
-                      <p className="text-muted-foreground">{item.heading}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="bg-muted rounded px-2 py-0.5 font-mono text-[11px]">
-                  Free
-                </span>
-                <span className="bg-muted rounded px-2 py-0.5 font-mono text-[11px]">
-                  AGPL-3.0
-                </span>
-              </div>
-            </CardContent>
-
-            <CardFooter className="border-border flex items-center justify-between gap-2 border-t py-3.5">
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  nativeButton={false}
-                  render={
-                    product.primaryAction.external ? (
-                      <a
-                        href={product.primaryAction.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    ) : (
-                      <Link href={product.primaryAction.href} />
-                    )
-                  }
-                >
-                  {product.primaryAction.label}
-                  {product.primaryAction.external ? (
-                    <ArrowUpRight className="size-3.5" />
-                  ) : (
-                    <ArrowRight className="size-3.5" />
-                  )}
-                </Button>
-                <Button
-                  size="icon-sm"
-                  variant="outline"
-                  nativeButton={false}
-                  render={
-                    <a
-                      href={product.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${product.name} source code on GitHub`}
-                    />
-                  }
-                >
-                  <GitHubIcon className="size-3.5" />
-                </Button>
-              </div>
-              <Button
-                size="sm"
-                variant="ghost"
-                nativeButton={false}
-                render={<Link href={`/solutions/${product.slug}`} />}
-              >
-                Details
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Lead screenshot of a product that is not featured. */
-function TourPreview({ item }: { item: ProductTourItem }) {
-  return (
-    <div className="border-border bg-muted border-b">
-      <Image
-        src={item.image.src}
-        width={item.image.width}
-        height={item.image.height}
-        alt=""
-        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-        className="block h-auto w-full"
-      />
-    </div>
-  );
-}
-
-/** Lead screenshot with the product's other tools below it. */
-function FeaturedPreview({ tour }: { tour: readonly ProductTourItem[] }) {
-  // Clips do not play here, so a screenshot leads.
-  const lead = tour.find((item) => !item.video) ?? tour[0];
-  const others = tour.filter((item) => item !== lead);
-  if (!lead) return null;
-  return (
-    <div className="border-border bg-muted border-b">
-      <Image
-        src={lead.image.src}
-        width={lead.image.width}
-        height={lead.image.height}
-        alt=""
-        unoptimized
-        preload
-        className="block h-auto w-full"
-      />
-      <div className="border-border bg-border hidden grid-cols-4 gap-px border-t sm:grid">
-        {others.map((item) => (
-          <Image
-            key={item.id}
-            src={item.image.src}
-            width={item.image.width}
-            height={item.image.height}
-            alt=""
-            unoptimized
-            className="block aspect-video size-full object-cover object-top"
+            product={product}
+            priority={index === 0}
           />
         ))}
       </div>
     </div>
+  );
+}
+
+function ProductSection({
+  product,
+  priority,
+}: {
+  product: Product;
+  priority: boolean;
+}) {
+  const href = `/solutions/${product.slug}`;
+  const headingId = `${product.id}-heading`;
+  const lead = product.tour?.[0];
+
+  return (
+    <section
+      id={product.id}
+      aria-labelledby={headingId}
+      className="group scroll-mt-20 space-y-8 py-16 first:pt-8 last:pb-8 sm:py-24"
+    >
+      <div className="max-w-2xl space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge variant="secondary" className="font-normal">
+            {product.categoryLabel}
+          </Badge>
+          <PlatformIcons platforms={product.platformTargets} />
+        </div>
+        <h2
+          id={headingId}
+          className="text-foreground text-2xl font-semibold tracking-tight sm:text-3xl"
+        >
+          <Link href={href} className="hover:underline">
+            {product.name}
+          </Link>
+        </h2>
+        <p className="text-muted-foreground text-base leading-relaxed">
+          {product.shortDescription}
+        </p>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Button
+            nativeButton={false}
+            render={
+              product.primaryAction.external ? (
+                <a
+                  href={product.primaryAction.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              ) : (
+                <Link href={product.primaryAction.href} />
+              )
+            }
+          >
+            {product.primaryAction.label}
+            {product.primaryAction.external ? (
+              <ArrowUpRight className="size-3.5" />
+            ) : (
+              <ArrowRight className="size-3.5" />
+            )}
+          </Button>
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={href} />}
+          >
+            Details
+          </Button>
+          <Button
+            size="icon"
+            variant="ghost"
+            nativeButton={false}
+            render={
+              <a
+                href={product.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${product.name} source code on GitHub`}
+              />
+            }
+          >
+            <GitHubIcon className="size-4" />
+          </Button>
+        </div>
+      </div>
+
+      {lead ? (
+        <ProductMedia item={lead} priority={priority} showLabel />
+      ) : (
+        <ProductPreview productId={product.id} />
+      )}
+    </section>
   );
 }
