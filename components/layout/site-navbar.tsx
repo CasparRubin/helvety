@@ -284,6 +284,20 @@ export function SiteNavbar() {
                   aria-label="Mobile navigation"
                   className="flex flex-col gap-1 overflow-y-auto px-2 pb-6"
                 >
+                  <Link
+                    href="/solutions"
+                    onClick={() => setOpen(false)}
+                    aria-current={
+                      pathname === "/solutions" ? "page" : undefined
+                    }
+                    className={cn(
+                      ALL_SOLUTIONS_CLASS,
+                      "px-3 py-3 text-sm font-semibold"
+                    )}
+                  >
+                    All Solutions
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
                   {SOLUTION_GROUPS.map((group) => (
                     <React.Fragment key={group.heading}>
                       <p className="text-muted-foreground px-3 pt-3 pb-1 text-xs font-medium">
@@ -305,14 +319,6 @@ export function SiteNavbar() {
                       ))}
                     </React.Fragment>
                   ))}
-                  <MobileLink
-                    href="/solutions"
-                    active={pathname === "/solutions"}
-                    onNavigate={() => setOpen(false)}
-                  >
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                    All Solutions
-                  </MobileLink>
                   <p className="border-border text-muted-foreground mt-3 border-t px-3 pt-5 pb-2 text-xs font-medium">
                     Company
                   </p>
@@ -341,6 +347,10 @@ type IsActive = (href: string) => boolean;
 /** Scrolls on short windows instead of running off the screen. */
 const FLYOUT_CLASS = "max-h-[calc(100svh-5rem)] overflow-y-auto";
 
+/** Filled like a primary button, in every state of the link. */
+const ALL_SOLUTIONS_CLASS =
+  "group/all bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 data-active:bg-primary data-active:hover:bg-primary/90 data-active:focus:bg-primary/90 flex items-center justify-between gap-3 rounded-md";
+
 function SolutionsFlyout({
   pathname,
   isActive,
@@ -350,6 +360,27 @@ function SolutionsFlyout({
 }) {
   return (
     <div className={cn(FLYOUT_CLASS, "w-[min(42rem,calc(100vw-2rem))]")}>
+      {/* The main entry of the flyout; the products below are shortcuts. */}
+      <NavigationMenuLink
+        closeOnClick
+        active={pathname === "/solutions"}
+        className={cn(ALL_SOLUTIONS_CLASS, "mb-1 p-4")}
+        render={<Link href="/solutions" />}
+      >
+        <span className="space-y-0.5">
+          <span className="block text-base font-semibold tracking-tight">
+            All Solutions
+          </span>
+          <span className="block text-xs opacity-75">
+            See every app, tool, and extension. Free and open source.
+          </span>
+        </span>
+        <ArrowRight
+          className="size-5 text-current transition-transform group-hover/all:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </NavigationMenuLink>
+
       <FlyoutHeading>Desktop apps</FlyoutHeading>
       <ul className="grid grid-cols-2 gap-1">
         {DESKTOP_APPS.map((app) => (
@@ -404,21 +435,6 @@ function SolutionsFlyout({
             </ul>
           </div>
         ))}
-      </div>
-
-      <div className="border-border mt-1 border-t pt-1">
-        <NavigationMenuLink
-          closeOnClick
-          active={pathname === "/solutions"}
-          className="justify-between px-3 py-2.5"
-          render={<Link href="/solutions" />}
-        >
-          <span className="font-medium">All Solutions</span>
-          <span className="text-muted-foreground flex items-center gap-2 text-xs">
-            Free and open source
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </span>
-        </NavigationMenuLink>
       </div>
     </div>
   );
